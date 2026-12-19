@@ -1093,6 +1093,10 @@ body.rd-off .rdmark{display:none}
 .mm-track-acts{display:flex;gap:6px;flex:0 0 auto}
 .mm-track-acts button{padding:6px 9px;font-size:11.5px;white-space:nowrap}
 .mm-track-acts button.push{background:var(--pri-soft)}
+
+.mm-bio-edit{margin-left:8px;border:var(--glassline);background:var(--card);color:var(--pri);border-radius:10px;padding:2px 8px;font-size:11px;font-family:inherit;cursor:pointer;vertical-align:middle}
+.mr-mode{font-size:11px!important;font-weight:600;color:var(--sub);padding:0 6px!important;min-width:38px}
+.mr-bar{cursor:pointer}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1178,11 +1182,11 @@ body.rd-off .rdmark{display:none}
       <div class="mm-hero">
         <div class="mm-avatar"><img id="mm-avatar-img" alt=""><span id="mm-avatar-emoji">♪</span><i class="mm-v">V</i></div>
         <div style="flex:1;min-width:0">
-          <div class="mm-name-row"><h1 id="mm-name">我的音乐主页</h1><span class="mm-online"><i></i>在线</span></div>
+          <div class="mm-name-row"><h1 id="mm-name" onclick="mmEditName()" title="点一下改昵称">我的音乐主页</h1><span class="mm-online"><i></i>在线</span></div>
           <div class="mm-handle" id="mm-handle">和 TA 共用一间音乐小屋</div>
         </div>
       </div>
-      <p class="mm-bio">把喜欢的歌，留给同一个人。和 TA 一起听</p>
+      <p class="mm-bio"><span id="mm-bio-text">把喜欢的歌，留给同一个人。和 TA 一起听</span><button class="mm-bio-edit" onclick="mmEditBio()">编辑</button></p>
       <div class="mm-stats">
         <div><b id="mm-stat-list">0</b><span>歌单</span></div>
         <div><b id="mm-stat-fav">0</b><span>收藏</span></div>
@@ -1193,6 +1197,8 @@ body.rd-off .rdmark{display:none}
         <button class="mm-tool" onclick="mmOpenSearch()">🔍 搜索歌曲</button>
         <button class="mm-tool" onclick="mmOpenAdd(false)">＋ 添加歌曲链接</button>
         <button class="mm-tool" onclick="mmOpenAdd(true)">🎵 批量导入歌曲</button>
+        <button class="mm-tool" onclick="document.getElementById('mm-file-local').click()">📁 导入音乐 / MP4</button>
+        <input type="file" id="mm-file-local" accept="audio/*,video/mp4,.mp4,.m4v" hidden onchange="mmImportLocal(this)">
       </div>
       <div class="mm-now">
         <div class="mm-now-cover" id="mm-now-cover">♪</div>
@@ -1241,10 +1247,11 @@ body.rd-off .rdmark{display:none}
       <div class="mr-title" id="mr-title">还没有歌曲</div>
       <div class="mr-artist" id="mr-artist">挑一首歌，和 TA 一起听</div>
       <div class="mr-progress">
-        <div class="mr-bar"><i id="mr-bar-fill"></i></div>
+        <div class="mr-bar" onclick="mmSeek(event)" title="点一下跳到这里"><i id="mr-bar-fill"></i></div>
         <div class="mr-times"><span id="mr-cur">00:00</span><span id="mr-dur">00:00</span></div>
       </div>
       <div class="mr-controls">
+        <button class="mr-mode" id="mr-mode-btn" onclick="mmCycleMode()" title="播放模式" aria-label="播放模式">顺序</button>
         <button onclick="mmPrev()" aria-label="上一首">⏮</button>
         <button class="main" id="mr-play-btn" onclick="mmTogglePlay()" aria-label="播放或暂停">▶</button>
         <button onclick="mmNext()" aria-label="下一首">⏭</button>
@@ -8536,7 +8543,7 @@ function bindSplash(){
     cookie:"", profile:null, playlists:[], recent:[], listenSec:0,
     audio:null, track:null, qrKey:"", qrTimer:null, qrSeq:0,
     _shownPls:[], _tracks:[], roomMsgs:[], queue:[], queueIdx:-1,
-    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false
+    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false, mode:"order", bio:"", _localSeq:0
   };
   function mmLoad(){
     try{
@@ -8548,10 +8555,11 @@ function bindSplash(){
       MM.roomMsgs=Array.isArray(j.roomMsgs)?j.roomMsgs:[];
       MM.myFavs=Array.isArray(j.myFavs)?j.myFavs:[];
       MM.taFavs=Array.isArray(j.taFavs)?j.taFavs:[];
+      MM.mode=j.mode||"order"; MM.bio=typeof j.bio==="string"?j.bio:"";
     }catch(e){}
   }
   function mmSave(){
-    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs})); }catch(e){}
+    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs,mode:MM.mode,bio:MM.bio})); }catch(e){}
   }
   function mmCoverUrl(u){
     u=String(u||"").trim();
@@ -8649,7 +8657,9 @@ function bindSplash(){
       if(av){ img.src=av; img.style.display="block"; em.style.display="none"; }
       else { img.style.display="none"; img.removeAttribute("src"); em.style.display="block"; }
     }
-    var nm=document.getElementById("mm-name"); if(nm) nm.textContent=p.nickname||"我的音乐主页";
+    var nm=document.getElementById("mm-name"); if(nm) nm.textContent=MM.nick||p.nickname||"我的音乐主页";
+    var bt=document.getElementById("mm-bio-text"); if(bt) bt.textContent=MM.bio||"把喜欢的歌，留给同一个人。和 TA 一起听";
+    var mb=document.getElementById("mr-mode-btn"); if(mb) mb.textContent=MM.mode==="one"?"单曲":(MM.mode==="random"?"随机":"顺序");
     var hd=document.getElementById("mm-handle"); if(hd) hd.textContent=(p.nickname?("@"+p.nickname+" · "):"")+"和 TA 共用一间音乐小屋";
     var lb=document.getElementById("mm-login-btn");
     if(lb) lb.textContent=(MM.cookie&&p.nickname)?("🎵 网易云音乐 · "+p.nickname):"🎵 扫码登录 · 网易云音乐";
@@ -8893,7 +8903,48 @@ function bindSplash(){
     MM.queue=(MM.recent||[]).slice(); MM.queueIdx=i;
     mmCloseTracks(); mmPlayTrack(tr);
   };
+  window.mmEditBio=function(){
+    var v=prompt("音乐主页简介（最多 60 字）",MM.bio||"把喜欢的歌，留给同一个人。和 TA 一起听");
+    if(v===null) return;
+    MM.bio=String(v).trim().slice(0,60); mmSave(); renderMirrorMusic();
+  };
+  window.mmEditName=function(){
+    var p=MM.profile||{};
+    var v=prompt("音乐主页昵称",MM.nick||p.nickname||"我的音乐主页");
+    if(v===null) return;
+    MM.nick=String(v).trim().slice(0,20); mmSave(); renderMirrorMusic();
+  };
+  window.mmCycleMode=function(){
+    MM.mode=MM.mode==="order"?"one":(MM.mode==="one"?"random":"order");
+    mmSave();
+    var mb=document.getElementById("mr-mode-btn"); if(mb) mb.textContent=MM.mode==="one"?"单曲":(MM.mode==="random"?"随机":"顺序");
+    var a=mmEnsureAudio(); if(a) a.loop=(MM.mode==="one");
+    try{ toast(MM.mode==="one"?"单曲循环":(MM.mode==="random"?"随机播放":"顺序播放")); }catch(e){}
+  };
+  window.mmSeek=function(ev){
+    var a=mmEnsureAudio(); if(!a||!isFinite(a.duration)||a.duration<=0) return;
+    var bar=ev&&ev.currentTarget; if(!bar) return;
+    var r=bar.getBoundingClientRect(); if(!r.width) return;
+    var ratio=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+    try{ a.currentTime=ratio*a.duration; mmUpdateProgress(); }catch(e){}
+  };
+  window.mmImportLocal=function(input){
+    var f=input&&input.files&&input.files[0]; if(!f) return;
+    var url=""; try{ url=URL.createObjectURL(f); }catch(e){}
+    if(!url){ try{toast("无法读取这个文件")}catch(e){} return; }
+    var nm=String(f.name||"本地音乐").replace(/\.[a-z0-9]+$/i,"");
+    var tr={id:"local_"+(++MM._localSeq)+"_"+Date.now(),title:nm,artist:"本地导入",cover:"",src:url};
+    MM.queue=[tr]; MM.queueIdx=0;
+    mmCloseTracks();
+    mmPlayTrack(tr);
+    input.value="";
+  };
   window.mmNext=function(){
+    if(MM.mode==="random"&&MM.queue&&MM.queue.length>1){
+      var ri=MM.queueIdx;
+      for(var tries=0;tries<10&&ri===MM.queueIdx;tries++){ ri=Math.floor(Math.random()*MM.queue.length); }
+      MM.queueIdx=ri; mmPlayTrack(MM.queue[ri]); return;
+    }
     if(MM.queue&&MM.queue.length){
       MM.queueIdx=(MM.queueIdx+1+MM.queue.length)%MM.queue.length;
       mmPlayTrack(MM.queue[MM.queueIdx]); return;
@@ -8938,8 +8989,16 @@ function bindSplash(){
     var mask=document.getElementById("mm-track-mask"); if(mask) mask.classList.remove("show");
   };
   function mmPlayTrack(tr){
-    if(!tr||!tr.id){ try{toast("这首歌没有可用音源")}catch(e){} return; }
+    if(!tr||(!tr.id&&!tr.src)){ try{toast("这首歌没有可用音源")}catch(e){} return; }
     var a=mmEnsureAudio(); if(!a) return;
+    a.loop=(MM.mode==="one");
+    if(tr.src){
+      MM.track=tr; a.src=tr.src; try{ a.load(); }catch(e){}
+      var pr0=a.play(); if(pr0&&pr0.then) pr0.then(function(){ mmSyncPlayBtn(); }).catch(function(){ try{toast("点一下播放键再试一次")}catch(e){} });
+      mmUpdateNow(); mmSyncPlayBtn();
+      try{ MM.roomMsgs.push({who:"sys",text:"正在一起听《"+(tr.title||"未知歌曲")+"》",ts:Date.now()}); if(MM.roomMsgs.length>80) MM.roomMsgs=MM.roomMsgs.slice(-80); mmSave(); mrRenderChat(); }catch(e){}
+      return;
+    }
     var path="/song/url?id="+encodeURIComponent(tr.id)+(MM.cookie?("&cookie="+encodeURIComponent(MM.cookie)):"");
     try{ toast("正在获取播放链接…"); }catch(e){}
     fetch(MM.api+path,{mode:"cors",credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(t){
