@@ -9337,32 +9337,65 @@ function bindSplash(){
   window.mmCloseTracks=function(){
     var mask=document.getElementById("mm-track-mask"); if(mask) mask.classList.remove("show");
   };
+  var MM_SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
+  function mmUnlockAudio(a){
+    // 手机浏览器要求 play() 必须发生在点击的瞬间：先用一段静音把 audio 解锁，异步拿到链接后再播就不会被拦
+    if(!a) return;
+    try{
+      if(!a._unlocked){
+        a._unlocked=true; a.muted=true;
+        try{ a.src=MM_SILENT; a.load(); }catch(e){}
+        var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){});
+      }
+    }catch(e){}
+  }
+  function mmTryPlay(a, retryToast){
+    if(!a) return;
+    try{ a.muted=false; }catch(e){}
+    var pr=a.play();
+    if(pr&&pr.then){
+      pr.then(function(){ mmSyncPlayBtn(); mmFloatSync(); }).catch(function(){
+        try{ toast(retryToast||"点一下播放键再试一次"); }catch(e){}
+        mmSyncPlayBtn();
+      });
+    }
+  }
   function mmPlayTrack(tr){
     if(!tr||(!tr.id&&!tr.src)){ try{toast("这首歌没有可用音源")}catch(e){} return; }
     var a=mmEnsureAudio(); if(!a) return;
     a.loop=(MM.mode==="one");
+    a.preload="auto";
+    mmUnlockAudio(a);
     if(tr.src){
-      MM.track=tr; a.src=tr.src; try{ a.load(); }catch(e){}
-      var pr0=a.play(); if(pr0&&pr0.then) pr0.then(function(){ mmSyncPlayBtn(); }).catch(function(){ try{toast("点一下播放键再试一次")}catch(e){} });
+      MM.track=tr; MM._floatClosed=""; a.src=tr.src; try{ a.load(); }catch(e){}
+      mmTryPlay(a);
       mmUpdateNow(); mmSyncPlayBtn(); mmUpdateRoomPeople();
       try{ MM.roomMsgs.push({who:"sys",text:"正在一起听《"+(tr.title||"未知歌曲")+"》",ts:Date.now()}); if(MM.roomMsgs.length>80) MM.roomMsgs=MM.roomMsgs.slice(-80); mmSave(); mrRenderChat(); }catch(e){}
       return;
     }
-    var path="/song/url?id="+encodeURIComponent(tr.id)+(MM.cookie?("&cookie="+encodeURIComponent(MM.cookie)):"");
+    function fetchUrl(extra){
+      var path="/song/url?id="+encodeURIComponent(tr.id)+(extra||"")+(MM.cookie?("&cookie="+encodeURIComponent(MM.cookie)):"");
+      return fetch(MM.api+path,{mode:"cors",credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(t){
+        var d=t&&t.data&&t.data[0];
+        return (d&&(d.url||(d.data&&d.data.url)))||"";
+      });
+    }
     try{ toast("正在获取播放链接…"); }catch(e){}
-    fetch(MM.api+path,{mode:"cors",credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(t){
-      var d=t&&t.data&&t.data[0];
-      var url=d&&(d.url||(d.data&&d.data.url));
+    fetchUrl("").then(function(u){
+      if(u) return u;
+      return fetchUrl("&br=128000").catch(function(){ return ""; });   // 没有链接时换个音质再试一次
+    }).then(function(url){
       if(!url){
         try{ toast("这首歌暂时没有播放链接（可能要 VIP 或版权受限），换一首试试"); }catch(e){}
+        MM.track=null; mmUpdateNow(); mmSyncPlayBtn(); mmFloatSync();
         return;
       }
-      MM.track=tr;
+      if(/^http:\/\//.test(url)) url=url.replace(/^http:\/\//,"https://");   // 升级 https，避免手机 WebView 拦截混合内容
+      MM.track=tr; MM._floatClosed="";
       a.src=url;
       try{ a.load(); }catch(e){}
-      var pr=a.play();
-      if(pr&&pr.then){ pr.then(function(){ mmSyncPlayBtn(); }).catch(function(){ try{toast("点一下播放键再试一次")}catch(e){} }); }
-      mmPushRecent(tr); mmUpdateNow(); mmSyncPlayBtn();
+      mmTryPlay(a,"点一下播放键再试一次");
+      mmPushRecent(tr); mmUpdateNow(); mmSyncPlayBtn(); mmUpdateRoomPeople();
       try{ MM.roomMsgs.push({who:"sys",text:"正在一起听《"+(tr.title||"未知歌曲")+"》",ts:Date.now()}); if(MM.roomMsgs.length>80) MM.roomMsgs=MM.roomMsgs.slice(-80); mmSave(); mrRenderChat(); }catch(e){}
     }).catch(function(){ try{toast("获取播放链接失败，请检查网络")}catch(e){} });
   }
