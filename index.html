@@ -1614,6 +1614,14 @@ body.dual-on .dual-view{display:flex}
 .ic-bio textarea::placeholder{color:#a4aab3}
 .ic-set-sub{font-size:13px;color:#9aa0a9;padding:4px 14px 8px;background:#fff}
 .ic-set-peerhead{font-size:13px;color:#9aa0a9;padding:2px 14px 8px;background:#f5f6f8;margin-top:0}
+
+/* 第二页左侧两个可编辑气泡（与参考图一致） */
+#v-home .hc2-bubbles{flex:0 0 46%;gap:11px}
+#v-home .hc2-bub{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
+#v-home .hc2-bub.r{flex-direction:row}
+#v-home .hc2-bav{width:29px;height:29px;flex:0 0 29px;border:2px solid #fff;box-shadow:0 4px 10px rgba(40,48,62,.12);background:#eef0f3}
+#v-home .hc2-btxt{flex:0 1 auto;max-width:calc(100% - 34px);background:#fff;border:none;border-radius:999px;padding:9px 9px;font-size:11px;font-weight:600;color:#858c96;line-height:1.35;letter-spacing:0;text-align:center;box-shadow:0 7px 18px rgba(50,60,80,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-home .hc2-bub.r .hc2-btxt{text-align:center}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -2394,7 +2402,7 @@ function normalize(o){
   if(!Array.isArray(o.annivs)) o.annivs = [];
   if(!Array.isArray(o.phoneChecks)) o.phoneChecks=[];
   if(!Array.isArray(o.chatLocks)) o.chatLocks=[];
-  { const hd={cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你"};
+  { const hd={cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"};
     if(!o.home || typeof o.home!=="object") o.home=hd;
     else Object.keys(hd).forEach(k=>{ if(o.home[k]==null) o.home[k]=hd[k]; }); if(o.home.quote==="世界崩塌的时候，我们也紧紧相拥好吗") o.home.quote=hd.quote; }
   if(!o.careLog || typeof o.careLog!=="object") o.careLog={};
@@ -2573,7 +2581,7 @@ function blankState(){
                care:{on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28} },
     imgs: [],
     me: {name:"我", avatar:null},
-    home: {cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你"},
+    home: {cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"},
     icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
     stk: [], stkMigrated: true,
     lastActive: now(),
@@ -5642,7 +5650,7 @@ function offlineCatchUp(){
 
 /* ---------------- 首页 ---------------- */
 function homeCfg(){
-  const hd={cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你"};
+  const hd={cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"};
   if(!S.home || typeof S.home!=="object") S.home=JSON.parse(JSON.stringify(hd));
   Object.keys(hd).forEach(k=>{ if(S.home[k]==null) S.home[k]=hd[k]; });
   return S.home;
@@ -5721,18 +5729,10 @@ function renderHomeNow(){
 }
 function renderHomeBubbles(){
   const el=document.getElementById("homeBubbles"); if(!el) return;
-  const r=(S.roles||[])[0];
-  if(!r){ el.innerHTML='<div class="hc2-bub" onclick="openChatList()"><span class="hc2-bav">'+hcPersonSvg(16)+'</span><span class="hc2-btxt">点我找联系人</span></div>'; return; }
-  let th=[]; try{ th=threadOf(r.id)||[]; }catch(e){}
-  const last=th.slice(-2);
-  if(!last.length){ el.innerHTML='<div class="hc2-bub" onclick="openChatList()"><span class="hc2-bav">'+hcPersonSvg(16)+'</span><span class="hc2-btxt">点我聊天</span></div>'; return; }
-  const meAv=(S.me&&S.me.avatar)?'<img src="'+S.me.avatar+'" alt="">':hcPersonSvg(15);
-  const rAv=r.avatar?'<img src="'+r.avatar+'" alt="">':hcPersonSvg(15);
-  el.innerHTML=last.map(m=>{
-    const mine=m.from!=="him";
-    const txt=String(m.text||"[系统消息]").replace(/\s+/g," ").slice(0,16)||"…";
-    return '<div class="hc2-bub'+(mine?" r":"")+'" onclick="openChat(\''+r.id+'\')"><span class="hc2-bav">'+(mine?meAv:rAv)+'</span><span class="hc2-btxt">'+esc(txt)+'</span></div>';
-  }).join("");
+  const h=homeCfg(); const r=(S.roles||[])[0];
+  const rAv=(r&&r.avatar)?'<img src="'+r.avatar+'" alt="">':hcPersonSvg(18);
+  const keys=[["bubble1","我加了好多功能呀"],["bubble2","(^▽^)"]];
+  el.innerHTML=keys.map(it=>'<div class="hc2-bub r" onclick="editHomeField(\''+it[0]+'\',\'气泡文字\')"><span class="hc2-btxt">'+esc(h[it[0]]||it[1])+'</span><span class="hc2-bav">'+rAv+'</span></div>').join("");
 }
 function renderHomePolaroid(){
   const el=document.getElementById("homePolaroid"); if(!el) return;
@@ -5787,7 +5787,7 @@ function saveHomeField(){
   const key=_homeFieldKey;
   h[key]=v;
   save(); closeSheet();
-  renderHomeProfile(); renderHomeClock(); renderHomeQuote(); renderHomePolaroid();
+  renderHomeProfile(); renderHomeClock(); renderHomeQuote(); renderHomePolaroid(); renderHomeBubbles();
   toast("改好啦");
 }
 function homeQiSvg(kind){
