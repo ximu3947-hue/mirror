@@ -7076,17 +7076,70 @@ function imPickReply(arr){
   if(arr.length>1 && v===_im.lastReply){ v=arr[(arr.indexOf(v)+1)%arr.length]; }
   _im.lastReply=v; return v;
 }
+function imCardPool(){
+  const r=imRole();
+  const ul=new Set(S.gLock||[]), sl=new Set((r&&Array.isArray(r.gLock))?r.gLock:[]);
+  const ok=(c,lk)=>!(c.g && c.g!=="通用" && lk.has(c.g));
+  const out=[], seen={};
+  const add=(c,prefix,lk)=>{
+    if(!c||!c.t||!ok(c,lk)) return;
+    const t=String(c.t).trim(); if(!t||seen[t]) return;
+    seen[t]=1; out.push({id:prefix+"_"+c.id,t:t,g:c.g||"通用"});
+  };
+  (S.cards||[]).forEach(c=>add(c,"g",ul));
+  if(r && Array.isArray(r.cards)) r.cards.forEach(c=>add(c,"r",sl));
+  return out;
+}
+function imPickReplyCard(q){
+  const pool=imCardPool(); if(!pool.length) return "";
+  const s=String(q||"").trim();
+  let pick=null;
+  if(!s){
+    pick=pool[Math.floor(Math.random()*pool.length)];
+  } else {
+    const extra=[];
+    if(/哥/.test(s)) extra.push("想你 喜欢 在呢 怎么啦");
+    if(/饿|吃/.test(s)) extra.push("吃饭 饭");
+    if(/累|困/.test(s)) extra.push("好累 疲惫 休息");
+    if(/晚安|睡/.test(s)) extra.push("晚安 睡觉");
+    if(/早安|^早/.test(s)) extra.push("早安 起床");
+    if(/难过|伤心|哭|委屈|不开心/.test(s)) extra.push("难过 抱抱 别难过");
+    if(/回我|理我|在吗|在干嘛|干嘛呢/.test(s)) extra.push("在呢 怎么啦 想你");
+    const qs=s+(extra.length?" "+extra.join(" "):"");
+    const scored=pool.map(c=>({c:c,v:cardScore(qs,c.t,c.g)}));
+    scored.sort((a,b)=>b.v-a.v);
+    const best=scored[0].v;
+    if(best<=0.02){
+      pick=pool[Math.floor(Math.random()*pool.length)];
+    } else {
+      const K=Math.min(8,scored.length);
+      const top=scored.slice(0,K).filter(x=>x.v>=best*0.55);
+      const bag=top.length?top:scored.slice(0,K);
+      pick=bag[Math.floor(Math.random()*bag.length)].c;
+    }
+  }
+  if(!pick) return "";
+  if(pool.length>1 && pick.t===_im.lastReply){
+    const alts=pool.filter(c=>c.t!==_im.lastReply);
+    if(alts.length) pick=alts[Math.floor(Math.random()*alts.length)];
+  }
+  _im.lastReply=pick.t; return pick.t;
+}
 function imMakeReply(kind,last){
   const r=imRole();
+  if(kind==="sticker"){
+    const ids=imStickerIds("him").filter(id=>!last||id!==last.sid);
+    if(ids.length && Math.random()<0.55) return {type:"sticker",sid:ids[Math.floor(Math.random()*ids.length)]};
+    const sc=imPickReplyCard("哈哈 可爱");
+    return {type:"text",text:sc||imPickReply(["哈哈，这张好可爱","怎么突然发这个逗我呀","收到啦，我也回你一个","嘿嘿，被我抓到了吧"])};
+  }
+  const cardQ=kind==="text"?String((last&&last.text)||""):({pat:"在呢 怎么啦 想你",transfer:"谢谢 收到 喜欢你",survey:"好的 收到 认真",image:"喜欢 好看 开心"}[kind]||"");
+  const cardTxt=imPickReplyCard(cardQ);
+  if(cardTxt) return {type:"text",text:cardTxt};
   if(kind==="pat") return {type:"text",text:imPickReply(["拍我干嘛呀，想我了就直说嘛","嗯？我在呢，怎么啦","再拍我就要抱你啦"])};
   if(kind==="transfer") return {type:"text",text:imPickReply(["收到啦，怎么突然给我转钱呀？","谢谢宝宝，钱我收下啦，想买什么跟我说","转这么多给我呀，那我要给你买好吃的"])};
   if(kind==="survey") return {type:"text",text:imPickReply(["问卷我看到啦，等我认真填完发给你～","好呀，我一定好好答","收到问卷啦，给我一点时间想想"])};
   if(kind==="image") return {type:"text",text:imPickReply(["这张我存下来啦，很好看","拍得真好，我多看了好几遍","收到啦，你发什么我都喜欢看"])};
-  if(kind==="sticker"){
-    const ids=imStickerIds("him").filter(id=>!last||id!==last.sid);
-    if(ids.length && Math.random()<0.55) return {type:"sticker",sid:ids[Math.floor(Math.random()*ids.length)]};
-    return {type:"text",text:imPickReply(["哈哈，这张好可爱","怎么突然发这个逗我呀","收到啦，我也回你一个","嘿嘿，被我抓到了吧"])};
-  }
   const t=String((last&&last.text)||"").trim();
   if(/回我|理我|怎么不回|人呢|在吗|在不在/.test(t)) return {type:"text",text:imPickReply(["我在呢我在呢，刚才没看手机，宝宝别急～","来啦来啦，怎么可能不回你","在呢，刚忙完就来找你了"])};
   if(/哥哥/.test(t)) return {type:"text",text:imPickReply(["在呢，怎么啦？","哥哥在，宝宝想说什么","嗯？叫我干嘛呀"])};
