@@ -1418,8 +1418,9 @@ body.dual-on .dual-view{display:flex}
 .hc-photo .ph{font-size:10px;color:#8f96a0;text-align:center;line-height:1.6;padding:10px}
 .hc-cap{font-family:Georgia,"Times New Roman",serif;font-size:10.5px;letter-spacing:1.2px;color:#3e444d;text-align:center;margin-top:7px;cursor:pointer;word-break:break-word}
 .hc-lower .ins-quick{flex:1;min-width:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.hc-lower .ins-quick .ins-qi{padding:10px 4px 8px;border-radius:16px;font-size:10.5px;gap:4px;justify-content:center}
-.hc-lower .ins-quick .ins-qi .qi-ic svg{width:20px;height:20px}
+.hc-lower .ins-quick .ins-qi{padding:10px 4px 8px;border-radius:16px;font-size:10.5px;gap:5px;justify-content:center;color:#33373d}
+.hc-lower .ins-quick .ins-qi .qi-ic{color:#2b2f35}
+.hc-lower .ins-quick .ins-qi .qi-ic svg{width:23px;height:23px}
 #v-home .hc-lower .ins-qi:nth-child(6){display:flex}
 </style>
 <style id="skinCSS"></style>
@@ -5512,17 +5513,28 @@ function saveHomeField(){
   renderHomeProfile(); renderHomeQuote(); renderHomePolaroid();
   toast("改好啦");
 }
+function homeQiSvg(kind){
+  const P={
+    friends:'<circle cx="9" cy="8" r="3.1"/><path d="M3.4 19.4c.4-3.1 2.6-5 5.6-5s5.2 1.9 5.6 5"/><path d="M15.4 5.6a2.9 2.9 0 0 1 0 5.4"/><path d="M17.3 14.7c2 .6 3.2 2.3 3.4 4.7"/>',
+    music:'<path d="M9.2 17.6V6.3l9.2-1.8v11.2"/><ellipse cx="6.6" cy="17.7" rx="2.6" ry="2.2"/><ellipse cx="15.8" cy="15.9" rx="2.6" ry="2.2"/>',
+    mail:'<rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.2"/><path d="m4.2 7.4 7.8 5.8 7.8-5.8"/>',
+    shop:'<path d="M4.2 9.4 5.5 4.9h13L19.8 9.4"/><path d="M4.2 9.4c0 1.2.9 2 2 2s2-.8 2-2c0 1.2.9 2 2 2s2-.8 2-2c0 1.2.9 2 2 2s2-.8 2-2c0 1.2.9 2 2 2s1.9-.8 2-2"/><path d="M5.4 11.6v7.3c0 .7.5 1.2 1.2 1.2h10.8c.7 0 1.2-.5 1.2-1.2v-7.3"/><path d="M9.6 20.1v-4.7h4.8v4.7"/>',
+    book:'<path d="M12 6.6C10 4.9 7.1 4.6 4.2 5.1v12.6c2.9-.5 5.8-.2 7.8 1.5 2-1.7 4.9-2 7.8-1.5V5.1c-2.9-.5-5.8-.2-7.8 1.5z"/><path d="M12 6.6v12.6"/>',
+    heart:'<path d="M12 20.1S4 15.4 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z"/>'
+  };
+  return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+(P[kind]||"")+'</svg>';
+}
 function renderHomeQuick(){
   const el=document.getElementById("homeQuick"); if(!el) return;
   const items=[
-    ['camera','朋友圈','openMoments()'],
+    ['friends','朋友圈','openMoments()'],
     ['music','音乐','openMirrorMusic()'],
     ['mail','信件','openLetters()'],
-    ['backup','零钱','openWallet()'],
-    ['cards','字卡','openCardManage()'],
-    ['dice','小动作','openMjActs()']
+    ['shop','零钱','openWallet()'],
+    ['book','字卡','openCardManage()'],
+    ['heart','小动作','openMjActs()']
   ];
-  el.innerHTML=items.map(it=>'<div class="ins-qi" onclick="'+it[2]+'"><span class="qi-ic">'+ic(it[0],23)+'</span><span>'+it[1]+'</span></div>').join("");
+  el.innerHTML=items.map(it=>'<div class="ins-qi" onclick="'+it[2]+'"><span class="qi-ic">'+homeQiSvg(it[0])+'</span><span>'+it[1]+'</span></div>').join("");
 }
 function renderHome(){
   try{ renderAnnivCard(); }catch(e){}
