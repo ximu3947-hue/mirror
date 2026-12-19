@@ -1761,6 +1761,26 @@ body.dual-on .dual-view{display:flex}
 .wt-modalbtns button{flex:1;height:46px;border:none;border-radius:12px;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
 .wt-mcancel{background:#f1f2f5;color:#3a3f47}
 .wt-mok{background:#17191d;color:#fff}
+
+/* 纪念日 · 斜纹换成天数 + 双头像 */
+.hc2-annivrow{display:block;margin:2px 14px 16px}
+#v-home .hc2-annivrow #annivCard{width:100%;min-width:0}
+.anniv2{background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.98);border-radius:26px;padding:10px 10px 15px;box-shadow:0 10px 24px rgba(50,60,80,.09);cursor:pointer;text-align:center;box-sizing:border-box;position:relative}
+.anniv2-cover{position:relative;border-radius:19px;background:linear-gradient(155deg,#f4f6f9 0%,#edf0f4 55%,#f3f5f8 100%);padding:13px 12px 30px;overflow:hidden}
+.anniv2-cover:before{content:"✦";position:absolute;left:15px;top:12px;font-size:10px;color:#b6bec9}
+.anniv2-cover:after{content:"✦";position:absolute;right:15px;bottom:22px;font-size:10px;color:#b6bec9}
+.anniv2-edit{position:absolute;right:13px;top:10px;font-size:10.5px;color:#8f98a4;z-index:2}
+.anniv2-kicker{font-size:9px;letter-spacing:2.6px;color:#99a2ae;font-weight:700}
+.anniv2-days{font-size:12px;font-weight:700;color:#555d68;margin-top:4px;letter-spacing:.6px}
+.anniv2-num{font-size:54px;font-weight:800;line-height:1.02;color:#171a1f;letter-spacing:-1.2px;margin-top:1px;font-variant-numeric:tabular-nums}
+.anniv2-unit{font-size:11px;color:#6f7782;letter-spacing:2px;margin-top:0}
+.anniv2-sub{font-size:9.5px;color:#929aa5;margin-top:5px;line-height:1.45;padding:0 4px}
+.anniv2-next{font-size:9.5px;color:#4a515b;margin-top:3px;font-weight:600;line-height:1.4;padding:0 6px}
+.anniv2-duo{display:flex;justify-content:center;align-items:center;margin-top:-26px;position:relative;z-index:2}
+.anniv2-av{width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#e9edf2;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(50,60,80,.14);box-sizing:border-box;flex:0 0 58px}
+.anniv2-av+.anniv2-av{margin-left:-12px}
+.anniv2-av img,.anniv2-av svg{width:100%;height:100%;object-fit:cover;display:block}
+.anniv2-cap{font-size:14.5px;font-weight:700;color:#4c525b;letter-spacing:1.4px;margin-top:8px}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -4646,11 +4666,16 @@ function annivDate(s){
 }
 function annivToday0(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
 function annivDiffDays(a,b){ return Math.round((b.getTime()-a.getTime())/86400000); }
+function anniv2Av(kind){
+  if(kind==="me") return (S.me&&S.me.avatar)?'<img src="'+S.me.avatar+'" alt="">':hcPersonSvg(32);
+  const r=acRole(); return (r&&r.avatar)?'<img src="'+r.avatar+'" alt="">':hcPersonSvg(32);
+}
 function renderAnnivCard(){
   const el=document.getElementById("annivCard"); if(!el) return;
+  const duo='<div class="anniv2-duo"><span class="anniv2-av">'+anniv2Av("him")+'</span><span class="anniv2-av">'+anniv2Av("me")+'</span></div><div class="anniv2-cap">你在左边 我紧靠右</div>';
   const st=annivDate(S.annivStart);
   if(!st){
-    el.innerHTML='<div class="annivcard ins-anniv" onclick="openAnnivPanel()"><div class="ac-kicker">OUR DAYS</div><div class="ac-days">在一起的日子还没开始</div><div class="ac-sub">点这里设置开始日期，还能添加纪念日倒数 ›</div></div>';
+    el.innerHTML='<div class="anniv2" onclick="openAnnivPanel()"><div class="anniv2-cover"><span class="anniv2-edit">管理 ›</span><div class="anniv2-kicker">OUR DAYS</div><div class="anniv2-days" style="margin-top:10px">在一起的日子还没开始</div><div class="anniv2-sub" style="margin-top:8px">点这里设置开始日期，还能添加纪念日倒数 ›</div></div>'+duo+'</div>';
     return;
   }
   const t0=annivToday0();
@@ -4665,9 +4690,9 @@ function renderAnnivCard(){
   let nextHtml="";
   if(nexts.length){
     const n=nexts[0];
-    nextHtml='<div class="ac-next">'+(n.days===0?("🎉 今天就是「"+esc(n.name)+"」"):("下一个纪念日：「"+esc(n.name)+"」还有 "+n.days+" 天"))+'</div>';
+    nextHtml='<div class="anniv2-next">'+(n.days===0?("🎉 今天就是「"+esc(n.name)+"」"):("下一个纪念日：「"+esc(n.name)+"」还有 "+n.days+" 天"))+'</div>';
   }
-  el.innerHTML='<div class="annivcard ins-anniv" onclick="openAnnivPanel()"><span class="ac-edit">管理 ›</span><div class="ac-kicker">OUR DAYS</div><div class="ac-days">在一起第</div><div class="ac-num">'+days+'</div><div class="ac-dayunit">天</div><div class="ac-sub">从 '+esc(S.annivStart)+' 开始 · 已经一起走过 '+days+' 天</div>'+nextHtml+'</div>';
+  el.innerHTML='<div class="anniv2" onclick="openAnnivPanel()"><div class="anniv2-cover"><span class="anniv2-edit">管理 ›</span><div class="anniv2-kicker">OUR DAYS</div><div class="anniv2-days">在一起第</div><div class="anniv2-num">'+days+'</div><div class="anniv2-unit">天</div><div class="anniv2-sub">从 '+esc(S.annivStart)+' 开始 · 已经一起走过 '+days+' 天</div>'+nextHtml+'</div>'+duo+'</div>';
 }
 function openAnnivPanel(){
   const list=Array.isArray(S.annivs)?S.annivs:[];
