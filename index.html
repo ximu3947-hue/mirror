@@ -971,119 +971,128 @@ body.rd-off .rdmark{display:none}
 .ci-row>.cardbtn,.ci-row>.sendbtn{width:38px;height:38px}
 .ci-row>input{min-width:0}
 
-/* ---------- 音乐小屋（Mirror 原生版） ---------- */
-#v-music{background:#fff;color:#111;padding-bottom:36px}
-#v-music .mm-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.04)}
-#v-music .mm-top .bk{border:0;background:transparent;font-size:30px;line-height:1;color:#3478F6;padding:0 8px 2px;font-family:inherit}
-#v-music .mm-top .tt{font-size:18px;font-weight:800}
-#v-music .mm-top .sp{width:42px}
-#v-music .mm-body{max-width:560px;margin:0 auto;padding:8px 18px 24px}
-.mm-hero{display:flex;align-items:center;gap:14px;margin-top:8px}
-.mm-avatar{position:relative;width:78px;height:78px;border-radius:50%;flex:0 0 78px;background:linear-gradient(135deg,#dfe4ec,#b8c2d4);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+/* ---------- 音乐小屋（布局参考十一，视觉用 Mirror 自己的玻璃主题） ---------- */
+#v-music,#v-music-room{background:transparent;color:var(--txt);padding-bottom:36px}
+#v-music .mm-top,#v-music-room .mm-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 9px;background:rgba(255,255,255,.34);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-bottom:1px solid rgba(255,255,255,.45)}
+#v-music .mm-top .bk,#v-music-room .mm-top .bk{border:0;background:transparent;font-size:30px;line-height:1;color:var(--txt);padding:0 8px 2px;font-family:inherit;cursor:pointer}
+#v-music .mm-top .tt,#v-music-room .mm-top .tt{font-size:18px;font-weight:700;letter-spacing:.5px}
+#v-music .mm-top .sp,#v-music-room .mm-top .sp{width:42px}
+#v-music .mm-body,.mm-room-body{max-width:560px;margin:0 auto;padding:10px 18px 24px}
+.mm-hero{display:flex;align-items:center;gap:14px;margin-top:8px;padding:14px;border-radius:22px;background:var(--card);border:var(--glassline);backdrop-filter:var(--glass2);-webkit-backdrop-filter:var(--glass2);box-shadow:var(--shadow)}
+.mm-avatar{position:relative;width:74px;height:74px;border-radius:50%;flex:0 0 74px;background:var(--pri-grad);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;overflow:hidden;box-shadow:0 6px 16px rgba(20,24,30,.14)}
 .mm-avatar img{width:100%;height:100%;object-fit:cover;display:none}
-.mm-avatar .mm-v{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.mm-avatar .mm-v{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.92)}
 .mm-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mm-name-row h1{font-size:23px;margin:0;font-weight:800;line-height:1.25}
-.mm-online{display:inline-flex;align-items:center;gap:5px;border:1px solid #e3e6eb;border-radius:999px;padding:2px 9px;font-size:11px;color:#444}
-.mm-online i{width:6px;height:6px;border-radius:50%;background:#3478F6;display:inline-block}
-.mm-handle{font-size:12.5px;color:#7b828d;margin-top:6px}
-.mm-bio{font-size:14px;font-weight:700;margin:16px 0 0;line-height:1.55}
-.mm-stats{display:flex;gap:6px;align-items:baseline;margin-top:12px;font-size:13px;color:#666;flex-wrap:wrap}
-.mm-stats b{color:#111;font-size:15px;margin-right:3px}
+.mm-name-row h1{font-size:21px;margin:0;font-weight:700;line-height:1.25;letter-spacing:.3px}
+.mm-online{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(120,130,145,.2);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--sub);background:rgba(255,255,255,.35)}
+.mm-online i{width:6px;height:6px;border-radius:50%;background:var(--pri);display:inline-block}
+.mm-handle{font-size:12.5px;color:var(--sub);margin-top:6px}
+.mm-bio{font-size:14px;font-weight:600;margin:16px 2px 0;line-height:1.55;color:var(--txt)}
+.mm-stats{display:flex;gap:6px;align-items:baseline;margin:12px 2px 0;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.mm-stats b{color:var(--txt);font-size:15px;margin-right:3px}
 .mm-stats span{margin-right:8px}
-.mm-login{width:100%;margin-top:14px;border:1px solid #e4e6ea;background:#f7f8fa;color:#1c1f26;border-radius:13px;padding:11px 12px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer}
-.mm-now{display:flex;align-items:center;gap:12px;margin-top:16px;border:1px solid #eceef1;border-radius:18px;padding:12px;background:#fff;box-shadow:0 4px 16px rgba(20,24,40,.05)}
-.mm-now-cover{width:54px;height:54px;border-radius:12px;overflow:hidden;background:#eef0f3;display:flex;align-items:center;justify-content:center;color:#c2c7d0;font-size:22px;flex:0 0 54px}
+.mm-login{width:100%;margin-top:14px;border:var(--glassline);background:var(--card);color:var(--txt);border-radius:16px;padding:11px 12px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:var(--shadow)}
+.mm-login:active{background:var(--pri-soft)}
+.mm-now{display:flex;align-items:center;gap:12px;margin-top:16px;border:var(--glassline);border-radius:20px;padding:12px;background:var(--card);backdrop-filter:var(--glass2);-webkit-backdrop-filter:var(--glass2);box-shadow:var(--shadow)}
+.mm-now-cover{width:54px;height:54px;border-radius:14px;overflow:hidden;background:var(--pri-soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:22px;flex:0 0 54px}
 .mm-now-cover img{width:100%;height:100%;object-fit:cover}
 .mm-now-info{flex:1;min-width:0}
-.mm-now-kicker{font-size:11px;color:#8a909a}
+.mm-now-kicker{font-size:11px;color:var(--sub)}
 .mm-now-title{font-size:15px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-now-artist{font-size:12px;color:#7b828d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-play{width:44px;height:44px;border-radius:50%;border:0;background:#111;color:#fff;font-size:16px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mm-now-artist{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-play{width:44px;height:44px;border-radius:50%;border:0;background:var(--pri-grad);color:#fff;font-size:16px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(20,24,30,.18)}
 .mm-sec{margin-top:24px}
-.mm-sec .mm-kick{font-size:10px;letter-spacing:1.2px;color:#9aa0aa}
+.mm-sec .mm-kick{font-size:10px;letter-spacing:1.2px;color:var(--sub);opacity:.75}
 .mm-sec .mm-row{display:flex;align-items:flex-end;gap:8px}
-.mm-sec h2{font-size:20px;margin:2px 0 0;font-weight:800;flex:1}
-.mm-sec em{font-style:normal;font-size:12px;color:#8a909a;margin-bottom:3px;cursor:pointer}
-.mm-pl{display:flex;align-items:center;gap:13px;padding:10px 0;cursor:pointer}
-.mm-pl img,.mm-pl .ph{width:68px;height:68px;border-radius:14px;object-fit:cover;flex:0 0 68px;background:linear-gradient(135deg,#c9d4e6,#8ea4c2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.mm-sec h2{font-size:19px;margin:2px 0 0;font-weight:700;flex:1;letter-spacing:.4px}
+.mm-sec em{font-style:normal;font-size:12px;color:var(--sub);margin-bottom:3px;cursor:pointer}
+.mm-pl{display:flex;align-items:center;gap:13px;padding:10px 12px;margin-top:8px;cursor:pointer;border-radius:18px;background:var(--card);border:var(--glassline);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:0 8px 22px rgba(22,28,36,.06), var(--glass-hi)}
+.mm-pl:active{background:var(--pri-soft)}
+.mm-pl img,.mm-pl .ph{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:0 0 62px;background:var(--pri-grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
 .mm-pl-info{flex:1;min-width:0}
-.mm-pl-title{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-pl-sub{font-size:12px;color:#7b828d;margin-top:5px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-rec{display:flex;align-items:center;gap:11px;padding:8px 0}
-.mm-rec img,.mm-rec .ph{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:0 0 48px;background:#eef0f3;display:flex;align-items:center;justify-content:center;color:#b7bcc5;font-size:18px}
+.mm-pl-title{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-pl-sub{font-size:12px;color:var(--sub);margin-top:5px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-rec{display:flex;align-items:center;gap:11px;padding:9px 11px;margin-top:7px;border-radius:16px;background:var(--card);border:var(--glassline);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.mm-rec img,.mm-rec .ph{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 46px;background:var(--pri-soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:18px}
 .mm-rec-info{flex:1;min-width:0}
-.mm-rec-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-rec-artist{font-size:12px;color:#7b828d;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-rec-play{border:0;background:transparent;color:#3478F6;font-size:12.5px;font-weight:600;padding:6px;cursor:pointer}
-.mm-empty{font-size:12.5px;color:#8a909a;padding:18px 0;text-align:center;line-height:1.7}
-.mm-mask{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.42);display:none;align-items:flex-end;justify-content:center}
+.mm-rec-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-rec-artist{font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-rec-play{border:0;background:transparent;color:var(--pri);font-size:12.5px;font-weight:700;padding:6px;cursor:pointer}
+.mm-empty{font-size:12.5px;color:var(--sub);padding:18px 0;text-align:center;line-height:1.7}
+.mm-mask{position:fixed;inset:0;z-index:10000;background:rgba(20,24,30,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
 .mm-mask.show{display:flex}
-.mm-sheet{width:100%;max-width:460px;max-height:82vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-sizing:border-box;color:#111}
-.mm-sheet h3{margin:0;font-size:16px}
+.mm-sheet{width:100%;max-width:460px;max-height:82vh;overflow-y:auto;background:rgba(255,255,255,.82);backdrop-filter:var(--glass2);-webkit-backdrop-filter:var(--glass2);border:var(--glassline);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-sizing:border-box;color:var(--txt);box-shadow:0 -16px 40px rgba(20,24,30,.18), var(--glass-hi)}
+.mm-sheet h3{margin:0;font-size:16px;font-weight:700}
 .mm-qr-head{display:flex;align-items:center;justify-content:space-between}
-.mm-qr-head button{border:0;background:#f2f3f5;width:30px;height:30px;border-radius:50%;font-size:14px;color:#333;cursor:pointer}
-.mm-qr-slogan{font-size:12px;color:#8a909a;margin-top:4px}
+.mm-qr-head button{border:0;background:var(--pri-soft);width:30px;height:30px;border-radius:50%;font-size:14px;color:var(--txt);cursor:pointer}
+.mm-qr-slogan{font-size:12px;color:var(--sub);margin-top:4px}
 .mm-qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 6px}
-.mm-qr-box img{width:200px;height:200px;border-radius:12px;border:1px solid #eef0f3;object-fit:contain;background:#fff;display:none}
-.mm-qr-st{font-size:12.5px;color:#7b828d;text-align:center;line-height:1.6}
-.mm-qr-btn{display:block;width:100%;border:0;border-radius:12px;padding:11px;font-size:14px;font-weight:700;background:#3478F6;color:#fff;margin-top:8px;font-family:inherit;cursor:pointer}
-.mm-qr-btn.ghost{background:#f2f3f5;color:#333}
-.mm-qr-tip{font-size:11.5px;color:#9aa0aa;text-align:center;margin-top:10px;line-height:1.6}
-.mm-track{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f2f3f5}
-.mm-track img,.mm-track .ph{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:0 0 40px;background:#eef0f3;display:flex;align-items:center;justify-content:center;color:#b7bcc5}
+.mm-qr-box img{width:200px;height:200px;border-radius:16px;border:1px solid rgba(255,255,255,.9);object-fit:contain;background:#fff;display:none;box-shadow:0 6px 18px rgba(20,24,30,.08)}
+.mm-qr-st{font-size:12.5px;color:var(--sub);text-align:center;line-height:1.6}
+.mm-qr-btn{display:block;width:100%;border:0;border-radius:14px;padding:11px;font-size:14px;font-weight:700;background:var(--pri-grad);color:#fff;margin-top:8px;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(20,24,30,.16)}
+.mm-qr-btn:disabled{opacity:.55}
+.mm-qr-btn.ghost{background:var(--pri-soft);color:var(--txt);box-shadow:none}
+.mm-qr-tip{font-size:11.5px;color:var(--sub);text-align:center;margin-top:10px;line-height:1.6}
+.mm-track{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(120,130,145,.12)}
+.mm-track:last-child{border-bottom:0}
+.mm-track img,.mm-track .ph{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:0 0 40px;background:var(--pri-soft);display:flex;align-items:center;justify-content:center;color:var(--sub)}
 .mm-track-info{flex:1;min-width:0}
 .mm-track-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-track-artist{font-size:11.5px;color:#8a909a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-track button{border:0;background:rgba(52,120,246,.1);color:#3478F6;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.mm-track-artist{font-size:11.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-track button{border:0;background:var(--pri-soft);color:var(--pri);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
 
-/* ---------- 一起听房间 ---------- */
-.mm-listen{display:flex;align-items:center;gap:11px;width:100%;margin-top:24px;border:0;border-radius:18px;padding:12px 13px;background:#111;color:#fff;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+/* ---------- 一起听（布局同十一，皮肤跟随 Mirror 主题） ---------- */
+.mm-listen{display:flex;align-items:center;gap:11px;width:100%;margin-top:24px;border:0;border-radius:20px;padding:12px 13px;background:var(--pri-grad);color:#fff;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px rgba(20,24,30,.18), var(--glass-hi)}
 .mm-listen-avs{position:relative;width:48px;height:38px;flex:0 0 48px}
-.mm-listen-avs span{position:absolute;top:0;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c9d4e6,#8ea4c2);border:2px solid #111;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;overflow:hidden}
+.mm-listen-avs span{position:absolute;top:0;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;overflow:hidden;color:#fff}
 .mm-listen-avs span:first-child{left:0;z-index:1}
 .mm-listen-avs span:last-child{right:0}
 .mm-listen-copy{flex:1;min-width:0}
-.mm-listen-title{font-size:14px;font-weight:800}
-.mm-listen-sub{font-size:11px;color:rgba(255,255,255,.62);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-listen-go{font-size:12px;font-weight:700;color:rgba(255,255,255,.9);flex:0 0 auto}
-#v-music-room{background:#fff;color:#111;padding-bottom:24px}
-#v-music-room .mm-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.04)}
-#v-music-room .mm-top .bk{border:0;background:transparent;font-size:30px;line-height:1;color:#3478F6;padding:0 8px 2px;font-family:inherit}
-#v-music-room .mm-top .tt{font-size:18px;font-weight:800}
-#v-music-room .mm-top .sp{width:42px}
-.mm-room-body{max-width:560px;margin:0 auto;padding:14px 18px 10px}
-.mr-pair{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
-.mr-av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#dfe4ec,#b8c2d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.mm-listen-title{font-size:14px;font-weight:700}
+.mm-listen-sub{font-size:11px;color:rgba(255,255,255,.68);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-listen-go{font-size:12px;font-weight:700;color:rgba(255,255,255,.92);flex:0 0 auto}
+.mr-pair{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.mr-av{width:54px;height:54px;border-radius:50%;background:var(--pri-grad);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:16px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 6px 14px rgba(20,24,30,.14);border:2px solid rgba(255,255,255,.85)}
 .mr-link{display:flex;align-items:center;gap:4px;width:58px}
-.mr-line{flex:1;height:2px;background:linear-gradient(90deg,#dfe4ec,#3478F6,#dfe4ec);border-radius:2px}
-.mr-heart{font-size:13px;color:#ff5a7a}
-.mr-names{text-align:center;margin-top:9px;font-size:12.5px;color:#7b828d}
-.mr-names b{color:#111}
-.mr-dist{text-align:center;font-size:11.5px;color:#8a909a;margin-top:4px}
-.mr-disc{width:120px;height:120px;border-radius:50%;margin:18px auto 0;background:linear-gradient(135deg,#e9edf4,#c7d1e2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;overflow:hidden;box-shadow:0 10px 30px rgba(30,50,90,.16);border:6px solid rgba(255,255,255,.8)}
+.mr-line{flex:1;height:2px;background:linear-gradient(90deg,rgba(120,130,145,.15),var(--pri),rgba(120,130,145,.15));border-radius:2px}
+.mr-heart{font-size:13px;color:var(--pri)}
+.mr-names{text-align:center;margin-top:9px;font-size:12.5px;color:var(--sub)}
+.mr-names b{color:var(--txt)}
+.mr-dist{text-align:center;font-size:11.5px;color:var(--sub);margin-top:4px}
+.mr-disc{width:120px;height:120px;border-radius:50%;margin:18px auto 0;background:var(--pri-grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;overflow:hidden;box-shadow:0 12px 30px rgba(20,24,30,.2), var(--glass-hi);border:6px solid rgba(255,255,255,.62)}
 .mr-disc img{width:100%;height:100%;object-fit:cover}
 .mr-disc.playing{animation:mrspin 12s linear infinite}
 @keyframes mrspin{to{transform:rotate(360deg)}}
-.mr-title{text-align:center;font-size:17px;font-weight:800;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mr-artist{text-align:center;font-size:12.5px;color:#7b828d;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-title{text-align:center;font-size:17px;font-weight:700;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-artist{text-align:center;font-size:12.5px;color:var(--sub);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mr-progress{margin:15px auto 0;max-width:360px}
-.mr-bar{height:4px;border-radius:4px;background:#e9ebef;overflow:hidden}
-.mr-bar i{display:block;height:100%;width:0;background:#3478F6;border-radius:4px;transition:width .2s linear}
-.mr-times{display:flex;justify-content:space-between;font-size:10.5px;color:#9aa0aa;margin-top:5px}
+.mr-bar{height:4px;border-radius:4px;background:rgba(120,130,145,.18);overflow:hidden}
+.mr-bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:4px;transition:width .2s linear}
+.mr-times{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);margin-top:5px}
 .mr-controls{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px}
-.mr-controls button{border:0;background:transparent;font-size:22px;color:#1c1f26;padding:8px;cursor:pointer}
-.mr-controls button.main{width:52px;height:52px;border-radius:50%;background:#111;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.mr-chat-head{font-size:12px;font-weight:700;color:#8a909a;margin:22px 0 6px;letter-spacing:.5px}
-.mr-chat{min-height:92px;max-height:230px;overflow-y:auto;background:#f7f8fa;border-radius:16px;padding:10px 10px 6px;display:flex;flex-direction:column;gap:7px}
-.mr-msg{max-width:82%;font-size:12.5px;line-height:1.55;padding:8px 11px;border-radius:14px;word-break:break-word}
-.mr-msg.me{align-self:flex-end;background:#3478F6;color:#fff;border-bottom-right-radius:4px}
-.mr-msg.ta{align-self:flex-start;background:#fff;color:#1c1f26;border:1px solid #eceef2;border-bottom-left-radius:4px}
-.mr-msg.sys{align-self:center;background:transparent;color:#9aa0aa;font-size:10.5px;padding:0}
-.mr-empty{font-size:12px;color:#9aa0aa;text-align:center;margin:auto;padding:14px 0;line-height:1.6}
-.mr-inputrow{display:flex;gap:8px;margin-top:8px}
-.mr-inputrow input{flex:1;min-width:0;border:1px solid #e4e6ea;border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;background:#fff}
-.mr-inputrow button{border:0;border-radius:12px;background:#3478F6;color:#fff;font-size:13px;font-weight:700;padding:0 16px;font-family:inherit;cursor:pointer}
+.mr-controls button{border:0;background:transparent;font-size:22px;color:var(--txt);padding:8px;cursor:pointer}
+.mr-controls button.main{width:52px;height:52px;border-radius:50%;background:var(--pri-grad);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(20,24,30,.2);border:1px solid rgba(255,255,255,.4)}
+.mr-chat-head{font-size:12px;font-weight:700;color:var(--sub);margin:22px 2px 8px;letter-spacing:.5px}
+.mr-chat{min-height:92px;max-height:230px;overflow-y:auto;background:var(--card);border:var(--glassline);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-radius:20px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--glass-hi)}
+.mr-msg{max-width:82%;font-size:12.5px;line-height:1.55;padding:8px 11px;border-radius:15px;word-break:break-word}
+.mr-msg.me{align-self:flex-end;background:var(--pri-grad);color:#fff;border-bottom-right-radius:5px}
+.mr-msg.ta{align-self:flex-start;background:rgba(255,255,255,.82);color:var(--txt);border:1px solid rgba(255,255,255,.9);border-bottom-left-radius:5px;box-shadow:0 2px 8px rgba(20,24,30,.05)}
+.mr-msg.sys{align-self:center;background:transparent;color:var(--sub);font-size:10.5px;padding:0}
+.mr-empty{font-size:12px;color:var(--sub);text-align:center;margin:auto;padding:14px 0;line-height:1.6}
+.mr-inputrow{display:flex;gap:8px;margin-top:10px}
+.mr-inputrow input{flex:1;min-width:0;border:var(--glassline);border-radius:14px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;background:var(--card);color:var(--txt);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.mr-inputrow button{border:0;border-radius:14px;background:var(--pri-grad);color:#fff;font-size:13px;font-weight:700;padding:0 16px;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(20,24,30,.14)}
+
+.mm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mm-tool{flex:1;min-width:96px;border:var(--glassline);background:var(--card);color:var(--txt);border-radius:13px;padding:9px 8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:0 6px 16px rgba(22,28,36,.05)}
+.mm-tool:active{background:var(--pri-soft)}
+.mm-search-row{display:flex;gap:8px;margin-top:10px}
+.mm-search-row input{flex:1;min-width:0;border:var(--glassline);border-radius:13px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;background:var(--card);color:var(--txt);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.mm-search-row button{border:0;border-radius:13px;background:var(--pri-grad);color:#fff;font-size:13px;font-weight:700;padding:0 15px;font-family:inherit;cursor:pointer}
+.mm-add-input{width:100%;box-sizing:border-box;min-height:90px;margin-top:10px;border:var(--glassline);border-radius:14px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;background:var(--card);color:var(--txt);resize:vertical;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.mm-track-acts{display:flex;gap:6px;flex:0 0 auto}
+.mm-track-acts button{padding:6px 9px;font-size:11.5px;white-space:nowrap}
+.mm-track-acts button.push{background:var(--pri-soft)}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1180,6 +1189,11 @@ body.rd-off .rdmark{display:none}
         <div><b id="mm-stat-time">0m</b><span>一起听</span></div>
       </div>
       <button class="mm-login" id="mm-login-btn" onclick="mmLoginClick()">🎵 扫码登录 · 网易云音乐</button>
+      <div class="mm-tools">
+        <button class="mm-tool" onclick="mmOpenSearch()">🔍 搜索歌曲</button>
+        <button class="mm-tool" onclick="mmOpenAdd(false)">＋ 添加歌曲链接</button>
+        <button class="mm-tool" onclick="mmOpenAdd(true)">🎵 批量导入歌曲</button>
+      </div>
       <div class="mm-now">
         <div class="mm-now-cover" id="mm-now-cover">♪</div>
         <div class="mm-now-info">
@@ -1252,6 +1266,26 @@ body.rd-off .rdmark{display:none}
       </div>
       <button class="mm-qr-btn" id="mm-qr-retry" onclick="mmQrStart()">刷新二维码</button>
       <div class="mm-qr-tip">打开网易云音乐 App → 右上角「扫一扫」→ 在手机上确认登录<br>登录信息只保存在这台设备的浏览器里</div>
+    </div>
+  </div>
+
+  <!-- 搜索歌曲弹层 -->
+  <div class="mm-mask" id="mm-search-mask" onclick="if(event.target===this)mmCloseSearch()">
+    <div class="mm-sheet">
+      <div class="mm-qr-head"><h3>搜索歌曲</h3><button onclick="mmCloseSearch()">✕</button></div>
+      <div class="mm-search-row"><input id="mm-search-input" placeholder="搜歌名 / 歌手，例：晴天 周杰伦" onkeydown="if(event.key==='Enter')mmDoSearch()"><button onclick="mmDoSearch()">搜索</button></div>
+      <div id="mm-search-list" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- 添加/批量导入歌曲弹层 -->
+  <div class="mm-mask" id="mm-add-mask" onclick="if(event.target===this)mmCloseAdd()">
+    <div class="mm-sheet">
+      <div class="mm-qr-head"><h3 id="mm-add-title">添加歌曲链接</h3><button onclick="mmCloseAdd()">✕</button></div>
+      <div class="mm-qr-slogan" id="mm-add-sub">粘贴网易云歌曲链接或歌曲 ID，添加到「我喜欢的音乐」</div>
+      <textarea class="mm-add-input" id="mm-add-input" placeholder="例：https://music.163.com/song?id=186016  或直接填 186016"></textarea>
+      <button class="mm-qr-btn" id="mm-add-confirm" onclick="mmDoAdd()">添加到歌单</button>
+      <div class="mm-qr-st" id="mm-add-st" style="margin-top:8px"></div>
     </div>
   </div>
 
@@ -8501,7 +8535,8 @@ function bindSplash(){
     api:"https://api.neteasemusic.davidblackcn.online",
     cookie:"", profile:null, playlists:[], recent:[], listenSec:0,
     audio:null, track:null, qrKey:"", qrTimer:null, qrSeq:0,
-    _shownPls:[], _tracks:[], roomMsgs:[], queue:[], queueIdx:-1
+    _shownPls:[], _tracks:[], roomMsgs:[], queue:[], queueIdx:-1,
+    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false
   };
   function mmLoad(){
     try{
@@ -8511,10 +8546,12 @@ function bindSplash(){
       MM.recent=Array.isArray(j.recent)?j.recent:[];
       MM.listenSec=Number(j.listenSec)||0;
       MM.roomMsgs=Array.isArray(j.roomMsgs)?j.roomMsgs:[];
+      MM.myFavs=Array.isArray(j.myFavs)?j.myFavs:[];
+      MM.taFavs=Array.isArray(j.taFavs)?j.taFavs:[];
     }catch(e){}
   }
   function mmSave(){
-    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80)})); }catch(e){}
+    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs})); }catch(e){}
   }
   function mmCoverUrl(u){
     u=String(u||"").trim();
@@ -8590,6 +8627,19 @@ function bindSplash(){
       }
     }).catch(function(){});
   }
+  function mmBuildPls(){
+    var arr=[], p=MM.profile||{}, liked=null;
+    if(MM.playlists.length){
+      for(var i=0;i<MM.playlists.length;i++){ var pl=MM.playlists[i]; if(pl.creatorId&&p.userId&&String(pl.creatorId)===String(p.userId)&&/喜欢/.test(pl.name||"")){ liked=pl; break; } }
+    }
+    if(liked) arr.push(liked);
+    else arr.push({id:"fav",type:"fav",name:"我喜欢的音乐",trackCount:MM.myFavs.length,coverImgUrl:(MM.myFavs[0]&&MM.myFavs[0].cover)||""});
+    arr.push({id:"tafav",type:"tafav",name:mmTaName()+" 的收藏",trackCount:MM.taFavs.length,coverImgUrl:(MM.taFavs[0]&&MM.taFavs[0].cover)||""});
+    if(MM.playlists.length){
+      for(var j=0;j<MM.playlists.length;j++){ var q=MM.playlists[j]; if(liked&&String(q.id)===String(liked.id)) continue; arr.push(q); }
+    }
+    return arr;
+  }
   function renderMirrorMusic(){
     mmLoad();
     var p=MM.profile||{};
@@ -8604,30 +8654,28 @@ function bindSplash(){
     var lb=document.getElementById("mm-login-btn");
     if(lb) lb.textContent=(MM.cookie&&p.nickname)?("🎵 网易云音乐 · "+p.nickname):"🎵 扫码登录 · 网易云音乐";
     // stats
-    var favs=0;
+    var favs=MM.myFavs.length;
     if(MM.playlists.length){
-      var liked=null;
-      for(var i=0;i<MM.playlists.length;i++){ var pl=MM.playlists[i]; if(pl.creatorId&&p.userId&&String(pl.creatorId)===String(p.userId)&&/喜欢/.test(pl.name||"")){ liked=pl; break; } }
-      favs=liked?liked.trackCount:0;
+      var liked0=null;
+      for(var i0=0;i0<MM.playlists.length;i0++){ var pl0=MM.playlists[i0]; if(pl0.creatorId&&p.userId&&String(pl0.creatorId)===String(p.userId)&&/喜欢/.test(pl0.name||"")){ liked0=pl0; break; } }
+      if(liked0) favs=liked0.trackCount||favs;
     }
-    var sl=document.getElementById("mm-stat-list"); if(sl) sl.textContent=MM.playlists.length||0;
-    var sf=document.getElementById("mm-stat-fav"); if(sf) sf.textContent=favs||MM.recent.length||0;
+    var allPls=mmBuildPls();
+    var sl=document.getElementById("mm-stat-list"); if(sl) sl.textContent=allPls.length;
+    var sf=document.getElementById("mm-stat-fav"); if(sf) sf.textContent=favs||MM.taFavs.length||MM.recent.length||0;
     var st=document.getElementById("mm-stat-time"); if(st) st.textContent=mmFmtTime(MM.listenSec);
     // playlists
     var box=document.getElementById("mm-playlists");
-    var pls=MM.playlists.length?MM.playlists.slice(0,30):[
-      {id:"",placeholder:true,name:"我喜欢的音乐",trackCount:0},
-      {id:"",placeholder:true,name:"TA 的收藏",trackCount:0}
-    ];
+    var pls=allPls.slice(0,30);
     MM._shownPls=pls;
-    var pc=document.getElementById("mm-pl-count"); if(pc) pc.textContent="共 "+(MM.playlists.length||0)+" 个";
+    var pc=document.getElementById("mm-pl-count"); if(pc) pc.textContent="共 "+allPls.length+" 个";
     if(box) box.innerHTML=pls.map(function(pl,idx){
       var cv=mmCoverUrl(pl.coverImgUrl);
-      var sub=pl.placeholder?"扫码登录后自动同步":((pl.trackCount||0)+" 首"+(pl.playCount?(" · "+mmPlayCount(pl.playCount)+" 次播放"):""));
+      var sub=pl.type==="fav"?(pl.trackCount+" 首 · 本地收藏"+(MM.profile?" · 网易云同步":"")):pl.type==="tafav"?(pl.trackCount+" 首 · "+mmTaName()+" 收藏"):((pl.trackCount||0)+" 首"+(pl.playCount?(" · "+mmPlayCount(pl.playCount)+" 次播放"):""));
       return '<div class="mm-pl" onclick="mmOpenPlaylist('+idx+')">'+
         (cv?'<img src="'+esc(cv)+'" alt="">':'<div class="ph">♫</div>')+
         '<div class="mm-pl-info"><div class="mm-pl-title">'+esc(pl.name||"歌单")+'</div><div class="mm-pl-sub">🔒 '+esc(sub)+'</div></div>'+
-        '<div style="color:#c8ccd3;font-size:16px">›</div></div>';
+        '<div style="color:var(--sub);font-size:16px">›</div></div>';
     }).join("");
     renderMusicRecent();
     mmUpdateNow(false);
@@ -8779,12 +8827,15 @@ function bindSplash(){
     });
   }
   function mmOpenPlaylist(idx){
-    if(!MM.cookie||!MM.profile){ try{toast("先扫码登录网易云音乐")}catch(e){} openNyQr(); return; }
     var pl=(MM._shownPls||[])[idx];
-    if(!pl||!pl.id){ openNyQr(); return; }
+    if(!pl) return;
     var mask=document.getElementById("mm-track-mask"); if(mask) mask.classList.add("show");
     var tt=document.getElementById("mm-track-title"); if(tt) tt.textContent=pl.name||"歌单";
     var box=document.getElementById("mm-track-list"); if(!box) return;
+    if(pl.type==="fav"){ mmShowTracks(MM.myFavs.slice()); return; }
+    if(pl.type==="tafav"){ mmShowTracks(MM.taFavs.slice()); return; }
+    if(!MM.cookie||!MM.profile){ try{toast("先扫码登录网易云音乐")}catch(e){} openNyQr(); return; }
+    if(!pl.id){ openNyQr(); return; }
     box.innerHTML='<div class="mm-empty">正在读取曲目…</div>';
     mmApiGet("/playlist/track/all?id="+encodeURIComponent(pl.id)+"&cookie="+encodeURIComponent(MM.cookie)).then(function(t){
       var songs=(t&&(t.songs||t.tracks))||[];
@@ -8796,21 +8847,29 @@ function bindSplash(){
       });
     }).catch(function(){ box.innerHTML='<div class="mm-empty">读取失败，请检查网络后重试</div>'; });
   }
-  function mmTrackView(s){
-    var ar=(s.ar||s.artists||[]).map(function(a){return a&&a.name||""}).filter(Boolean).join(" / ");
-    var al=s.al||s.album||{};
-    return {id:String(s.id||""),title:s.name||"未知歌曲",artist:ar||"未知歌手",cover:al.picUrl||s.cover||""};
-  }
   function mmShowTracks(songs){
     MM._tracks=(songs||[]).map(mmTrackView);
     var box=document.getElementById("mm-track-list"); if(!box) return;
-    if(!MM._tracks.length){ box.innerHTML='<div class="mm-empty">这里还没有歌</div>'; return; }
+    if(!MM._tracks.length){ box.innerHTML='<div class="mm-empty">这里还没有歌～去搜索歌曲，或者在主页添加歌曲链接吧</div>'; return; }
     box.innerHTML=MM._tracks.map(function(tr,i){
       var cv=mmCoverUrl(tr.cover);
       return '<div class="mm-track">'+(cv?'<img src="'+esc(cv)+'" alt="">':'<div class="ph">♪</div>')+
         '<div class="mm-track-info"><div class="mm-track-title">'+esc(tr.title)+'</div><div class="mm-track-artist">'+esc(tr.artist)+'</div></div>'+
-        '<button onclick="mmPlayIndex('+i+')">播放</button></div>';
+        '<div class="mm-track-acts"><button class="push" onclick="mmPushTrack('+i+')">推给TA</button><button onclick="mmPlayIndex('+i+')">播放</button></div></div>';
     }).join("");
+  }
+  window.mmPushTrack=function(i){
+    var tr=(MM._tracks||[])[i]; if(!tr) return;
+    mmPushToTa(tr);
+  };
+  function mmPushToTa(tr){
+    if(!tr||!tr.id) return;
+    MM.taFavs=MM.taFavs.filter(function(x){return String(x.id)!==String(tr.id)});
+    MM.taFavs.unshift({id:String(tr.id),title:tr.title||"未知歌曲",artist:tr.artist||"未知歌手",cover:tr.cover||""});
+    if(MM.taFavs.length>100) MM.taFavs=MM.taFavs.slice(0,100);
+    mmSave(); renderMirrorMusic(); mmShowTracks(MM._tracks.slice());
+    try{ toast("已把「"+(tr.title||"这首歌")+"」推给 "+mmTaName()); }catch(e){}
+    try{ MM.roomMsgs.push({who:"sys",text:"你把《"+(tr.title||"这首歌")+"》推给了 "+mmTaName()+"，TA 收藏了这首歌",ts:Date.now()}); if(MM.roomMsgs.length>80)MM.roomMsgs=MM.roomMsgs.slice(-80); mmSave(); mrRenderChat(); }catch(e){}
   }
   window.mmPlayIndex=function(i){
     var tr=(MM._tracks||[])[i]; if(!tr){ toast("这首歌没有可用音源"); return; }
@@ -8976,6 +9035,84 @@ function bindSplash(){
       var md=document.getElementById("mr-dist"); if(md&&mmTaName) md.textContent="相距 0 公里 · 一起听 "+mmFmtTime(MM.listenSec);
     }catch(e){}
   },1000);
+  window.mmOpenSearch=function(){
+    var m=document.getElementById("mm-search-mask"); if(m) m.classList.add("show");
+    var l=document.getElementById("mm-search-list"); if(l) l.innerHTML='<div class="mm-empty">输入歌名或歌手，点「搜索」</div>';
+    setTimeout(function(){ try{ document.getElementById("mm-search-input").focus(); }catch(e){} },150);
+  };
+  window.mmCloseSearch=function(){ var m=document.getElementById("mm-search-mask"); if(m) m.classList.remove("show"); };
+  window.mmDoSearch=function(){
+    var inp=document.getElementById("mm-search-input"), box=document.getElementById("mm-search-list");
+    var q=String(inp&&inp.value||"").trim(); if(!q||!box) return;
+    box.innerHTML='<div class="mm-empty">搜索中…</div>';
+    mmApiGet("/search?keywords="+encodeURIComponent(q)+"&limit=20").then(function(t){
+      var songs=(t&&t.result&&t.result.songs)||[];
+      MM._searchRes=songs.map(mmTrackView);
+      if(!MM._searchRes.length){ box.innerHTML='<div class="mm-empty">没搜到，换个关键词试试</div>'; return; }
+      box.innerHTML=MM._searchRes.map(function(tr,i){
+        var cv=mmCoverUrl(tr.cover);
+        return '<div class="mm-track">'+(cv?'<img src="'+esc(cv)+'" alt="">':'<div class="ph">♪</div>')+
+          '<div class="mm-track-info"><div class="mm-track-title">'+esc(tr.title)+'</div><div class="mm-track-artist">'+esc(tr.artist)+'</div></div>'+
+          '<div class="mm-track-acts"><button class="push" onclick="mmSearchPush('+i+')">推给TA</button><button onclick="mmSearchPlay('+i+')">播放</button></div></div>';
+      }).join("");
+    }).catch(function(){ box.innerHTML='<div class="mm-empty">搜索失败，请检查网络后重试</div>'; });
+  };
+  window.mmSearchPlay=function(i){
+    var tr=(MM._searchRes||[])[i]; if(!tr) return;
+    MM.queue=(MM._searchRes||[]).slice(); MM.queueIdx=i;
+    mmCloseSearch(); mmCloseTracks(); mmPlayTrack(tr);
+  };
+  window.mmSearchPush=function(i){
+    var tr=(MM._searchRes||[])[i]; if(!tr) return;
+    MM._tracks=(MM._searchRes||[]).slice(); MM._searchPushIdx=i;
+    mmPushToTa(tr);
+    // 恢复搜索结果列表（mmPushToTa 会改 track list）
+    var box=document.getElementById("mm-search-list");
+    if(box&&MM._searchRes.length){ var saved=MM._searchRes.slice(); MM._tracks=saved; }
+  };
+  window.mmOpenAdd=function(batch){
+    MM._addBatch=!!batch;
+    var t=document.getElementById("mm-add-title"), sub=document.getElementById("mm-add-sub"), btn=document.getElementById("mm-add-confirm"), inp=document.getElementById("mm-add-input"), st=document.getElementById("mm-add-st");
+    if(t) t.textContent=batch?"批量导入歌曲":"添加歌曲链接";
+    if(sub) sub.textContent=batch?"每行一个网易云链接或歌曲 ID，一次添加到「我喜欢的音乐」":"粘贴网易云歌曲链接或歌曲 ID，添加到「我喜欢的音乐」";
+    if(btn) btn.textContent=batch?"批量导入":"添加到歌单";
+    if(inp){ inp.value=""; inp.placeholder=batch?"例：\nhttps://music.163.com/song?id=186016\n186016":"例：https://music.163.com/song?id=186016  或直接填 186016"; }
+    if(st) st.textContent="";
+    var m=document.getElementById("mm-add-mask"); if(m) m.classList.add("show");
+    setTimeout(function(){ try{ inp&&inp.focus(); }catch(e){} },150);
+  };
+  window.mmCloseAdd=function(){ var m=document.getElementById("mm-add-mask"); if(m) m.classList.remove("show"); };
+  function mmSongId(t){
+    t=String(t||"").trim();
+    var m=t.match(/music\.163\.com\/[^\s]*?[?&]id=(\d+)/)||t.match(/[?&]id=(\d+)/)||t.match(/song\/(\d+)/)||t.match(/^(\d{5,})$/);
+    return m?m[1]:"";
+  }
+  window.mmDoAdd=function(){
+    var inp=document.getElementById("mm-add-input"), st=document.getElementById("mm-add-st"), btn=document.getElementById("mm-add-confirm");
+    var raw=String(inp&&inp.value||"").trim(); if(!raw){ if(st) st.textContent="先粘贴链接或填歌曲 ID"; return; }
+    var lines=MM._addBatch?raw.split(/[\n\r,，;；\s]+/).filter(Boolean):[raw];
+    var ids=[]; for(var i=0;i<lines.length;i++){ var id=mmSongId(lines[i]); if(id&&ids.indexOf(id)<0) ids.push(id); }
+    if(!ids.length){ if(st) st.textContent="没识别到歌曲 ID，请粘贴网易云歌曲链接或填数字 ID"; return; }
+    if(btn) btn.disabled=true; if(st){ st.style.color="var(--sub)"; st.textContent="正在读取歌曲信息…"; }
+    var added=0;
+    var chain=Promise.resolve();
+    ids.slice(0,30).forEach(function(id){
+      chain=chain.then(function(){
+        return mmApiGet("/song/detail?ids="+encodeURIComponent(id)).then(function(t){
+          var songs=(t&&t.songs)||[]; if(!songs.length) return;
+          var tr=mmTrackView(songs[0]); if(!tr.id) return;
+          var exists=MM.myFavs.some(function(x){return String(x.id)===String(tr.id)});
+          if(!exists){ MM.myFavs.unshift(tr); added++; }
+        }).catch(function(){});
+      });
+    });
+    chain.then(function(){
+      if(btn) btn.disabled=false;
+      MM.myFavs=MM.myFavs.slice(0,200); mmSave(); renderMirrorMusic();
+      if(added){ if(st){ st.style.color="var(--pri)"; st.textContent="已添加 "+added+" 首歌到「我喜欢的音乐」"; } try{toast("已添加 "+added+" 首歌")}catch(e){} setTimeout(mmCloseAdd,700); }
+      else if(st){ st.style.color="var(--sub)"; st.textContent="没有新增（可能已在歌单里，或链接无效）"; }
+    });
+  };
   mmLoad();
 
   boot();
