@@ -1500,11 +1500,16 @@ body.dual-on .dual-view{display:flex}
 
 /* 第二页：语录卡 / 此刻卡 / 气泡+图标 / 纪念日 */
 .hc2-quote{margin:1px 16px 12px;padding:9px 9px 14px;border-radius:28px;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.98);box-shadow:0 10px 26px rgba(50,60,80,.09);cursor:pointer}
-.hc2-cover{height:92px;border-radius:20px;position:relative;background:
-  repeating-linear-gradient(135deg,rgba(120,128,140,.055) 0 2px,transparent 2px 11px),
-  radial-gradient(circle at 24% 30%,#fff 0 2px,transparent 2.5px),
-  radial-gradient(circle at 74% 24%,#fff 0 2px,transparent 2.5px),
-  linear-gradient(160deg,#f3f4f6,#e5e8ec)}
+.hc2-cover{min-height:176px;border-radius:20px;position:relative;background:linear-gradient(170deg,#fdfefe 0%,#f5f7fa 100%);border:1px solid #eef1f5;box-sizing:border-box;padding:11px 12px 30px;text-align:center}
+.hc2-cover:before{content:"✦";position:absolute;left:15px;top:12px;font-size:10px;color:#b8c0cb}
+.hc2-cover:after{content:"✦";position:absolute;right:15px;bottom:24px;font-size:10px;color:#b8c0cb}
+.hcd-edit{position:absolute;right:14px;top:10px;font-size:10.5px;color:#8f98a4;z-index:2;cursor:pointer}
+.hcd-kicker{font-size:9px;letter-spacing:2.6px;color:#99a2ae;font-weight:700}
+.hcd-days{font-size:12px;font-weight:700;color:#555d68;margin-top:4px;letter-spacing:.6px}
+.hcd-num{font-size:46px;font-weight:800;line-height:1.04;color:#171a1f;letter-spacing:-1.2px;margin-top:1px;font-variant-numeric:tabular-nums}
+.hcd-unit{font-size:11px;color:#6f7782;letter-spacing:2px;margin-top:0}
+.hcd-sub{font-size:9.5px;color:#929aa5;margin-top:5px;line-height:1.45;padding:0 4px}
+.hcd-empty{font-size:13px;font-weight:700;color:#555d68;margin-top:12px}
 .hc2-avas{position:absolute;left:0;right:0;bottom:-21px;display:flex;justify-content:center;align-items:center}
 .hc2-av{width:42px;height:42px;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#eef0f3;display:flex;align-items:center;justify-content:center;color:#8a919b;font-size:13px;font-weight:700;box-shadow:0 5px 12px rgba(40,48,62,.10);cursor:pointer}
 .hc2-av+.hc2-av{margin-left:-6px}
@@ -1794,7 +1799,6 @@ body.dual-on .dual-view{display:flex}
           <div class="hc2-bubbles" id="homeBubbles"></div>
           <div class="ins-quick hc-p2quick" id="homeQuick2"></div>
         </div>
-        <div class="hc2-annivrow"><div id="annivCard"></div></div>
       </div>
     </div>
     <div class="ins-dots"><span class="ins-dot on" onclick="goHomePage(0)"></span><span class="ins-dot" onclick="goHomePage(1)"></span></div>
@@ -5855,11 +5859,18 @@ function renderHomeQuote(){
   const el=document.getElementById("homeQuote"); if(!el) return;
   const h=homeCfg(); const r=(S.roles||[])[0]||{};
   const avA=h.quoteA||(S.me&&S.me.avatar), avB=h.quoteB||r.avatar;
-  const chA=(S.me&&S.me.name)||"我", chB=r.name||"TA";
   const htmlA=avA?'<img src="'+avA+'" alt="">':hcPersonSvg(22);
   const htmlB=avB?'<img src="'+avB+'" alt="">':hcPersonSvg(22);
+  const st=annivDate(S.annivStart);
+  let daysHtml="";
+  if(st){
+    const days=Math.max(1,annivDiffDays(st,annivToday0())+1);
+    daysHtml='<div class="hcd-kicker">OUR DAYS</div><div class="hcd-days">在一起第</div><div class="hcd-num">'+days+'</div><div class="hcd-unit">天</div><div class="hcd-sub">从 '+esc(S.annivStart)+' 开始 · 已经一起走过 '+days+' 天</div>';
+  } else {
+    daysHtml='<div class="hcd-kicker">OUR DAYS</div><div class="hcd-empty">在一起的日子还没开始</div><div class="hcd-sub" style="margin-top:8px">点右上角「管理 ›」设置开始日期</div>';
+  }
   el.innerHTML='<div class="hc2-quote" onclick="editHomeField(\'quote\',\'语录\')">'+
-    '<div class="hc2-cover"><div class="hc2-avas">'+
+    '<div class="hc2-cover"><span class="hcd-edit" onclick="event.stopPropagation();openAnnivPanel()">管理 ›</span>'+daysHtml+'<div class="hc2-avas">'+
       '<span class="hc2-av" onclick="event.stopPropagation();homePickPhoto(\'quoteA\')" title="换左边头像">'+htmlA+'</span>'+
       '<span class="hc2-av" onclick="event.stopPropagation();homePickPhoto(\'quoteB\')" title="换右边头像">'+htmlB+'</span>'+
     '</div></div>'+
