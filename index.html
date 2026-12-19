@@ -1537,6 +1537,83 @@ body.dual-on .dual-view{display:flex}
 #v-home .hc2-annivrow .ins-anniv .ac-dayunit{font-size:10.5px;margin-top:1px}
 #v-home .hc2-annivrow .ins-anniv .ac-sub{font-size:9px;line-height:1.45;margin-top:4px;padding:0 3px}
 #v-home .hc2-annivrow .ins-anniv .ac-next{font-size:9.5px;line-height:1.4;margin-top:4px;padding:0 3px}
+
+/* ===== icity 小日记 ===== */
+#icityPage{position:fixed;inset:0;z-index:970;display:none;flex-direction:column;background:#f5f6f8;color:#1b1d21;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+#icityPage.on{display:flex}
+.ic-head{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:calc(11px + env(safe-area-inset-top)) 14px 11px;background:#fff;border-bottom:1px solid #e7e9ec}
+.ic-back{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;line-height:1;color:#1b1d21;cursor:pointer;flex:0 0 34px;padding-bottom:3px;box-sizing:border-box}
+.ic-title{flex:1;min-width:0;font-size:19px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
+.ic-title i{font-style:italic;font-weight:800}
+.ic-hbtn{font-size:14.5px;color:#4a90e2;padding:6px 4px 6px 10px;cursor:pointer;flex:0 0 auto;font-weight:500}
+.ic-bell{width:36px;height:34px;display:flex;align-items:center;justify-content:center;color:#4a90e2;cursor:pointer;flex:0 0 36px}
+.ic-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;background:#f5f6f8;-webkit-overflow-scrolling:touch}
+.ic-tabs{flex:0 0 auto;display:flex;background:#fff;border-top:1px solid #e7e9ec;padding-bottom:env(safe-area-inset-bottom)}
+.ic-tab{flex:1;text-align:center;padding:14px 0 13px;font-size:15px;color:#8c929b;cursor:pointer;font-weight:500}
+.ic-tab.on{color:#4a90e2;font-weight:700}
+.ic-empty{text-align:center;color:#9aa0a9;font-size:14.5px;line-height:1.8;padding:58px 24px}
+/* 日记流 */
+.ic-feed{padding:12px 12px 86px}
+.ic-post{background:#fff;border:1px solid #e8eaed;border-radius:3px;padding:14px 14px 13px;margin-bottom:10px;position:relative}
+.ic-post-h{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.ic-av{width:36px;height:36px;border-radius:50%;background:#eef0f3;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8f96a0;flex:0 0 36px}
+.ic-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ic-post-who{flex:1;min-width:0}
+.ic-post-name{font-size:14.5px;font-weight:700;color:#1b1d21;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-post-meta{font-size:11px;color:#9aa0a9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-del{font-size:11px;color:#b3b8c0;padding:4px 0 4px 8px;cursor:pointer;flex:0 0 auto}
+.ic-post-txt{font-size:14.5px;line-height:1.75;color:#2a2e35;white-space:pre-wrap;word-break:break-word}
+.ic-fab{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;background:#4a90e2;color:#fff;font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(74,144,226,.35);cursor:pointer;z-index:3;line-height:1}
+/* 发布 */
+.ic-pubwrap{padding:12px 12px 24px}
+.ic-card{background:#fff;border:1px solid #e8eaed;border-radius:3px}
+.ic-write{padding:14px}
+.ic-write-t{font-size:15px;font-weight:700;margin-bottom:12px}
+.ic-write-row{display:flex;align-items:flex-start;gap:10px}
+.ic-write-row .ic-av{width:38px;height:38px;flex:0 0 38px}
+.ic-write-box{flex:1;min-width:0;border:none;outline:none;resize:none;background:transparent;font-family:inherit;font-size:15px;line-height:1.7;color:#2a2e35;min-height:112px;padding:6px 0}
+.ic-write-box::placeholder{color:#a4aab3}
+.ic-sendrow{display:flex;justify-content:flex-end;margin-top:8px}
+.ic-send{height:38px;padding:0 25px;border-radius:999px;background:#4a90e2;color:#fff;border:none;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ic-send:active{transform:scale(.97)}
+.ic-contact{margin-top:12px;padding:12px 14px;display:flex;align-items:center;gap:11px;cursor:pointer}
+.ic-contact .ic-av{width:44px;height:44px;flex:0 0 44px}
+.ic-contact-main{flex:1;min-width:0}
+.ic-contact-name{font-size:15px;font-weight:700;color:#1b1d21}
+.ic-contact-sub{font-size:13px;color:#9aa0a9;margin-top:3px}
+.ic-contact-arrow{font-size:19px;color:#b0b6bf}
+/* 我的主页 */
+.ic-prof-cover{height:150px;background:linear-gradient(160deg,#e7ebf0,#d3dae3 60%,#c9d3de);background-size:cover;background-position:center;position:relative}
+.ic-prof-info{background:#fff;text-align:center;padding:0 16px 18px;border-bottom:1px solid #e8eaed}
+.ic-prof-av{width:82px;height:82px;border-radius:50%;border:4px solid #fff;background:#eef0f3;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8a919b;margin:-41px auto 0;position:relative;box-shadow:0 4px 14px rgba(30,40,60,.10)}
+.ic-prof-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ic-prof-name{font-size:20px;font-weight:800;margin-top:9px;color:#17191d}
+.ic-prof-handle{font-size:12.5px;color:#9aa0a9;margin-top:4px}
+.ic-prof-count{font-size:20px;font-weight:800;margin-top:9px;color:#17191d;line-height:1.2}
+.ic-prof-clabel{font-size:12px;color:#9aa0a9;margin-top:2px}
+.ic-prof-bio{font-size:13px;color:#6b717b;line-height:1.65;margin-top:9px;white-space:pre-wrap;word-break:break-word}
+.ic-prof-list{min-height:190px;background:#fff;margin-top:10px;padding:12px 12px 30px}
+.ic-prof-list .ic-post{border:none;border-bottom:1px solid #eef0f2;border-radius:0;padding:2px 2px 14px;margin-bottom:12px}
+.ic-prof-list .ic-post:last-child{border-bottom:none}
+/* 个人设置 */
+.ic-setwrap{padding-bottom:30px}
+.ic-set-sec{background:#fff;margin-bottom:10px;padding:14px}
+.ic-set-tiles{display:flex;gap:13px}
+.ic-tile{flex:1;min-width:0;cursor:pointer}
+.ic-tile-box{aspect-ratio:1/1;border-radius:10px;background:#e5e7ea;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8f96a0;background-size:cover;background-position:center}
+.ic-tile-box img{width:100%;height:100%;object-fit:cover;display:block}
+.ic-tile-cap{font-size:12.5px;color:#8b919a;text-align:center;margin-top:8px}
+.ic-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eef0f2}
+.ic-row:last-child{border-bottom:none}
+.ic-row label{font-size:15px;color:#2a2e35;flex:0 0 auto}
+.ic-row input{flex:1;min-width:0;border:none;outline:none;background:transparent;text-align:right;font-family:inherit;font-size:15px;color:#2a2e35;padding:0}
+.ic-row input::placeholder{color:#9bbbe8}
+.ic-bio{display:block;padding:13px 0 2px}
+.ic-bio label{display:block;font-size:15px;color:#2a2e35;margin-bottom:8px}
+.ic-bio textarea{width:100%;box-sizing:border-box;border:none;outline:none;resize:none;background:transparent;font-family:inherit;font-size:15px;line-height:1.7;color:#2a2e35;min-height:66px;padding:0}
+.ic-bio textarea::placeholder{color:#a4aab3}
+.ic-set-sub{font-size:13px;color:#9aa0a9;padding:4px 14px 8px;background:#fff}
+.ic-set-peerhead{font-size:13px;color:#9aa0a9;padding:2px 14px 8px;background:#f5f6f8;margin-top:0}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1584,6 +1661,9 @@ body.dual-on .dual-view{display:flex}
     </div>
     <div class="cl-body"><div id="chatListBox"></div></div>
   </div>
+
+  <!-- icity 小日记 -->
+  <div id="icityPage"></div>
 
   <!-- 其他功能 -->
   <div class="view" id="v-more">
@@ -2318,6 +2398,12 @@ function normalize(o){
     if(!o.home || typeof o.home!=="object") o.home=hd;
     else Object.keys(hd).forEach(k=>{ if(o.home[k]==null) o.home[k]=hd[k]; }); if(o.home.quote==="世界崩塌的时候，我们也紧紧相拥好吗") o.home.quote=hd.quote; }
   if(!o.careLog || typeof o.careLog!=="object") o.careLog={};
+  { const im={nick:"",handle:"",bio:"",bg:null};
+    if(!o.icity || typeof o.icity!=="object") o.icity={me:Object.assign({},im),peers:{},posts:[]};
+    if(!o.icity.me || typeof o.icity.me!=="object") o.icity.me=Object.assign({},im);
+    Object.keys(im).forEach(k=>{ if(o.icity.me[k]==null) o.icity.me[k]=im[k]; });
+    if(!o.icity.peers || typeof o.icity.peers!=="object") o.icity.peers={};
+    if(!Array.isArray(o.icity.posts)) o.icity.posts=[]; }
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
     if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
@@ -2488,6 +2574,7 @@ function blankState(){
     imgs: [],
     me: {name:"我", avatar:null},
     home: {cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你"},
+    icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
     stk: [], stkMigrated: true,
     lastActive: now(),
     seedCleared:true, legacyClean:true, roleSeedTA:true, emojiBack:true
@@ -5712,7 +5799,8 @@ function homeQiSvg(kind){
     shop:'<path d="M4.2 9.4 5.5 4.9h13L19.8 9.4"/><path d="M4.2 9.4c0 1.2.9 2 2 2s2-.8 2-2c0 1.2.9 2 2 2s2-.8 2-2c0 1.2.9 2 2 2s2-.8 2-2c0 1.2.9 2 2 2s1.9-.8 2-2"/><path d="M5.4 11.6v7.3c0 .7.5 1.2 1.2 1.2h10.8c.7 0 1.2-.5 1.2-1.2v-7.3"/><path d="M9.6 20.1v-4.7h4.8v4.7"/>',
     book:'<path d="M12 6.6C10 4.9 7.1 4.6 4.2 5.1v12.6c2.9-.5 5.8-.2 7.8 1.5 2-1.7 4.9-2 7.8-1.5V5.1c-2.9-.5-5.8-.2-7.8 1.5z"/><path d="M12 6.6v12.6"/>',
     heart:'<path d="M12 20.1S4 15.4 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z"/>',
-    phone:'<rect x="6.8" y="3.2" width="10.4" height="17.6" rx="2.4"/><circle cx="12" cy="17.8" r=".9" fill="currentColor" stroke="none"/>'
+    phone:'<rect x="6.8" y="3.2" width="10.4" height="17.6" rx="2.4"/><circle cx="12" cy="17.8" r=".9" fill="currentColor" stroke="none"/>',
+    icity:'<rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/><path d="M5.2 16.6h13.6"/>'
   };
   return '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+(P[kind]||"")+'</svg>';
 }
@@ -5729,6 +5817,7 @@ function renderHomeQuick(){
 function renderHomeQuick2(){
   const el=document.getElementById("homeQuick2"); if(!el) return;
   const items=[
+    ['icity','icity','openIcity()'],
     ['shop','零钱','openWallet()'],
     ['book','字卡','openCardManage()'],
     ['heart','小动作','openMjActs()'],
@@ -5797,6 +5886,217 @@ function renderHome(){
   try{ renderAnnivCard(); }catch(e){}
   try{ renderHomeProfile(); renderHomeClock(); renderHomePolaroid(); renderHomeQuick(); renderHomeQuote(); renderHomeNow(); renderHomeBubbles(); renderHomeQuick2(); }catch(e){}
   if(!window._hcClockTimer){ window._hcClockTimer=setInterval(homeClockTick,1000); }
+}
+/* ================= icity 小日记 ================= */
+let _icityTab="diary", _icitySettings=false, _icityViewing="me";
+function icityData(){
+  if(!S.icity || typeof S.icity!=="object") S.icity={me:{nick:"",handle:"",bio:"",bg:null},peers:{},posts:[]};
+  if(!S.icity.me || typeof S.icity.me!=="object") S.icity.me={nick:"",handle:"",bio:"",bg:null};
+  if(!S.icity.peers || typeof S.icity.peers!=="object") S.icity.peers={};
+  if(!Array.isArray(S.icity.posts)) S.icity.posts=[];
+  return S.icity;
+}
+function icityPeer(){ return (S.roles||[])[0]||null; }
+function icityPeerProf(){
+  const r=icityPeer(); if(!r) return null;
+  const d=icityData(); if(!d.peers[r.id]) d.peers[r.id]={nick:"",handle:"",bio:"",bg:null};
+  const p=d.peers[r.id]; ["nick","handle","bio","bg"].forEach(k=>{ if(p[k]==null) p[k]=""; });
+  return p;
+}
+function icityMeProf(){ const d=icityData(); ["nick","handle","bio","bg"].forEach(k=>{ if(d.me[k]==null) d.me[k]=""; }); return d.me; }
+function icityMeName(){ const p=icityMeProf(); return p.nick||((S.me&&S.me.name)||"我"); }
+function icityMeHandle(){ const p=icityMeProf(); return p.handle||((S.me&&S.me.name)||"我"); }
+function icityPeerName(){ const r=icityPeer(); const p=icityPeerProf(); return (p&&p.nick)||(r&&r.name)||"TA"; }
+function icityPeerHandle(){ const r=icityPeer(); const p=icityPeerProf(); return (p&&p.handle)||(r&&r.name)||"TA"; }
+function icityAvatarHtml(who,cls){
+  const r=icityPeer();
+  const src = who==="me" ? (S.me&&S.me.avatar) : (r&&r.avatar);
+  return '<span class="'+(cls||"ic-av")+'">'+(src?'<img src="'+src+'" alt="">':hcPersonSvg(22))+'</span>';
+}
+function icityTime(ts){
+  const d=new Date(ts), n=new Date();
+  const sameDay = d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate();
+  const hm = hcPad2(d.getHours())+":"+hcPad2(d.getMinutes());
+  if(sameDay) return "今天 "+hm;
+  if(d.getFullYear()===n.getFullYear()) return (d.getMonth()+1)+"月"+d.getDate()+"日 "+hm;
+  return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();
+}
+function icityPostCard(p, showDel){
+  const mine=p.by==="me";
+  const av=icityAvatarHtml(mine?"me":"peer");
+  const nm=mine?icityMeName():icityPeerName();
+  const hd=mine?icityMeHandle():icityPeerHandle();
+  return '<div class="ic-post"><div class="ic-post-h">'+av+
+    '<div class="ic-post-who"><div class="ic-post-name">'+esc(nm)+'</div><div class="ic-post-meta">@'+esc(hd)+' · '+icityTime(p.ts)+'</div></div>'+
+    (showDel?'<span class="ic-del" onclick="icityDelPost(\''+p.id+'\')">删除</span>':'')+
+    '</div><div class="ic-post-txt">'+esc(p.text||"")+'</div></div>';
+}
+function icityDeletePost(id){
+  if(!confirm("确定删除这篇日记吗？")) return;
+  icityDelPost(id);
+}
+function icityDelPost(id){
+  const d=icityData(); const i=d.posts.findIndex(x=>x.id===id); if(i<0) return;
+  d.posts.splice(i,1); save(); renderIcity(); toast("删掉啦");
+}
+function icityBell(){
+  const d=icityData();
+  const peerPosts=d.posts.filter(p=>p.by==="peer").slice().sort((a,b)=>b.ts-a.ts).slice(0,5);
+  openSheet('<h3>通知</h3>'+
+    (peerPosts.length?peerPosts.map(p=>'<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="font-size:11px;color:var(--sub)">'+esc(icityPeerName())+' 发了新日记 · '+icityTime(p.ts)+'</div><div style="font-size:13px;margin-top:4px;line-height:1.6">'+esc(String(p.text||"").slice(0,60))+'</div></div>').join(''):'<div class="hint" style="padding:14px 0 6px">还没有新通知～<br>等 TA 发日记或和你互动时会出现在这里。</div>')+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">关闭</button></div>');
+}
+function openIcity(){
+  _icityTab="diary"; _icitySettings=false; _icityViewing="me";
+  renderIcity();
+  const pg=document.getElementById("icityPage"); if(pg) pg.classList.add("on");
+}
+function closeIcity(){ const pg=document.getElementById("icityPage"); if(pg) pg.classList.remove("on"); }
+function icityBack(){
+  if(_icitySettings){ _icitySettings=false; renderIcity(); return; }
+  if(_icityTab==="profile" && _icityViewing==="peer"){ _icityViewing="me"; renderIcity(); return; }
+  closeIcity();
+}
+function icitySwitchTab(t){
+  if(t==="profile") _icityViewing="me";
+  _icityTab=t; _icitySettings=false; _icityViewing="me";
+  if(t==="profile") _icityViewing="me";
+  renderIcity();
+}
+function icityOpenPeer(){
+  if(!icityPeer()){ toast("还没有联系人，先点首页右上角 ＋ 添加"); return; }
+  _icityTab="profile"; _icityViewing="peer"; _icitySettings=false; renderIcity();
+}
+function icityOpenSettings(){ _icitySettings=true; renderIcity(); const bd=document.getElementById("icityPage"); if(bd){ const sc=bd.querySelector(".ic-body"); if(sc) sc.scrollTop=0; } }
+function icityCollectSettings(){
+  const g=id=>{ const e=document.getElementById(id); return e?String(e.value||"").trim():null; };
+  const d=icityData();
+  const a=g("icMeNick"), b=g("icMeHandle"), c=g("icMeBio");
+  if(a!==null){ d.me.nick=a; d.me.handle=b||""; d.me.bio=c||""; }
+  const pp=icityPeerProf();
+  if(pp){ const x=g("icPeerNick"), y=g("icPeerHandle"), z=g("icPeerBio"); if(x!==null){ pp.nick=x; pp.handle=y||""; pp.bio=z||""; } }
+}
+function icitySaveSettings(){
+  icityCollectSettings(); save(); _icitySettings=false;
+  renderIcity(); if(typeof renderMeCard==="function"){ /* icity独立名字，不动全局 */ }
+  toast("保存好啦");
+}
+function icityPickBg(who){
+  const i=document.createElement("input"); i.type="file"; i.accept="image/*";
+  i.onchange=()=>{
+    const f=i.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=900; const sc=Math.min(1,max/Math.max(img.width,img.height));
+        const cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        const cx=cv.getContext("2d"); cx.fillStyle="#ffffff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
+        const url=cv.toDataURL("image/jpeg",0.82);
+        icityCollectSettings();
+        if(who==="me") icityData().me.bg=url; else { const pp=icityPeerProf(); if(pp) pp.bg=url; }
+        save(); renderIcity(); toast("背景换好啦");
+      };
+      img.onerror=()=>toast("这张图读不了");
+      img.src=String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  };
+  i.click();
+}
+function icityAvatarTip(who){
+  toast(who==="me" ? "头像和全局同步～在首页或「我的」换头像，这里会自动跟着变" : "TA 的头像和全局同步～在聊天里换 TA 的头像，这里会自动跟着变");
+}
+function icitySend(){
+  const el=document.getElementById("icWriteBox"); const txt=String((el&&el.value)||"").trim();
+  if(!txt){ toast("先写点什么吧～"); return; }
+  const d=icityData(); const r=icityPeer();
+  d.posts.unshift({id:uid(),by:"me",rid:r?r.id:"",text:txt,ts:now()});
+  save(); _icityTab="diary"; renderIcity(); toast("日记发好啦");
+}
+function icityHeaderHtml(title,right){
+  return '<div class="ic-head"><div class="ic-back" onclick="icityBack()">‹</div><div class="ic-title">'+title+'</div>'+right+'</div>';
+}
+function icityTabsHtml(){
+  const t=[["diary","日记"],["publish","发布"],["profile","我的"]];
+  return '<div class="ic-tabs">'+t.map(x=>'<div class="ic-tab'+(_icityTab===x[0]?" on":"")+'" onclick="icitySwitchTab(\''+x[0]+'\')">'+x[1]+'</div>').join('')+'</div>';
+}
+function icitySettingsHtml(){
+  const me=icityMeProf(); const pp=icityPeerProf(); const r=icityPeer();
+  const gMe=(S.me&&S.me.name)||"我"; const gPeer=r?r.name:"TA";
+  const meAv=(S.me&&S.me.avatar)?'<img src="'+S.me.avatar+'" alt="">':hcPersonSvg(40);
+  const peerAv=(r&&r.avatar)?'<img src="'+r.avatar+'" alt="">':hcPersonSvg(40);
+  const meBgStyle=me.bg?' style="background-image:url(\''+me.bg+'\')"':'';
+  const peerBgStyle=(pp&&pp.bg)?' style="background-image:url(\''+pp.bg+'\')"':'';
+  return icityHeaderHtml("个人设置",'<div class="ic-hbtn" style="font-weight:700" onclick="icitySaveSettings()">完成</div>')+
+    '<div class="ic-body"><div class="ic-setwrap">'+
+      '<div class="ic-set-sec">'+
+        '<div class="ic-set-tiles">'+
+          '<div class="ic-tile" onclick="icityAvatarTip(\'me\')"><div class="ic-tile-box">'+meAv+'</div><div class="ic-tile-cap">头像与全局同步</div></div>'+
+          '<div class="ic-tile" onclick="icityPickBg(\'me\')"><div class="ic-tile-box"'+meBgStyle+'>'+(me.bg?'':'<span style="font-size:12px;color:#a0a6ae">点击换背景</span>')+'</div><div class="ic-tile-cap">修改背景</div></div>'+
+        '</div>'+
+        '<div class="ic-row"><label>昵称</label><input id="icMeNick" value="'+esc(me.nick||"")+'" placeholder="'+esc(gMe)+'"></div>'+
+        '<div class="ic-row"><label>@</label><input id="icMeHandle" value="'+esc(me.handle||"")+'" placeholder="icity用户名"></div>'+
+        '<div class="ic-bio"><label>关于我</label><textarea id="icMeBio" placeholder="个人简介">'+esc(me.bio||"")+'</textarea></div>'+
+      '</div>'+
+      '<div class="ic-set-peerhead">联系人资料</div>'+
+      (r?('<div class="ic-set-sec">'+
+        '<div class="ic-set-tiles">'+
+          '<div class="ic-tile" onclick="icityAvatarTip(\'peer\')"><div class="ic-tile-box">'+peerAv+'</div><div class="ic-tile-cap">头像与全局同步</div></div>'+
+          '<div class="ic-tile" onclick="icityPickBg(\'peer\')"><div class="ic-tile-box"'+peerBgStyle+'>'+(pp&&pp.bg?'':'<span style="font-size:12px;color:#a0a6ae">点击换背景</span>')+'</div><div class="ic-tile-cap">修改背景</div></div>'+
+        '</div>'+
+        '<div class="ic-row"><label>昵称</label><input id="icPeerNick" value="'+esc((pp&&pp.nick)||"")+'" placeholder="'+esc(gPeer)+'"></div>'+
+        '<div class="ic-row"><label>@</label><input id="icPeerHandle" value="'+esc((pp&&pp.handle)||"")+'" placeholder="icity用户名"></div>'+
+        '<div class="ic-bio"><label>关于 TA</label><textarea id="icPeerBio" placeholder="个人简介">'+esc((pp&&pp.bio)||"")+'</textarea></div>'+
+      '</div>'):'<div class="ic-set-sec"><div class="ic-empty" style="padding:20px 0">还没有联系人，回首页点右上角 ＋ 添加角色</div></div>')+
+    '</div></div>';
+}
+function renderIcity(){
+  const pg=document.getElementById("icityPage"); if(!pg) return;
+  const d=icityData();
+  if(_icitySettings){ pg.innerHTML=icitySettingsHtml(); return; }
+  const bell='<div class="ic-bell" onclick="icityBell()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>';
+  if(_icityTab==="diary"){
+    const posts=d.posts.slice().sort((a,b)=>b.ts-a.ts);
+    pg.innerHTML=icityHeaderHtml('<i>icity</i>·我的日记',bell)+
+      '<div class="ic-body" style="position:relative">'+(posts.length?('<div class="ic-feed">'+posts.map(p=>icityPostCard(p,true)).join('')+'</div>'):'<div class="ic-empty">还没有动态，点右下角加号发一条吧～</div>')+
+      '<div class="ic-fab" onclick="icitySwitchTab(\'publish\')">＋</div></div>'+icityTabsHtml();
+    return;
+  }
+  if(_icityTab==="publish"){
+    const r=icityPeer();
+    pg.innerHTML=icityHeaderHtml('<i>icity</i>·发布',bell)+
+      '<div class="ic-body"><div class="ic-pubwrap">'+
+        '<div class="ic-card ic-write">'+
+          '<div class="ic-write-t">写日记</div>'+
+          '<div class="ic-write-row">'+icityAvatarHtml("me")+'<textarea class="ic-write-box" id="icWriteBox" placeholder="写点什么吧..."></textarea></div>'+
+          '<div class="ic-sendrow"><button class="ic-send" onclick="icitySend()">发送</button></div>'+
+        '</div>'+
+        (r?('<div class="ic-card ic-contact" onclick="icityOpenPeer()">'+icityAvatarHtml("peer")+'<div class="ic-contact-main"><div class="ic-contact-name">'+esc(r.name||"TA")+'</div><div class="ic-contact-sub">查看 TA 的主页 →</div></div></div>'):'')+
+      '</div></div>'+icityTabsHtml();
+    return;
+  }
+  // profile
+  const isPeer=_icityViewing==="peer" && icityPeer();
+  const p=isPeer?icityPeerProf():icityMeProf();
+  const nm=isPeer?icityPeerName():icityMeName();
+  const hd=isPeer?icityPeerHandle():icityMeHandle();
+  const list=d.posts.filter(x=>isPeer?(x.by==="peer"):(x.by==="me")).sort((a,b)=>b.ts-a.ts);
+  const bg=p&&p.bg;
+  const coverStyle=bg?' style="background-image:url(\''+bg+'\')"':'';
+  const title='<i>icity</i>·'+(isPeer?"TA 的主页":"我的主页");
+  pg.innerHTML=icityHeaderHtml(title,bell+'<div class="ic-hbtn" onclick="icityOpenSettings()">编辑</div>')+
+    '<div class="ic-body">'+
+      '<div class="ic-prof-cover"'+coverStyle+'></div>'+
+      '<div class="ic-prof-info">'+
+        '<div class="ic-prof-av">'+(function(){ const r=icityPeer(); const src=isPeer?(r&&r.avatar):(S.me&&S.me.avatar); return src?'<img src="'+src+'" alt="">':hcPersonSvg(38); })()+'</div>'+
+        '<div class="ic-prof-name">'+esc(nm)+'</div>'+
+        '<div class="ic-prof-handle">@'+esc(hd)+'</div>'+
+        (p&&p.bio?('<div class="ic-prof-bio">'+esc(p.bio)+'</div>'):'')+
+        '<div class="ic-prof-count">'+list.length+'</div><div class="ic-prof-clabel">日记</div>'+
+      '</div>'+
+      '<div class="ic-prof-list">'+(list.length?list.map(x=>icityPostCard(x,true)).join(''):'<div class="ic-empty">还没有日记，快去写一篇吧</div>')+'</div>'+
+    '</div>'+icityTabsHtml();
 }
 function shade(hex){
   try{
