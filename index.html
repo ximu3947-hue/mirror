@@ -4268,7 +4268,7 @@ function applyBubbleLibCss(){
       });
     });
     return out;
-  }).filter(Boolean).join("");
+  }).filter(Boolean).join("") + "\n#msglist .row .bubble:not(.lost):not(.timeout), #msglist .row .bubble:not(.lost):not(.timeout) *{color:#000000 !important}\n";
 }
 function refreshBubAttr(){
   const m=document.getElementById("msglist");
@@ -4362,6 +4362,7 @@ function applySkin(){
   const id=st.bubbleSkin||"fxzk";
   if(id==="lib") el.textContent=(SKINS.fxzk||{}).css||"";
   else el.textContent = (id==="custom") ? (st.customBubbleCss||"") : ((SKINS[id]||SKINS.fxzk).css);
+  el.textContent += "\n#msglist .row .bubble:not(.lost):not(.timeout), #msglist .row .bubble:not(.lost):not(.timeout) *{color:#000000 !important}";
 }
 function applyLook(){
   const st=S.settings||{}, b=document.body;
