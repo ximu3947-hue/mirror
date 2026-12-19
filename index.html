@@ -2225,6 +2225,7 @@ body.dual-on .dual-view{display:flex}
       <div class="item" id="mjItem" onclick="openMJRuler()" style="display:none"><div class="ic" data-ic="lock"></div><div class="tx"><b>梦角控制</b><span id="mjStat">条数 · 时间 · 限制</span></div><div class="ar">›</div></div>
       <div class="item" id="actItem" onclick="openActLog()" style="display:none"><div class="ic" data-ic="clock"></div><div class="tx"><b>历史动作</b><span id="actStat">他调了什么、锁了什么</span></div><div class="ar">›</div></div>
       <div class="item" id="rateItem" onclick="openRate()"><div class="ic" data-ic="clock"></div><div class="tx"><b>回复频率</b><span id="rateStat">1 ～ 6 秒</span></div><div class="ar">›</div></div>
+      <div class="item" id="imProbItem" onclick="openIMProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>iMessage 回复概率</b><span id="imProbStat">100% · 每次都回</span></div><div class="ar">›</div></div>
       <div class="item" id="probItem" onclick="openProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>概率设置</b><span id="probStat">贴气泡 18% · 表情包 12%</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openMjActs()"><div class="ic" data-ic="dice"></div><div class="tx"><b>梦角的小动作</b><span id="mjActStat">朋友圈 35% · 转账 10% · 红包 15%</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openMoodPanel()"><div class="ic" data-ic="smile"></div><div class="tx"><b>梦角心情</b><span id="moodStat">平静</span></div><div class="ar">›</div></div>
@@ -2729,12 +2730,14 @@ function normalize(o){
     if(!o.accompany || typeof o.accompany!=="object") o.accompany=Object.assign({},ad);
     Object.keys(ad).forEach(k=>{ if(o.accompany[k]==null) o.accompany[k]=ad[k]; });
     if(!Array.isArray(o.accompany.history)) o.accompany.history=[]; }
-  { const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[]};
+  { const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100};
     if(!o.imessage || typeof o.imessage!=="object") o.imessage=Object.assign({},imd,{messages:[]});
     Object.keys(imd).forEach(k=>{ if(o.imessage[k]==null) o.imessage[k]=imd[k]; });
     if(!Array.isArray(o.imessage.messages)) o.imessage.messages=[];
     if(!Array.isArray(o.imessage.favs)) o.imessage.favs=[];
-    if(!Array.isArray(o.imessage.surveys)) o.imessage.surveys=[]; }
+    if(!Array.isArray(o.imessage.surveys)) o.imessage.surveys=[];
+    if(typeof o.imessage.replyChance!=="number"||!isFinite(o.imessage.replyChance)) o.imessage.replyChance=100;
+    o.imessage.replyChance=Math.max(0,Math.min(100,Math.round(o.imessage.replyChance))); }
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
     if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
@@ -2907,7 +2910,7 @@ function blankState(){
     home: {cover:null,polaroid:null,quoteA:null,quoteB:null,annivBg:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"},
     icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
     accompany: {glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="},
-    imessage: {messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[]},
+    imessage: {messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100},
     stk: [], stkMigrated: true,
     lastActive: now(),
     seedCleared:true, legacyClean:true, roleSeedTA:true, emojiBack:true
@@ -6919,7 +6922,7 @@ function renderWatch(){
 /* ================= iMessage信息 ================= */
 let _im={plus:false,sticker:false,settings:false,who:"me",modal:null,draft:"",view:"chat",surveyTab:"mine",recTab:"search",searchQ:"",sv:null,detail:null,typing:false,replyTimer:null,lastReply:""};
 function imData(){
-  const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[]};
+  const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100};
   if(!S.imessage || typeof S.imessage!=="object") S.imessage=Object.assign({},imd,{messages:[]});
   Object.keys(imd).forEach(k=>{ if(S.imessage[k]==null) S.imessage[k]=imd[k]; });
   if(!Array.isArray(S.imessage.messages)) S.imessage.messages=[];
@@ -7099,6 +7102,9 @@ function imMakeReply(kind,last){
   return {type:"text",text:imPickReply(["我在呢，怎么啦？","嗯嗯，我听着呢～","哈哈，你说起来还挺可爱","刚看到，我回你啦","宝宝怎么啦？想我了？","好呀，都听你的"])};
 }
 function imScheduleReply(kind){
+  const chance=Math.max(0,Math.min(100,Math.round(Number(imData().replyChance==null?100:imData().replyChance))));
+  if(chance<=0) return;
+  if(chance<100 && Math.random()*100>chance) return;
   if(_im.replyTimer) clearTimeout(_im.replyTimer);
   _im.typing=true; imInsertTyping();
   const delay=850+Math.random()*700;
@@ -10337,6 +10343,26 @@ function openMJRuler(skip){
     '</div>'+
     '');
 }
+function imProbStatText(){
+  const d=imData(); const v=Math.max(0,Math.min(100,Math.round(d.replyChance==null?100:d.replyChance)));
+  if(v===100) return "100% · 每次都回";
+  if(v===0) return "0% · 不回消息";
+  return "TA "+v+"% 会回";
+}
+function openIMProb(){
+  const d=imData(); const v=Math.max(0,Math.min(100,Math.round(d.replyChance==null?100:d.replyChance)));
+  openSheet('<h3>iMessage 回复概率</h3>'+
+    '<div class="hint">在 iMessage 里发消息后，TA 按这个概率回你。拖到 0 就不回，100 就是每次都回。</div>'+
+    '<div class="opt">TA 回你的概率<span id="pv_imReply">'+v+'%</span></div>'+
+    '<div style="padding:0 6px 4px"><input type="range" class="slider" style="--p:'+v+'%" min="0" max="100" step="1" value="'+v+'" oninput="this.style.setProperty(\'--p\',this.value+\'%\');setIMReplyChance(+this.value)"></div>'+
+    '<div class="hint" style="margin:0 2px 10px">只影响 iMessage 的回复，不会改动原来聊天的概率设置。</div>');
+}
+function setIMReplyChance(v){
+  v=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+  imData().replyChance=v; save();
+  const el=document.getElementById("pv_imReply"); if(el) el.textContent=v+"%";
+  const s=document.getElementById("imProbStat"); if(s) s.textContent=imProbStatText();
+}
 function openProb(){
   const st=S.settings;
   openSheet('<h3>回复小动作</h3>'+
@@ -10353,6 +10379,7 @@ function setProb(key,v){
   const el=document.getElementById("pv_"+key); if(el) el.textContent=v+"%";
   const ps=document.getElementById("probStat");
   if(ps) ps.textContent="贴气泡 "+Math.round((S.settings.stickChance||0)*100)+"% · 表情包 "+Math.round((S.settings.emojiChance||0)*100)+"%";
+  const ips=document.getElementById("imProbStat"); if(ips) ips.textContent=imProbStatText();
 }
 
 /* ---------- 梦角主动：发字卡 / 发表情包 / 打电话，三项共享 100% ---------- */
@@ -12539,6 +12566,7 @@ function refreshMine(){
   document.getElementById("rateStat").textContent=S.settings.replyMin+" ～ "+S.settings.replyMax+" 秒 · "+(S.settings.replyCntMin||1)+" ～ "+(S.settings.replyCntMax||1)+" 条";
   const ps=document.getElementById("probStat");
   if(ps) ps.textContent="贴气泡 "+Math.round((S.settings.stickChance||0)*100)+"% · 表情包 "+Math.round((S.settings.emojiChance||0)*100)+"%";
+  const ips=document.getElementById("imProbStat"); if(ips) ips.textContent=imProbStatText();
   document.getElementById("sysRuleStat").textContent="你离开 "+S.settings.idle+" 秒后开始替他回";
   // 反向字卡模式：概率全随机，不出设置项；改出「梦角控制」
   const rev=revMode(), c=proCfg();
