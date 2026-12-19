@@ -1097,6 +1097,41 @@ body.rd-off .rdmark{display:none}
 .mm-bio-edit{margin-left:8px;border:var(--glassline);background:var(--card);color:var(--pri);border-radius:10px;padding:2px 8px;font-size:11px;font-family:inherit;cursor:pointer;vertical-align:middle}
 .mr-mode{font-size:11px!important;font-weight:600;color:var(--sub);padding:0 6px!important;min-width:38px}
 .mr-bar{cursor:pointer}
+
+/* ---------- 双向视角 / 梦角挑卡过程 ---------- */
+.dual-view{display:none;position:fixed;inset:0;z-index:96;background:linear-gradient(160deg,rgba(250,248,252,.97),rgba(244,246,252,.97));flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+body.dual-on .dual-view{display:flex}
+.dual-head{display:flex;align-items:center;gap:8px;padding:2px 8px 8px;font-size:13px;color:var(--txt)}
+.dual-head b{font-size:15px}
+.dual-head span{flex:1;font-size:11px;color:var(--sub)}
+.dual-head button{border:var(--glassline);background:var(--card);color:var(--txt);border-radius:10px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer}
+.dual-pane{flex:1;min-height:0;display:flex;flex-direction:column;background:rgba(255,255,255,.55);border:var(--glassline);border-radius:16px;overflow:hidden;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.dual-label{font-size:11.5px;font-weight:700;color:var(--sub);padding:7px 12px 5px;border-bottom:1px solid rgba(120,130,145,.10)}
+.dual-msgs{flex:1;min-height:0;overflow-y:auto;padding:8px 10px 12px;display:flex;flex-direction:column;gap:6px}
+.dual-divider{height:8px;flex:0 0 8px;position:relative}
+.dual-divider::after{content:"";position:absolute;left:50%;top:3px;width:38px;height:3px;margin-left:-19px;border-radius:3px;background:rgba(120,130,145,.25)}
+.d-row{display:flex;gap:6px;align-items:flex-end;max-width:100%}
+.d-row.r{flex-direction:row-reverse}
+.d-av{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.d-bub{max-width:74%;padding:6px 9px;border-radius:12px;font-size:12.5px;line-height:1.45;word-break:break-word;background:var(--card);color:var(--txt);border:1px solid rgba(255,255,255,.65)}
+.d-row.r .d-bub{background:var(--pri-soft);color:var(--txt)}
+.d-bub img{max-width:120px;border-radius:8px;display:block}
+.d-bub .bad{filter:blur(.6px);opacity:.65}
+.d-pat{text-align:center;font-size:10.5px;color:var(--sub);padding:3px 0}
+.d-sys{text-align:center;font-size:10px;color:var(--sub);opacity:.8}
+.d-pick{margin:4px 0;padding:7px 9px;border-radius:12px;border:1px dashed var(--pri);background:var(--pri-soft);font-size:11.5px;color:var(--txt)}
+.d-pick b{color:var(--pri)}
+#mjPick{position:absolute;left:10px;right:10px;bottom:74px;z-index:20;pointer-events:none;display:none}
+#mjPick.on{display:block}
+.mjp-card{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--glassline);border-radius:14px;padding:8px 11px;box-shadow:0 8px 24px rgba(20,24,30,.10);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);overflow:hidden;font-size:12px;color:var(--txt)}
+.mjp-tt{font-weight:700;color:var(--pri);margin-bottom:4px;font-size:11.5px}
+.mjp-line{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mjp-dm{position:relative;height:26px;overflow:hidden;margin-top:2px}
+.mjp-dm span{position:absolute;white-space:nowrap;font-size:12px;padding:2px 8px;border-radius:9px;background:var(--pri-soft);color:var(--txt);animation:mjpFly 1.5s linear forwards}
+@keyframes mjpFly{from{transform:translateX(110%)}to{transform:translateX(-120%)}}
+.mr-pickbig{position:fixed;left:0;right:0;bottom:88px;z-index:19;display:none;justify-content:center;pointer-events:none}
+.mr-pickbig.on{display:flex}
+.mr-pickbig .mjp-card{width:82%;max-width:330px}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1139,9 +1174,17 @@ body.rd-off .rdmark{display:none}
       <div class="iconbtn" onclick="closeChat()">‹</div>
       <div class="avatar" id="chatAv" style="width:36px;height:36px;border-radius:12px;font-size:14px"></div>
       <div class="chat-title"><div class="ctline"><b id="chatName">—</b></div></div>
+      <div class="iconbtn" id="dualBtn" onclick="toggleDual()" title="双向视角">⇅</div>
       <div class="iconbtn" id="filterBtn" onclick="openChatMenu()">≡</div>
     </div>
     <div class="dmfull" id="dmLayer"></div>
+    <div id="mjPick"></div>
+    <div id="dualView" class="dual-view">
+      <div class="dual-head"><b>双向视角</b><span>上下屏同时看两边</span><button onclick="toggleDual()">✕ 关闭</button></div>
+      <div class="dual-pane" id="dualHer"><div class="dual-label">梦女视角 · 你这边</div><div class="dual-msgs" id="dualHerMsgs"></div></div>
+      <div class="dual-divider"></div>
+      <div class="dual-pane" id="dualHim"><div class="dual-label">梦角视角 · 他那边</div><div class="dual-msgs" id="dualHimMsgs"></div></div>
+    </div>
     <div id="msglist"></div>
     <div class="replybar" id="replyBar"><span id="replyTxt"></span><i onclick="clearQuote()">✕</i></div>
     <div class="cdbar" id="cdBar"></div>
@@ -2879,14 +2922,18 @@ function hisReply(src){
     if(i>=n){ hideTyping(); return; }
     const first=(i===0);
     i++;
-    pushHisOnce(rid, first);
-    if(i<n){
-      const gap=R(1800,4500);                       // 一条一条来，不一口气蹦出来
-      typingAfter(gap);
-      setTimeout(step, gap);
-    }else{
-      hideTyping();                                 // 说完就把名字换回来
-    }
+    const doPush=()=>{
+      pushHisOnce(rid, first);
+      if(i<n){
+        const gap=R(1800,4500);                       // 一条一条来，不一口气蹦出来
+        typingAfter(gap);
+        setTimeout(step, gap);
+      }else{
+        hideTyping();                                 // 说完就把名字换回来
+        setTimeout(()=>maybeHisAfter(rid), 900);
+      }
+    };
+    if(first){ mjPickShow(rid, doPush); } else { doPush(); }
   };
   step();
 }
@@ -3041,6 +3088,184 @@ function hisStkItem(rid){
   const fresh=pool.filter(x=>!recent.has(x.id));
   return pick(fresh.length?fresh:pool);
 }
+/* ================= 原作者更新：双向视角 / 挑卡过程 / 随机截图 / 拍一拍 ================= */
+let dualOn=false;
+function toggleDual(){
+  dualOn=!dualOn;
+  document.body.classList.toggle("dual-on",dualOn);
+  if(dualOn){ dualRender(); }
+}
+function dualBubble(m, mirror){
+  const isHer=m.from==="her";
+  if(m.type==="pat") return '<div class="d-pat">'+esc(m.text||"拍了拍")+'</div>';
+  if(m.type==="call") return '<div class="d-sys">'+esc(m.text||"通话")+'</div>';
+  if(m.type==="choice") return '<div class="d-row '+(mirror?!isHer:isHer?"r":"")+'"><div class="d-av">'+(isHer?"我":"他")+'</div><div class="d-bub">'+esc((m.ch&&m.ch.q)||"抉择卡")+'</div></div>';
+  const right = mirror ? !isHer : isHer;
+  let body="";
+  const im=imgOf(m);
+  if(m.type==="image" && im) body='<img src="'+im+'">';
+  else if(im) body='<img src="'+im+'">'+(m.text?esc(m.text):"");
+  else if(!m.text && m.emoji) body='<span style="font-size:20px">'+esc(m.emoji)+'</span>';
+  else body=esc(m.text||"");
+  if(mirror && isHer && m.delivered && m.delivered!=="full"){
+    body='<span class="bad">'+esc(m.shown||body||"……")+'</span>';
+  }
+  if(m.recalled) return '<div class="d-sys">'+(m.recalled==="her"?"你":"他")+'撤回了一条消息</div>';
+  return '<div class="d-row '+(right?"r":"")+'"><div class="d-av">'+(isHer?"我":"他")+'</div><div class="d-bub">'+body+'</div></div>';
+}
+function dualRender(){
+  if(!dualOn||!curRole) return;
+  const box1=document.getElementById("dualHerMsgs"), box2=document.getElementById("dualHimMsgs");
+  if(!box1||!box2) return;
+  const msgs=threadOf(curRole).slice(-40);
+  if(!msgs.length){ box1.innerHTML='<div class="d-sys">还没有消息</div>'; box2.innerHTML='<div class="d-sys">还没有消息</div>'; }
+  else {
+    box1.innerHTML=msgs.map(m=>dualBubble(m,false)).join("");
+    box2.innerHTML=msgs.map(m=>dualBubble(m,true)).join("");
+  }
+  if(window._mjPick && window._mjPick.rid===curRole){
+    const pk=window._mjPick;
+    const html='<div class="d-pick">👀 <b>他正在挑'+(pk.kind==="stk"?"表情包":"字卡")+'</b>（'+pk.style+'形式）<br>'+pk.texts.map(t=>'「'+esc(t)+'」').join("　")+'</div>';
+    box2.insertAdjacentHTML("beforeend",html);
+  }
+  box1.scrollTop=box1.scrollHeight; box2.scrollTop=box2.scrollHeight;
+}
+function pushSysNote(rid, text){
+  const th=threadOf(rid);
+  th.push({id:uid(),from:"him",type:"pat",text:text,ts:now(),delivered:"full",shown:text});
+  save(); if(curRole===rid) renderChat(true);
+}
+/* 梦角挑字卡 / 表情包的过程：随机「打字」或「弹幕」两种形式 */
+function mjPickShow(rid, done){
+  if(!curRole||rid!==curRole){ done(); return; }
+  const th=threadOf(rid);
+  const lastHer=(()=>{ for(let i=th.length-1;i>=0;i--) if(th[i].from==="her") return th[i]; return null; })();
+  const kind=(Math.random()<0.18 && hisStkItem(rid))?"stk":"card";
+  let texts=[];
+  if(kind==="stk"){
+    const stk=(S.imgs||[]).filter(x=>x.k==="s"||true).slice(0,40);
+    texts=stk.length?[pick(stk).n||"表情包"]:["表情包"];
+  }else{
+    const pool=(hisPool(rid)||[]).map(c=>c.t).filter(Boolean);
+    for(let i=0;i<6&&pool.length;i++){ const t=pick(pool); if(texts.indexOf(t)<0) texts.push(t); }
+  }
+  if(!texts.length){ done(); return; }
+  const style=Math.random()<0.5?"打字":"弹幕";
+  window._mjPick={rid,kind,style,texts};
+  const host=document.getElementById("mjPick");
+  const viewHost=dualOn?document.getElementById("dualView"):null;
+  renderPickUI(host,kind,style,texts);
+  dualRender();
+  const ms=1100+Math.random()*700;
+  setTimeout(()=>{
+    window._mjPick=null;
+    if(host){ host.classList.remove("on"); host.innerHTML=""; }
+    dualRender();
+    done();
+  }, ms);
+}
+function renderPickUI(host,kind,style,texts){
+  if(!host) return;
+  host.classList.add("on");
+  const dice="🎲 正在纠结…";
+  if(style==="打字"){
+    host.innerHTML='<div class="mjp-card"><div class="mjp-tt">梦角那边 · 正在挑'+(kind==="stk"?"表情包":"字卡")+'（打字中…）</div><div class="mjp-line" id="mjpTyping"></div></div>';
+    const line=host.querySelector("#mjpTyping");
+    let i=0, buf="";
+    const str=texts[0]||"";
+    const t=setInterval(()=>{
+      if(!line||!document.body.contains(line)){ clearInterval(t); return; }
+      if(i<str.length){ buf+=str[i++]; line.textContent="「"+buf+"」"; }
+      else { i=0; buf=""; const nt=texts[(++window.__mjpIdx||1)%texts.length]||texts[0]; setTimeout(()=>{ line.textContent="「"+nt.slice(0,1)+"…」"; },Math.min(1,1)); clearInterval(t); line.textContent="「"+texts[(window.__mjpIdx=((window.__mjpIdx||0)+1)%texts.length)]+"」"; }
+    },90);
+  }else{
+    host.innerHTML='<div class="mjp-card"><div class="mjp-tt">梦角那边 · 正在挑'+(kind==="stk"?"表情包":"字卡")+'（弹幕）</div><div class="mjp-dm">'+
+      texts.slice(0,5).map((t,i)=>'<span style="top:'+( (i%3)*8 )+'px;left:0;animation-delay:'+(i*0.16)+'s">'+esc(t)+'</span>').join("")+
+      '</div></div>';
+  }
+}
+/* 随机截图聊天记录 → 聊天界面 / 朋友圈 */
+function mjMakeShot(rid){
+  const th=threadOf(rid).filter(m=>m.type!=="pat"&&m.type!=="call").slice(-8);
+  const cv=document.createElement("canvas"); cv.width=720; cv.height=0;
+  const temp=document.createElement("canvas"); temp.width=720; temp.height=10;
+  let ctx=temp.getContext("2d");
+  ctx.font="24px -apple-system,system-ui,sans-serif";
+  const lines=[];
+  th.forEach(m=>{
+    const who=m.from==="her"?"你":"他";
+    const raw=imgOf(m)?"[图片]":(m.type==="choice"?"[抉择卡]":(m.text||m.emoji||""));
+    if(!raw) return;
+    const words=ctx.measureText(who+"："+raw);
+    const maxW=600; const chars=Array.from(raw);
+    let cur="", parts=[];
+    chars.forEach(ch=>{ if(ctx.measureText(cur+ch).width>maxW && cur){ parts.push(cur); cur=ch; } else cur+=ch; });
+    if(cur) parts.push(cur);
+    lines.push({who,parts});
+  });
+  if(!lines.length) return "";
+  let h=90; lines.forEach(l=>{ h+=l.parts.length*32+18; });
+  h+=40; cv.height=h; ctx=cv.getContext("2d");
+  const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,"#faf9fc"); g.addColorStop(1,"#f1f3f8");
+  ctx.fillStyle=g; ctx.fillRect(0,0,720,h);
+  ctx.fillStyle="rgba(120,130,145,.75)"; ctx.font="20px -apple-system,system-ui,sans-serif"; ctx.textAlign="center";
+  ctx.fillText("Mirror · 聊天记录截图",360,42);
+  ctx.textAlign="left"; let y=82;
+  lines.forEach(l=>{
+    l.parts.forEach((p,i)=>{
+      const isHer=l.who==="你";
+      ctx.font="24px -apple-system,system-ui,sans-serif";
+      const w=ctx.measureText(p).width;
+      const bx=isHer?720-40-w-26:40;
+      ctx.fillStyle=isHer?"rgba(139,122,246,.22)":"rgba(255,255,255,.92)";
+      roundRect(ctx,bx,y-24,w+26,34,12); ctx.fill();
+      ctx.fillStyle="#2c3138"; ctx.fillText(p,bx+13,y);
+      if(i===0){ ctx.font="16px -apple-system,system-ui,sans-serif"; ctx.fillStyle="rgba(120,130,145,.9)"; ctx.fillText(isHer?"我":momRoleName(rid),isHer?720-40-ctx.measureText("我").width-6:40,y-28); }
+      y+=34;
+    });
+    y+=8;
+  });
+  try{ return cv.toDataURL("image/jpeg",0.72); }catch(e){ return ""; }
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+}
+function mjShot(rid, where){
+  if(!rid) return;
+  const src=mjMakeShot(rid); if(!src){ toast("还没有可截图的聊天记录"); return; }
+  const th=threadOf(rid);
+  let toChat = where==="chat" || where==="both" || (where!=="moments" && Math.random()<0.7);
+  let toMom = where==="moments" || where==="both" || (!toChat && Math.random()<0.7);
+  if(!toChat && !toMom) toChat=true;
+  if(toChat){
+    th.push({id:uid(),from:"him",type:"image",img:src,text:"",delivered:"full",shown:"",ts:now()});
+    if(curRole===rid) renderChat(true);
+    toast("他截了一张聊天记录发给你");
+  }
+  if(toMom){
+    const imgId=uid(); S.imgs.push({id:imgId,src:src,ts:now()});
+    momList().unshift({id:uid(),rid:rid,from:"him",text:"",cards:[],pics:[{id:imgId}],ts:now(),seed:Math.random(),likes:[],cmts:[]});
+    const mv=document.getElementById("mvPage");
+    if(mv && mv.classList.contains("on")) renderMoments();
+    if(!toChat) toast("他把聊天记录截图发到朋友圈了");
+  }
+  save();
+}
+function maybeHisAfter(rid){
+  if(!rid||rid!==curRole) return;
+  // 拍一拍：没什么好说的
+  if(Math.random()<0.12){
+    setTimeout(()=>{ try{ patLine(rid,"他拍了拍你：没什么好说的"); }catch(e){} }, 500+Math.random()*800);
+  }
+  // 随机截图发聊天 / 朋友圈
+  if(Math.random()<0.14){
+    setTimeout(()=>{ try{ mjShot(rid, Math.random()<0.5?"chat":"moments"); }catch(e){} }, 1200+Math.random()*1600);
+  }
+}
+function mjManualShot(){ mjShot(curRole,"chat"); }
+function mjManualPat(){ if(!curRole) return; patLine(curRole,"他拍了拍你：没什么好说的"); toast("他拍了拍你"); }
 function pushHisOnce(rid, first){
   const all=hisPool(rid);
   const th=threadOf(rid);
@@ -3744,6 +3969,7 @@ function renderChat(scroll){
   }
   syncBar();
   renderCountdown();
+  if(typeof dualRender==="function") dualRender();
 }
 
 /* ---------------- 气泡皮肤（照渡念那套；可复制出去自己改） ---------------- */
@@ -4469,6 +4695,8 @@ function openChatMenu(){
     '<div class="hint">只影响「'+esc(nm)+'」，每个角色的背景各自独立。</div>'+
     begEntry+
     mjEntry+
+    '<div class="opt" onclick="closeSheet();mjManualShot()">📸 让他截图聊天记录<span>聊天 / 朋友圈</span></div>'+
+    '<div class="opt" onclick="closeSheet();mjManualPat()">👋 让他拍一拍你<span>没什么好说的</span></div>'+
     ((revMode() && S.view!=="him")?'<div class="opt" onclick="closeSheet();openPlea()">提个申请<span>›</span></div>':'')+
     ((revMode() && S.view!=="him")?'<div class="opt" onclick="closeSheet();openHisJudge()">他怎么看<span>›</span></div>':'')+
     '<div class="secttl">聊天背景 <span class="secsub">'+((S.view==="him")?"放两张以上就每次随机换":"点一张就换你这边的")+'</span></div>'+
