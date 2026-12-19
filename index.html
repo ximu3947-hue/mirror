@@ -5345,7 +5345,20 @@ function extractCards(root){
   const push=(t,g)=>{ if(typeof t==="string" && t.trim()) out.push({g:(g||"通用").trim()||"通用", t:t.trim()}); };
   const walk=(o,depth)=>{
     if(!o || depth>6) return;
-    if(Array.isArray(o)){ o.forEach(x=>walk(x,depth+1)); return; }
+    if(Array.isArray(o)){
+      // 纯字符串数组里，以「# 标题」开头的行当作分组标题，后面的字卡自动归到这个标题下
+      let curG=null;
+      o.forEach(x=>{
+        if(typeof x==="string"){
+          const s=x.trim();
+          const hm=s.match(/^#\s+(\S.*)$/);
+          if(hm && s.length<=60){ curG=hm[1].trim(); return; }
+          if(curG){ push(s,curG); return; }
+        }
+        walk(x,depth+1);
+      });
+      return;
+    }
     if(typeof o==="string"){ push(o); return; }
     if(typeof o!=="object") return;
     // 渡念的分组：{name, cards:[]} / 自定义回复组：{name, items:[]}
@@ -5397,6 +5410,8 @@ function roleCardsFrom(r){
                        customReplies:r.customReplies, customReplyGroups:r.customReplyGroups});
 }
 function mergeInto(arr,list){
+  // 以前导入过的「# 标题」行如果被当成字卡存进来了，这里顺手清掉
+  for(let i=arr.length-1;i>=0;i--){ const t=String((arr[i]||{}).t||"").trim(); if(/^#\s+\S/.test(t) && t.length<=60) arr.splice(i,1); }
   const byText=new Map(arr.map(c=>[c.t.trim(), c]));
   let add=0, skip=0;
   list.forEach(c=>{
