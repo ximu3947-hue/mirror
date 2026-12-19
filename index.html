@@ -1766,6 +1766,95 @@ body.dual-on .dual-view{display:flex}
 .wt-modalbtns button{flex:1;height:46px;border:none;border-radius:12px;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
 .wt-mcancel{background:#f1f2f5;color:#3a3f47}
 .wt-mok{background:#17191d;color:#fff}
+
+/* iMessage信息 */
+#imessagePage{position:fixed;inset:0;z-index:980;display:none;flex-direction:column;background:#f5f5f7;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111214}
+#imessagePage.on{display:flex}
+.im-head{position:relative;flex:0 0 auto;height:146px;z-index:8;padding-top:6px;box-sizing:border-box;background:rgba(245,245,247,.7);display:flex;align-items:flex-start;justify-content:space-between}
+.im-head.im-blur{background:rgba(255,255,255,.58);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 rgba(0,0,0,.025)}
+.im-round{position:relative;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.86);box-shadow:0 3px 14px rgba(40,50,70,.09);display:flex;align-items:center;justify-content:center;color:#181a1e;cursor:pointer;padding:0;margin-top:24px;flex:0 0 44px}
+.im-round.im-back{margin-left:12px;font-size:34px;font-weight:300;line-height:1;padding-bottom:3px}
+.im-round.im-video{margin-right:12px}
+.im-center{position:absolute;left:70px;right:70px;top:6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2}
+.im-topav{width:66px;height:66px;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.95);box-shadow:0 5px 16px rgba(45,55,75,.12);overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.im-topav img,.im-topav svg{width:100%;height:100%;object-fit:cover;display:block}
+.im-namepill{display:flex;align-items:center;gap:7px;margin-top:-8px;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.98);border-radius:20px;padding:6px 18px 6px 20px;font-size:16px;font-weight:700;color:#16181c;box-shadow:0 4px 14px rgba(45,55,75,.09);max-width:210px}
+.im-namepill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.im-namepill b{font-size:18px;font-weight:400;color:#8b919a;line-height:1}
+.im-chat{flex:1;min-height:0;overflow-y:auto;padding:6px 13px 14px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;position:relative;z-index:2}
+.im-emptyhint{text-align:center;color:#a3a8b0;font-size:13px;line-height:1.7;padding:54px 24px 0}
+.im-row{display:flex;align-items:flex-start;gap:8px;max-width:100%}
+.im-row.me{justify-content:flex-end}
+.im-col{display:flex;flex-direction:column;max-width:76%;min-width:0}
+.im-row.me .im-col{align-items:flex-end}
+.im-row.him .im-col{align-items:flex-start}
+.im-bubble{padding:10px 15px;border-radius:19px;font-size:15px;line-height:1.45;word-break:break-word;background:#fff;color:#17191d;box-shadow:0 1px 3px rgba(20,30,50,.045)}
+.im-row.me .im-bubble{background:#111214;color:#fff;border-bottom-right-radius:7px}
+.im-row.him .im-bubble{border-bottom-left-radius:7px}
+.im-bubble.im-imgbub{padding:3px;overflow:hidden;border-radius:17px}
+.im-bubble.im-imgbub img{display:block;max-width:180px;max-height:240px;border-radius:14px;object-fit:cover}
+.im-time{font-size:10.5px;color:#9aa0a8;margin-top:4px;padding:0 3px;font-variant-numeric:tabular-nums}
+.im-mav{width:32px;height:32px;flex:0 0 32px;border-radius:50%;overflow:hidden;background:#e9ecf1;display:flex;align-items:center;justify-content:center}
+.im-mav img,.im-mav svg{width:100%;height:100%;object-fit:cover;display:block}
+.im-sys{align-self:center;font-size:12.5px;color:#666c75;background:rgba(235,235,238,.86);border-radius:11px;padding:5px 12px;line-height:1.4;max-width:86%;text-align:center}
+.im-trf{min-width:132px}
+.im-trf-top{font-size:12px;opacity:.72;display:flex;align-items:center;gap:5px}
+.im-trf-amt{font-size:21px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
+.im-trf-note{font-size:12px;opacity:.7;margin-top:3px}
+.im-survey{min-width:140px}
+.im-survey b{display:block;font-size:12px;opacity:.68;margin-bottom:4px;font-weight:600}
+.im-lower{position:relative;flex:0 0 auto;z-index:10}
+.im-inputbar{display:flex;align-items:center;gap:9px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:rgba(245,245,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.im-plusbtn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:none;background:#fff;color:#17191d;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(30,40,60,.08);cursor:pointer;padding:0}
+.im-pill{flex:1;min-width:0;height:42px;border-radius:21px;background:#fff;display:flex;align-items:center;padding:0 11px 0 16px;box-shadow:0 2px 10px rgba(30,40,60,.06);box-sizing:border-box}
+.im-pill input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;color:#17191d;padding:0}
+.im-pill input::placeholder{color:#a4a9b1}
+.im-mic{display:flex;align-items:center;justify-content:center;color:#a7acb4;margin-left:6px;flex:0 0 auto}
+.im-send{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:none;background:#111214;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(17,18,20,.20)}
+.im-send.off{opacity:.88}
+.im-plusdim{position:absolute;inset:0;z-index:20;background:transparent;bottom:62px}
+.im-plusmenu{position:absolute;left:12px;bottom:64px;z-index:25;width:162px;background:#fff;border-radius:22px;box-shadow:0 12px 40px rgba(30,40,60,.18);padding:8px 0;box-sizing:border-box;animation:imup .18s ease}
+@keyframes imup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.im-pitem{display:flex;align-items:center;gap:13px;height:43px;padding:0 20px;font-size:15.5px;color:#15171b;cursor:pointer;user-select:none}
+.im-pitem:active{background:#f5f5f7}
+.im-pitem svg{flex:0 0 22px;display:block}
+.im-sticker{position:absolute;left:0;right:0;bottom:62px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 32px rgba(20,30,50,.10);z-index:12;padding:13px 14px 8px;box-sizing:border-box;height:182px;display:flex;flex-direction:column}
+.im-stktop{display:flex;align-items:flex-end;gap:18px;padding:0 4px 10px;border-bottom:1px solid #eceef2;flex:0 0 auto}
+.im-stkwho{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#9aa0a9;cursor:pointer;max-width:84px}
+.im-stkav{width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#eef0f4}
+.im-stkav img,.im-stkav svg{width:100%;height:100%;object-fit:cover;display:block}
+.im-stkwho.on{color:#17191d;font-weight:600}
+.im-stkwho.on .im-stkav{border-color:#17191d}
+.im-stkwho span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px}
+.im-stkclose{margin-left:auto;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#f1f2f4;color:#555b64;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;align-self:flex-start}
+.im-stkbody{flex:1;display:flex;align-items:center;justify-content:center;color:#a4a9b1;font-size:13.5px}
+.im-dim{position:absolute;inset:0;z-index:28;background:rgba(0,0,0,.38)}
+.im-sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#f2f3f5;border-radius:26px 26px 0 0;padding:9px 12px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;max-height:82vh;overflow-y:auto}
+.im-handle{width:38px;height:4px;border-radius:2px;background:#c5c8ce;margin:0 auto 8px}
+.im-sheet-t{text-align:center;font-size:17px;font-weight:700;color:#121418;margin-bottom:14px}
+.im-group{background:#fff;border-radius:18px;padding:0 15px;margin-bottom:12px;overflow:hidden}
+.im-srow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;font-size:16px;color:#14171b;cursor:pointer;border-bottom:1px solid #f0f1f4}
+.im-srow:last-child{border-bottom:none}
+.im-namebox{background:#f1f2f5;border-radius:9px;padding:7px 16px;font-size:15px;font-weight:600;color:#15171b;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.im-avrow{display:flex;align-items:center;gap:9px;color:#a9aeb6}
+.im-avsm{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#eef0f4;display:flex;align-items:center;justify-content:center}
+.im-avsm img,.im-avsm svg{width:100%;height:100%;object-fit:cover;display:block}
+.im-arr{font-size:20px;color:#b9bec6;line-height:1;font-weight:300}
+.im-switch{width:50px;height:30px;border-radius:15px;background:#dfe1e6;position:relative;flex:0 0 50px;transition:background .18s;cursor:pointer}
+.im-switch:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:left .18s}
+.im-switch.on{background:#34c759}
+.im-switch.on:after{left:23px}
+.im-modalwrap{position:absolute;inset:0;z-index:45;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;padding:0 26px;box-sizing:border-box}
+.im-modal{width:100%;max-height:76vh;overflow-y:auto;background:#fff;border-radius:22px;padding:21px 17px 15px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.24)}
+.im-modal h3{margin:0 0 13px;font-size:17px;font-weight:700;text-align:center;color:#111418}
+.im-input{width:100%;height:44px;border:none;border-radius:12px;background:#f3f4f6;padding:0 13px;font-family:inherit;font-size:15px;color:#17191d;outline:none;box-sizing:border-box;margin-bottom:10px}
+.im-input::placeholder{color:#a4a9b1}
+.im-select{width:100%;height:44px;border:none;border-radius:12px;background:#f3f4f6;padding:0 10px;font-family:inherit;font-size:15px;color:#17191d;outline:none;box-sizing:border-box;margin-bottom:10px}
+.im-mbtns{display:flex;gap:10px;margin-top:3px}
+.im-mbtns button{flex:1;height:44px;border:none;border-radius:12px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.im-mcancel{background:#f1f2f5;color:#3a3f47}
+.im-mok{background:#111214;color:#fff}
+.im-recordlist{font-size:13.5px;line-height:1.65;color:#4c525b;max-height:300px;overflow-y:auto;background:#f6f7f9;border-radius:12px;padding:10px 12px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1821,6 +1910,9 @@ body.dual-on .dual-view{display:flex}
 
   <!-- 观影 -->
   <div id="watchPage"></div>
+
+  <!-- iMessage信息 -->
+  <div id="imessagePage"></div>
 
   <!-- 其他功能 -->
   <div class="view" id="v-more">
@@ -2565,6 +2657,10 @@ function normalize(o){
     if(!o.accompany || typeof o.accompany!=="object") o.accompany=Object.assign({},ad);
     Object.keys(ad).forEach(k=>{ if(o.accompany[k]==null) o.accompany[k]=ad[k]; });
     if(!Array.isArray(o.accompany.history)) o.accompany.history=[]; }
+  { const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null};
+    if(!o.imessage || typeof o.imessage!=="object") o.imessage=Object.assign({},imd,{messages:[]});
+    Object.keys(imd).forEach(k=>{ if(o.imessage[k]==null) o.imessage[k]=imd[k]; });
+    if(!Array.isArray(o.imessage.messages)) o.imessage.messages=[]; }
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
     if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
@@ -2737,6 +2833,7 @@ function blankState(){
     home: {cover:null,polaroid:null,quoteA:null,quoteB:null,annivBg:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"},
     icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
     accompany: {glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="},
+    imessage: {messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null},
     stk: [], stkMigrated: true,
     lastActive: now(),
     seedCleared:true, legacyClean:true, roleSeedTA:true, emojiBack:true
@@ -5995,7 +6092,7 @@ function homeQiSvg(kind){
     book:'<path d="M12 6.6C10 4.9 7.1 4.6 4.2 5.1v12.6c2.9-.5 5.8-.2 7.8 1.5 2-1.7 4.9-2 7.8-1.5V5.1c-2.9-.5-5.8-.2-7.8 1.5z"/><path d="M12 6.6v12.6"/>',
     heart:'<path d="M12 20.1S4 15.4 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z"/>',
     phone:'<rect x="6.8" y="3.2" width="10.4" height="17.6" rx="2.4"/><circle cx="12" cy="17.8" r=".9" fill="currentColor" stroke="none"/>',
-    icity:'<rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/><path d="M5.2 16.6h13.6"/>',watch:'<rect x="3.6" y="6.3" width="16.8" height="12.4" rx="2.4"/><path d="M8.7 3.4 12 6.3l3.3-2.9"/><path d="M10.2 9.8l4.8 2.7-4.8 2.7z"/>'
+    icity:'<rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/><path d="M5.2 16.6h13.6"/>',imsg:'<path d="M12 4.2c-4.6 0-8.3 2.9-8.3 6.5 0 2.1 1.1 3.9 3 5.1-.2 1.2-.7 2.2-1.4 3 1.9-.2 3.4-.8 4.5-1.7.7.1 1.5.2 2.2.2 4.6 0 8.3-2.9 8.3-6.6s-3.7-6.5-8.3-6.5z"/>',watch:'<rect x="3.6" y="6.3" width="16.8" height="12.4" rx="2.4"/><path d="M8.7 3.4 12 6.3l3.3-2.9"/><path d="M10.2 9.8l4.8 2.7-4.8 2.7z"/>'
     ,spark:'<path d="M11.6 3.6l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'
   };
   return '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+(P[kind]||"")+'</svg>';
@@ -6019,7 +6116,8 @@ function renderHomeQuick2(){
     ['shop','零钱','openWallet()'],
     ['book','字卡','openCardManage()'],
     ['spark','小动作','openMjActs()'],
-    ['phone','TA的手机',"openRoleBehavior('check')"]
+    ['phone','TA的手机',"openRoleBehavior('check')"],
+    ['imsg','iMessage','openIMessage()']
   ];
   el.innerHTML=items.map(it=>'<div class="ins-qi" onclick="'+it[2]+'"><span class="qi-ic">'+homeQiSvg(it[0])+'</span><span>'+it[1]+'</span></div>').join("");
 }
@@ -6743,6 +6841,308 @@ function renderWatch(){
     (_wt.link?wtLinkHtml():'');
   wtAttachHls();
   const c=document.getElementById("wtChat"); if(c) c.scrollTop=c.scrollHeight;
+}
+/* ================= iMessage信息 ================= */
+let _im={plus:false,sticker:false,settings:false,who:"me",modal:null,draft:""};
+function imData(){
+  const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null};
+  if(!S.imessage || typeof S.imessage!=="object") S.imessage=Object.assign({},imd,{messages:[]});
+  Object.keys(imd).forEach(k=>{ if(S.imessage[k]==null) S.imessage[k]=imd[k]; });
+  if(!Array.isArray(S.imessage.messages)) S.imessage.messages=[];
+  return S.imessage;
+}
+function imRole(){ return (S.roles||[])[0]||null; }
+function imName(){ const d=imData(); return d.name || (imRole()&&imRole().name) || "TA"; }
+function imAvatarUrl(){ const d=imData(); if(d.avatar) return d.avatar; const r=imRole(); return (r&&r.avatar)||null; }
+function imAvHtml(big){
+  const u=imAvatarUrl(); const z=big?34:28;
+  return u?'<img src="'+u+'" alt="">':hcPersonSvg(z);
+}
+function imMeAvHtml(){
+  const u=S.me&&S.me.avatar; const z=24;
+  return u?'<img src="'+u+'" alt="">':hcPersonSvg(z);
+}
+function imTime(ts){
+  const d=new Date(ts||now());
+  return hcPad2(d.getHours())+":"+hcPad2(d.getMinutes());
+}
+function imPlusSvg(){ return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'; }
+function imMicSvg(){ return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6v3.2"/></svg>'; }
+function imUpSvg(){ return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'; }
+function imVideoSvg(){ return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.2" width="12.6" height="11.6" rx="2.6"/><path d="m15.6 10.4 4.6-2.6v8.4l-4.6-2.6z"/></svg>'; }
+function imMenuSvg(kind){
+  const P={
+    sticker:'<circle cx="12" cy="12" r="8.6"/><path d="M8.5 12.2c.8 1.3 2 2 3.5 2s2.7-.7 3.5-2"/><circle cx="9" cy="9.2" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.2" r=".9" fill="currentColor" stroke="none"/>',
+    transfer:'<path d="M12 20V4M6 10l6-6 6 6"/>',
+    pat:'<path d="M7.4 12.3V7.2a1.5 1.5 0 0 1 3 0v4M10.4 11V5.4a1.5 1.5 0 0 1 3 0v5.4M13.4 10.8V6.8a1.5 1.5 0 0 1 3 0v5.4M16.4 12.2v-3a1.5 1.5 0 0 1 3 0v4.2c0 3.8-2.8 6.6-6.6 6.6-3.2 0-4.8-1.5-6.7-4.5l-1.8-3a1.5 1.5 0 0 1 2.5-1.7l1.6 2"/>',
+    burst:'<path d="M4 7h10M4 12h8M4 17h10"/><path d="M18.2 9.4 21 12l-2.8 2.6"/>',
+    survey:'<rect x="5" y="4" width="14" height="16" rx="2.4"/><path d="M8.6 9h6.8M8.6 12.5h6.8M8.6 16h4"/>',
+    image:'<rect x="3.4" y="4.6" width="17.2" height="14.8" rx="2.4"/><circle cx="8.6" cy="9.4" r="1.5"/><path d="m5.2 17 4.7-4.5 3.1 3 2.5-2.4 3.5 3.4"/>',
+    record:'<circle cx="11.2" cy="11.4" r="6.8"/><path d="m16.2 16.4 4 4M8.8 11.4h4.8M11.2 9v4.8"/>'
+  };
+  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+(P[kind]||"")+'</svg>';
+}
+function openIMessage(){
+  _im.plus=false; _im.sticker=false; _im.settings=false; _im.modal=null; _im.draft=""; _im.who="me";
+  renderIMessage();
+  const pg=document.getElementById("imessagePage"); if(pg) pg.classList.add("on");
+  setTimeout(()=>{ const c=document.getElementById("imChat"); if(c) c.scrollTop=c.scrollHeight; },30);
+}
+function closeIMessage(){
+  const pg=document.getElementById("imessagePage"); if(pg) pg.classList.remove("on");
+  _im.plus=false; _im.sticker=false; _im.settings=false; _im.modal=null;
+}
+function imBack(){
+  if(_im.modal){ _im.modal=null; renderIMessage(); return; }
+  if(_im.settings){ _im.settings=false; renderIMessage(); return; }
+  if(_im.sticker){ _im.sticker=false; renderIMessage(); return; }
+  if(_im.plus){ _im.plus=false; renderIMessage(); return; }
+  closeIMessage();
+}
+function imVideoTap(){ toast("视频通话按钮先留着，聊天不受影响～"); }
+function imOpenSettings(){ _im.plus=false; _im.sticker=false; _im.settings=true; renderIMessage(); }
+function imCloseSettings(){ _im.settings=false; _im.modal=null; renderIMessage(); }
+function imToggle(key){
+  const d=imData(); d[key]=!d[key]; save(); renderIMessage();
+  toast(key==="removeSend"?(d.removeSend?"已经去掉发送键啦":"发送键回来啦"):(d.blurTop?"顶部模糊打开啦":"顶部模糊关掉啦"));
+}
+function imAskName(){
+  _im.modal={type:"name"}; renderIMessage();
+  setTimeout(()=>{ const e=document.getElementById("imNameInput"); if(e) e.focus(); },120);
+}
+function imConfirmName(){
+  const e=document.getElementById("imNameInput"); const v=String((e&&e.value)||"").trim();
+  if(!v){ toast("名字不能空着哦"); return; }
+  imData().name=v; save(); _im.modal=null; renderIMessage(); toast("名字改好啦");
+}
+function imPickAvatar(){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*";
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=500; const sc=Math.min(1,max/Math.max(img.width,img.height));
+        const cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
+        imData().avatar=cv.toDataURL("image/jpeg",0.86); save(); renderIMessage(); toast("头像换好啦");
+      };
+      img.onerror=()=>toast("这张图读不了");
+      img.src=String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  };
+  inp.click();
+}
+function imPickWall(){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*";
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=1000; const sc=Math.min(1,max/Math.max(img.width,img.height));
+        const cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
+        imData().wallpaper=cv.toDataURL("image/jpeg",0.84); save(); renderIMessage(); toast("聊天壁纸换好啦");
+      };
+      img.onerror=()=>toast("这张图读不了");
+      img.src=String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  };
+  inp.click();
+}
+function imClearWall(){
+  const d=imData(); if(!d.wallpaper){ toast("现在没有壁纸哦"); return; }
+  d.wallpaper=null; save(); renderIMessage(); toast("聊天壁纸清掉啦");
+}
+function imTogglePlus(){ _im.plus=!_im.plus; _im.sticker=false; renderIMessage(); }
+function imClosePlus(){ _im.plus=false; renderIMessage(); }
+function imMenuAct(kind){
+  _im.plus=false;
+  if(kind==="sticker"){ _im.sticker=true; renderIMessage(); return; }
+  if(kind==="pat"){
+    const d=imData();
+    d.messages.push({id:uid(),from:"sys",type:"sys",text:"我拍了拍「"+imName()+"」",ts:now()});
+    save(); renderIMessage(); return;
+  }
+  if(kind==="image"){ renderIMessage(); imPickImg(); return; }
+  _im.modal={type:kind}; renderIMessage();
+  if(kind!=="record") setTimeout(()=>{ const e=document.querySelector(".im-modal .im-input"); if(e) e.focus(); },120);
+}
+function imPickImg(){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*";
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=900; const sc=Math.min(1,max/Math.max(img.width,img.height));
+        const cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
+        const d=imData();
+        d.messages.push({id:uid(),from:"me",type:"image",img:cv.toDataURL("image/jpeg",0.82),ts:now()});
+        save(); _im.sticker=false; renderIMessage();
+      };
+      img.onerror=()=>toast("这张图读不了");
+      img.src=String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  };
+  inp.click();
+}
+function imCloseModal(){ _im.modal=null; renderIMessage(); }
+function imSend(){
+  const t=String(_im.draft||"").trim(); if(!t) return;
+  const d=imData();
+  d.messages.push({id:uid(),from:"me",type:"text",text:t,ts:now()});
+  save(); _im.draft=""; _im.plus=false; _im.sticker=false;
+  renderIMessage();
+}
+function imInputChanged(v){
+  _im.draft=String(v||"");
+  const b=document.getElementById("imSendBtn"); if(b) b.classList.toggle("off", !_im.draft.trim());
+}
+function imToggleSticker(){ _im.sticker=!_im.sticker; _im.plus=false; renderIMessage(); }
+function imSetWho(who){ _im.who=who==="him"?"him":"me"; _im.settings=false; _im.plus=false; renderIMessage(); }
+function imConfirmTransfer(){
+  const a=document.getElementById("imTrfAmt"); const n=document.getElementById("imTrfNote");
+  const amt=parseFloat(String((a&&a.value)||"").replace(/[^\d.]/g,""));
+  if(!(amt>0)){ toast("先填一个金额吧"); return; }
+  const note=String((n&&n.value)||"").trim();
+  const d=imData();
+  d.messages.push({id:uid(),from:"me",type:"transfer",amount:amt.toFixed(2),note:note,ts:now()});
+  save(); _im.modal=null; renderIMessage(); toast("转账发出去啦");
+}
+function imConfirmBurst(){
+  const t=document.getElementById("imBurstTxt"); const n=document.getElementById("imBurstN");
+  const txt=String((t&&t.value)||"").trim(); if(!txt){ toast("先写要连发的内容吧"); return; }
+  const cnt=Math.max(1,Math.min(20,parseInt((n&&n.value)||"3",10)||3));
+  const d=imData();
+  for(let i=0;i<cnt;i++) d.messages.push({id:uid(),from:"me",type:"text",text:txt,ts:now()+i});
+  save(); _im.modal=null; renderIMessage(); toast("连发 "+cnt+" 条啦");
+}
+function imConfirmSurvey(){
+  const q=document.getElementById("imSurveyQ");
+  const txt=String((q&&q.value)||"").trim(); if(!txt){ toast("先写问卷内容吧"); return; }
+  const d=imData();
+  d.messages.push({id:uid(),from:"me",type:"survey",text:txt,ts:now()});
+  save(); _im.modal=null; renderIMessage(); toast("问卷发出去啦");
+}
+function imRecordHtml(){
+  const d=imData();
+  if(!d.messages.length) return '<div class="im-recordlist">还没有消息记录哦～</div>';
+  const lines=d.messages.slice(-40).map(m=>{
+    const who=m.from==="sys"?"系统":(m.from==="me"?"我":imName());
+    let body=m.text||"";
+    if(m.type==="image") body="[图片]";
+    if(m.type==="transfer") body="[转账 ¥"+m.amount+"]"+(m.note?" "+m.note:"");
+    if(m.type==="survey") body="[问卷] "+body;
+    return imTime(m.ts)+"  "+who+"："+body;
+  }).join("\n");
+  return '<div class="im-recordlist">'+esc(lines)+'</div>';
+}
+function imModalHtml(){
+  const m=_im.modal; if(!m) return "";
+  let body="";
+  if(m.type==="name"){
+    body='<h3>更改TA的名字</h3><input class="im-input" id="imNameInput" value="'+esc(imName())+'" placeholder="输入名字" onkeydown="if(event.key===\'Enter\'){event.preventDefault();imConfirmName();}"><div class="im-mbtns"><button class="im-mcancel" onclick="imCloseModal()">取消</button><button class="im-mok" onclick="imConfirmName()">保存</button></div>';
+  } else if(m.type==="transfer"){
+    body='<h3>转账</h3><input class="im-input" id="imTrfAmt" type="number" inputmode="decimal" placeholder="金额（元）"><input class="im-input" id="imTrfNote" placeholder="备注（选填）" onkeydown="if(event.key===\'Enter\'){event.preventDefault();imConfirmTransfer();}"><div class="im-mbtns"><button class="im-mcancel" onclick="imCloseModal()">取消</button><button class="im-mok" onclick="imConfirmTransfer()">确认转账</button></div>';
+  } else if(m.type==="burst"){
+    body='<h3>连发</h3><input class="im-input" id="imBurstTxt" placeholder="要连发的内容" onkeydown="if(event.key===\'Enter\'){event.preventDefault();imConfirmBurst();}"><select class="im-select" id="imBurstN"><option value="3">连发 3 条</option><option value="5">连发 5 条</option><option value="10">连发 10 条</option></select><div class="im-mbtns"><button class="im-mcancel" onclick="imCloseModal()">取消</button><button class="im-mok" onclick="imConfirmBurst()">发送</button></div>';
+  } else if(m.type==="survey"){
+    body='<h3>问卷</h3><input class="im-input" id="imSurveyQ" placeholder="想问TA什么？" onkeydown="if(event.key===\'Enter\'){event.preventDefault();imConfirmSurvey();}"><div class="im-mbtns"><button class="im-mcancel" onclick="imCloseModal()">取消</button><button class="im-mok" onclick="imConfirmSurvey()">发送问卷</button></div>';
+  } else if(m.type==="record"){
+    body='<h3>iMessage 记录</h3>'+imRecordHtml()+'<div class="im-mbtns"><button class="im-mcancel" onclick="imCloseModal()">关闭</button></div>';
+  }
+  return '<div class="im-modalwrap" onclick="if(event.target===this)imCloseModal()"><div class="im-modal">'+body+'</div></div>';
+}
+function imSettingsHtml(){
+  const d=imData();
+  return '<div class="im-dim" onclick="imCloseSettings()"></div><div class="im-sheet" onclick="event.stopPropagation()">'+
+    '<div class="im-handle"></div><div class="im-sheet-t">聊天设置</div>'+
+    '<div class="im-group">'+
+      '<div class="im-srow" onclick="imAskName()"><span>更改TA的名字</span><span class="im-namebox">'+esc(imName())+'</span></div>'+
+      '<div class="im-srow" onclick="imPickAvatar()"><span>更改TA的头像</span><span class="im-avrow"><span class="im-avsm">'+imAvHtml(false)+'</span><span class="im-arr">›</span></span></div>'+
+    '</div>'+
+    '<div class="im-group">'+
+      '<div class="im-srow" onclick="imPickWall()"><span>更换聊天壁纸</span><span class="im-arr">›</span></div>'+
+      '<div class="im-srow" onclick="imClearWall()"><span>清除聊天壁纸</span><span class="im-arr">›</span></div>'+
+    '</div>'+
+    '<div class="im-group">'+
+      '<div class="im-srow"><span>去掉发送键</span><span class="im-switch'+(d.removeSend?" on":"")+'" onclick="event.stopPropagation();imToggle(\'removeSend\')"></span></div>'+
+      '<div class="im-srow"><span>聊天界面顶部模糊</span><span class="im-switch'+(d.blurTop?" on":"")+'" onclick="event.stopPropagation();imToggle(\'blurTop\')"></span></div>'+
+    '</div>'+
+  '</div>';
+}
+function imStickerHtml(){
+  const d=imData();
+  const rAv=imAvHtml(true); const mAv=imMeAvHtml();
+  return '<div class="im-sticker">'+
+    '<div class="im-stktop">'+
+      '<div class="im-stkwho'+(_im.who==="me"?" on":"")+'" onclick="imSetWho(\'me\')"><span class="im-stkav">'+mAv+'</span><span>我</span></div>'+
+      '<div class="im-stkwho'+(_im.who==="him"?" on":"")+'" onclick="imSetWho(\'him\')"><span class="im-stkav">'+rAv+'</span><span>'+esc(imName())+'</span></div>'+
+      '<div class="im-stkclose" onclick="imToggleSticker()">✕</div>'+
+    '</div><div class="im-stkbody">暂无表情包</div></div>';
+}
+function imPlusMenuHtml(){
+  const items=[["sticker","表情包"],["transfer","转账"],["pat","拍一拍"],["burst","连发"],["survey","问卷"],["image","图片"],["record","记录"]];
+  return '<div class="im-plusdim" onclick="imClosePlus()"></div><div class="im-plusmenu">'+
+    items.map(it=>'<div class="im-pitem" onclick="event.stopPropagation();imMenuAct(\''+it[0]+'\')">'+imMenuSvg(it[0])+'<span>'+it[1]+'</span></div>').join('')+
+  '</div>';
+}
+function imMsgHtml(m){
+  if(m.from==="sys"){
+    return '<div class="im-sys">'+esc(m.text||"")+'</div>';
+  }
+  const mine=m.from==="me";
+  let inner="";
+  if(m.type==="image" && m.img){
+    inner='<div class="im-bubble im-imgbub"><img src="'+m.img+'" alt=""></div>';
+  } else if(m.type==="transfer"){
+    inner='<div class="im-bubble"><div class="im-trf"><div class="im-trf-top">'+imMenuSvg("transfer")+'<span>转账</span></div><div class="im-trf-amt">¥'+esc(m.amount||"0.00")+'</div>'+(m.note?'<div class="im-trf-note">'+esc(m.note)+'</div>':'')+'</div></div>';
+  } else if(m.type==="survey"){
+    inner='<div class="im-bubble"><div class="im-survey"><b>📋 问卷</b>'+esc(m.text||"")+'</div></div>';
+  } else {
+    inner='<div class="im-bubble">'+esc(m.text||"")+'</div>';
+  }
+  return '<div class="im-row '+(mine?"me":"him")+'">'+
+    (mine?'':'<span class="im-mav">'+imAvHtml(false)+'</span>')+
+    '<div class="im-col">'+inner+'<div class="im-time">'+imTime(m.ts)+'</div></div>'+
+    (mine?'<span class="im-mav">'+imMeAvHtml()+'</span>':'')+
+  '</div>';
+}
+function renderIMessage(){
+  const pg=document.getElementById("imessagePage"); if(!pg) return;
+  const d=imData();
+  const bg=d.wallpaper?(' style="background-image:linear-gradient(rgba(245,245,247,.72),rgba(245,245,247,.80)),url(\''+d.wallpaper+'\');background-size:cover;background-position:center;background-repeat:no-repeat"'):'';
+  pg.innerHTML='<div style="display:flex;flex-direction:column;width:100%;height:100%;min-height:0"'+bg+'>'+
+    '<div class="im-head'+(d.blurTop?" im-blur":"")+'">'+
+      '<button class="im-round im-back" onclick="imBack()">‹</button>'+
+      '<div class="im-center" onclick="imOpenSettings()"><div class="im-topav">'+imAvHtml(true)+'</div><div class="im-namepill"><span>'+esc(imName())+'</span><b>›</b></div></div>'+
+      '<button class="im-round im-video" onclick="imVideoTap()">'+imVideoSvg()+'</button>'+
+    '</div>'+
+    '<div class="im-chat" id="imChat">'+
+      (d.messages.length?d.messages.map(imMsgHtml).join(''):'<div class="im-emptyhint">还没有消息<br>在下面发一条 iMessage 信息吧～</div>')+
+    '</div>'+
+    '<div class="im-lower">'+
+      (_im.sticker?imStickerHtml():'')+
+      (_im.plus?imPlusMenuHtml():'')+
+      '<div class="im-inputbar">'+
+        '<button class="im-plusbtn" onclick="imTogglePlus()">'+imPlusSvg()+'</button>'+
+        '<div class="im-pill"><input id="imInput" value="'+esc(_im.draft||"")+'" placeholder="iMessage信息" oninput="imInputChanged(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();imSend();}"><span class="im-mic">'+imMicSvg()+'</span></div>'+
+        (d.removeSend?'':'<button class="im-send'+(_im.draft.trim()?"":" off")+'" id="imSendBtn" onclick="imSend()">'+imUpSvg()+'</button>')+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  (_im.settings?imSettingsHtml():'')+
+  (_im.modal?imModalHtml():'');
+  const c=document.getElementById("imChat"); if(c) c.scrollTop=c.scrollHeight;
 }
 function shade(hex){
   try{
