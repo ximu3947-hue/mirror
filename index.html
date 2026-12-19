@@ -1132,6 +1132,49 @@ body.dual-on .dual-view{display:flex}
 .mr-pickbig{position:fixed;left:0;right:0;bottom:88px;z-index:19;display:none;justify-content:center;pointer-events:none}
 .mr-pickbig.on{display:flex}
 .mr-pickbig .mjp-card{width:82%;max-width:330px}
+
+/* ---------- 音乐主页 / 一起听：按十一截图的版式 ---------- */
+.mm-hero{background:transparent;border:0;box-shadow:none;padding:6px 0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mm-avatar{width:86px;height:86px;flex:0 0 86px;cursor:pointer}
+.mm-avatar::after{content:"点我换";position:absolute;left:0;right:0;bottom:0;padding:2px 0;font-size:9px;text-align:center;background:rgba(0,0,0,.38);color:#fff;opacity:0;transition:.2s}
+.mm-avatar:active::after{opacity:1}
+.mm-stats{display:flex;align-items:baseline;gap:8px;margin:14px 2px 0;font-size:13px;color:var(--sub)}
+.mm-stats b{font-size:15px;color:var(--txt);margin-right:2px}
+.mm-stats i{font-style:normal;color:var(--sub);opacity:.6}
+.mm-login{background:rgba(255,255,255,.55)}
+.mm-pl{background:transparent;border:0;box-shadow:none;padding:8px 0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mm-pl img,.mm-pl .ph{width:64px;height:64px;border-radius:12px}
+.mm-pl-title{font-size:17px}
+.mm-rec{background:transparent;border:0;border-radius:0;padding:8px 0;box-shadow:none}
+.mm-rec-play{color:var(--txt);font-weight:500}
+.mr-pair{gap:0;margin-top:14px}
+.mr-av{width:62px;height:62px;border:3px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(20,24,30,.12)}
+.mr-av#mr-av-ta{margin-left:-14px}
+.mr-names{margin-top:12px;font-size:13px}
+.mr-dist{margin-top:5px;font-size:12px}
+.mr-disc-wrap{width:176px;height:176px;margin:22px auto 0;border-radius:50%;background:var(--glass2);border:var(--glassline);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(20,24,30,.14), var(--glass-hi)}
+.mr-disc{width:146px;height:146px;margin:0;border:0;box-shadow:none;font-size:34px}
+.mr-title{font-size:22px;margin-top:18px}
+.mr-idx{text-align:center;font-size:12px;color:var(--sub);margin-top:4px}
+.mr-artist{font-size:13px;margin-top:6px}
+.mr-progress{display:flex;align-items:center;gap:10px;margin:18px auto 0;max-width:380px}
+.mr-progress .mr-quality{font-size:11px;color:var(--pri);flex:0 0 auto}
+.mr-range{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(120,130,145,.25);outline:none}
+.mr-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--pri);box-shadow:0 2px 6px rgba(20,24,30,.2)}
+.mr-times{display:none}
+.mr-controls{margin-top:14px;gap:22px}
+.mr-controls .mr-mode{font-size:14px!important;min-width:28px}
+.mr-queue{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.mr-qitem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--card);border:var(--glassline);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.mr-qitem.on{border-color:var(--pri)}
+.mr-qitem .qn{width:16px;text-align:center;font-size:11px;color:var(--sub);flex:0 0 16px}
+.mr-qitem img,.mr-qitem .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 44px;background:var(--pri-soft);display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.mr-qinfo{flex:1;min-width:0}
+.mr-qtitle{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-qartist{font-size:11.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-qdel{border:0;background:transparent;color:var(--sub);font-size:17px;padding:4px 6px;cursor:pointer}
+.mr-qitem .qplay{width:32px;height:32px;border-radius:50%;border:0;background:var(--pri-soft);color:var(--pri);font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mr-empty-q{font-size:12px;color:var(--sub);text-align:center;padding:12px 0}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1223,18 +1266,15 @@ body.dual-on .dual-view{display:flex}
     </div>
     <div class="mm-body">
       <div class="mm-hero">
-        <div class="mm-avatar"><img id="mm-avatar-img" alt=""><span id="mm-avatar-emoji">♪</span><i class="mm-v">V</i></div>
+        <div class="mm-avatar" onclick="mmPickAvatar()" title="点一下换头像"><img id="mm-avatar-img" alt=""><span id="mm-avatar-emoji">♪</span><i class="mm-v">V</i></div>
+        <input type="file" id="mm-avatar-file" accept="image/*" hidden onchange="mmAvatarChosen(this)">
         <div style="flex:1;min-width:0">
           <div class="mm-name-row"><h1 id="mm-name" onclick="mmEditName()" title="点一下改昵称">我的音乐主页</h1><span class="mm-online"><i></i>在线</span></div>
           <div class="mm-handle" id="mm-handle">和 TA 共用一间音乐小屋</div>
         </div>
       </div>
       <p class="mm-bio"><span id="mm-bio-text">把喜欢的歌，留给同一个人。和 TA 一起听</span><button class="mm-bio-edit" onclick="mmEditBio()">编辑</button></p>
-      <div class="mm-stats">
-        <div><b id="mm-stat-list">0</b><span>歌单</span></div>
-        <div><b id="mm-stat-fav">0</b><span>收藏</span></div>
-        <div><b id="mm-stat-time">0m</b><span>一起听</span></div>
-      </div>
+      <div class="mm-stats"><span><b id="mm-stat-list">0</b> 歌单</span><i>·</i><span><b id="mm-stat-fav">0</b> 收藏</span><i>·</i><span><b id="mm-stat-time">0m</b> 一起听</span></div>
       <button class="mm-login" id="mm-login-btn" onclick="mmLoginClick()">🎵 扫码登录 · 网易云音乐</button>
       <div class="mm-tools">
         <button class="mm-tool" onclick="mmOpenSearch()">🔍 搜索歌曲</button>
@@ -1275,30 +1315,34 @@ body.dual-on .dual-view{display:flex}
   <div class="view" id="v-music-room">
     <div class="mm-top">
       <button class="bk" onclick="closeMusicRoom()" aria-label="返回">‹</button>
-      <div class="tt">一起听</div>
+      <div class="tt"></div>
       <div class="sp"></div>
     </div>
     <div class="mm-room-body">
       <div class="mr-pair">
         <div class="mr-av" id="mr-av-me">我</div>
-        <div class="mr-link"><span class="mr-line"></span><span class="mr-heart">♥</span><span class="mr-line"></span></div>
         <div class="mr-av" id="mr-av-ta">TA</div>
       </div>
       <div class="mr-names"><b id="mr-name-me">我</b> · <b id="mr-name-ta">TA</b></div>
-      <div class="mr-dist" id="mr-dist">还没一起听 · 一起听 0m</div>
-      <div class="mr-disc" id="mr-disc">♪</div>
+      <div class="mr-dist" id="mr-dist">一起听了</div>
+      <div class="mr-disc-wrap"><div class="mr-disc" id="mr-disc">♪</div></div>
       <div class="mr-title" id="mr-title">还没有歌曲</div>
+      <div class="mr-idx" id="mr-idx"></div>
       <div class="mr-artist" id="mr-artist">挑一首歌，和 TA 一起听</div>
       <div class="mr-progress">
-        <div class="mr-bar" onclick="mmSeek(event)" title="点一下跳到这里"><i id="mr-bar-fill"></i></div>
-        <div class="mr-times"><span id="mr-cur">00:00</span><span id="mr-dur">00:00</span></div>
+        <span id="mr-cur">00:00</span>
+        <input type="range" class="mr-range" id="mr-range" min="0" max="100" value="0" step="0.1" oninput="mmSeekRange(this.value)">
+        <span class="mr-quality">极高</span>
+        <span id="mr-dur">00:00</span>
       </div>
       <div class="mr-controls">
         <button class="mr-mode" id="mr-mode-btn" onclick="mmCycleMode()" title="播放模式" aria-label="播放模式">顺序</button>
         <button onclick="mmPrev()" aria-label="上一首">⏮</button>
         <button class="main" id="mr-play-btn" onclick="mmTogglePlay()" aria-label="播放或暂停">▶</button>
         <button onclick="mmNext()" aria-label="下一首">⏭</button>
+        <button class="mr-mode" onclick="document.getElementById('mr-queue').scrollIntoView({behavior:'smooth'})" title="播放列表" aria-label="播放列表">☰</button>
       </div>
+      <div class="mr-queue" id="mr-queue"></div>
       <div class="mr-chat-head">房间聊天</div>
       <div class="mr-chat" id="mr-chat"></div>
       <div class="mr-inputrow"><input id="mr-input" placeholder="在房间里说点什么…" onkeydown="if(event.key==='Enter')mrSend()"><button onclick="mrSend()">发送</button></div>
@@ -8771,7 +8815,7 @@ function bindSplash(){
     cookie:"", profile:null, playlists:[], recent:[], listenSec:0,
     audio:null, track:null, qrKey:"", qrTimer:null, qrSeq:0,
     _shownPls:[], _tracks:[], roomMsgs:[], queue:[], queueIdx:-1,
-    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false, mode:"order", bio:"", _localSeq:0
+    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false, mode:"order", bio:"", _localSeq:0, avatar:""
   };
   function mmLoad(){
     try{
@@ -8784,10 +8828,11 @@ function bindSplash(){
       MM.myFavs=Array.isArray(j.myFavs)?j.myFavs:[];
       MM.taFavs=Array.isArray(j.taFavs)?j.taFavs:[];
       MM.mode=j.mode||"order"; MM.bio=typeof j.bio==="string"?j.bio:"";
+      MM.avatar=typeof j.avatar==="string"?j.avatar:"";
     }catch(e){}
   }
   function mmSave(){
-    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs,mode:MM.mode,bio:MM.bio})); }catch(e){}
+    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs,mode:MM.mode,bio:MM.bio,avatar:MM.avatar})); }catch(e){}
   }
   function mmCoverUrl(u){
     u=String(u||"").trim();
@@ -8880,7 +8925,7 @@ function bindSplash(){
     mmLoad();
     var p=MM.profile||{};
     var img=document.getElementById("mm-avatar-img"), em=document.getElementById("mm-avatar-emoji");
-    var av=mmCoverUrl(p.avatarUrl||p.avatar||"");
+    var av=MM.avatar||mmCoverUrl(p.avatarUrl||p.avatar||"");
     if(img&&em){
       if(av){ img.src=av; img.style.display="block"; em.style.display="none"; }
       else { img.style.display="none"; img.removeAttribute("src"); em.style.display="block"; }
@@ -8888,7 +8933,7 @@ function bindSplash(){
     var nm=document.getElementById("mm-name"); if(nm) nm.textContent=MM.nick||p.nickname||"我的音乐主页";
     var bt=document.getElementById("mm-bio-text"); if(bt) bt.textContent=MM.bio||"把喜欢的歌，留给同一个人。和 TA 一起听";
     var mb=document.getElementById("mr-mode-btn"); if(mb) mb.textContent=MM.mode==="one"?"单曲":(MM.mode==="random"?"随机":"顺序");
-    var hd=document.getElementById("mm-handle"); if(hd) hd.textContent=(p.nickname?("@"+p.nickname+" · "):"")+"和 TA 共用一间音乐小屋";
+    var hd=document.getElementById("mm-handle"); if(hd) hd.textContent=((MM.nick||p.nickname||"我")+" · 和 "+mmTaName()+" 共用一间音乐小屋");
     var lb=document.getElementById("mm-login-btn");
     if(lb) lb.textContent=(MM.cookie&&p.nickname)?("🎵 网易云音乐 · "+p.nickname):"🎵 扫码登录 · 网易云音乐";
     // stats
@@ -8909,11 +8954,12 @@ function bindSplash(){
     var pc=document.getElementById("mm-pl-count"); if(pc) pc.textContent="共 "+allPls.length+" 个";
     if(box) box.innerHTML=pls.map(function(pl,idx){
       var cv=mmCoverUrl(pl.coverImgUrl);
-      var sub=pl.type==="fav"?(pl.trackCount+" 首 · 本地收藏"+(MM.profile?" · 网易云同步":"")):pl.type==="tafav"?(pl.trackCount+" 首 · "+mmTaName()+" 收藏"):((pl.trackCount||0)+" 首"+(pl.playCount?(" · "+mmPlayCount(pl.playCount)+" 次播放"):""));
+      var plays=(pl.id&&pl.playCount)?pl.playCount:((pl.id==="fav"||pl.id==="tafav"||!pl.id)?0:pl.playCount||0);
+      var sub=pl.type==="fav"?((pl.trackCount||0)+" 首 · "+(plays?mmPlayCount(plays)+" 次播放":"0 次播放")):pl.type==="tafav"?("歌单 · "+(pl.trackCount||0)+" 首 · "+mmTaName()):((pl.trackCount||0)+" 首"+(pl.playCount?(" · "+mmPlayCount(pl.playCount)+" 次播放"):""));
       return '<div class="mm-pl" onclick="mmOpenPlaylist('+idx+')">'+
         (cv?'<img src="'+esc(cv)+'" alt="">':'<div class="ph">♫</div>')+
         '<div class="mm-pl-info"><div class="mm-pl-title">'+esc(pl.name||"歌单")+'</div><div class="mm-pl-sub">🔒 '+esc(sub)+'</div></div>'+
-        '<div style="color:var(--sub);font-size:16px">›</div></div>';
+        (pl.type==="tafav"?'<div style="color:var(--sub);font-size:16px;padding:0 4px">•••</div>':'')+'</div>';
     }).join("");
     renderMusicRecent();
     mmUpdateNow(false);
@@ -8929,10 +8975,10 @@ function bindSplash(){
     var lm=document.getElementById("mm-listen-av-me"); if(lm) lm.textContent=me.slice(0,1);
     var lt=document.getElementById("mm-listen-av-ta"); if(lt) lt.textContent=ta.slice(0,1);
     var ls=document.getElementById("mm-listen-sub"); if(ls) ls.textContent="和 "+ta+" 进入同一个房间，一起听歌聊天";
-    var am=document.getElementById("mr-av-me"); if(am){ am.textContent=me.slice(0,1); am.style.backgroundImage=""; var av=mmCoverUrl((MM.profile||{}).avatarUrl||""); if(av){ am.style.backgroundImage="url(\""+av+"\")"; am.textContent=""; } }
+    var am=document.getElementById("mr-av-me"); if(am){ am.textContent=me.slice(0,1); am.style.backgroundImage=""; var av=MM.avatar||mmCoverUrl((MM.profile||{}).avatarUrl||(MM.profile||{}).avatar||""); if(av){ am.style.backgroundImage="url(\""+av+"\")"; am.textContent=""; } }
     var at=document.getElementById("mr-av-ta"); if(at) at.textContent=ta.slice(0,1);
-    var md=document.getElementById("mr-dist"); if(md) md.textContent="相距 0 公里 · 一起听 "+mmFmtTime(MM.listenSec);
-    var mt=document.getElementById("mr-title"), ma=document.getElementById("mr-artist"), mc=document.getElementById("mr-disc");
+    var md=document.getElementById("mr-dist"); if(md) md.textContent="一起听了";
+    var mt=document.getElementById("mr-title"), ma=document.getElementById("mr-artist"), mc=document.getElementById("mr-disc"), mi=document.getElementById("mr-idx");
     if(MM.track){
       if(mt) mt.textContent=MM.track.title||"未知歌曲";
       if(ma) ma.textContent=MM.track.artist||"未知歌手";
@@ -8942,11 +8988,42 @@ function bindSplash(){
       if(ma) ma.textContent="挑一首歌，和 "+ta+" 一起听";
       if(mc) mc.innerHTML="♪";
     }
+    var q=MM.queue||[]; if(mi) mi.textContent=q.length?((Math.max(0,MM.queueIdx)+1)+"/"+q.length):"";
+    mrRenderQueue();
   }
+  function mrRenderQueue(){
+    var box=document.getElementById("mr-queue"); if(!box) return;
+    var q=MM.queue||[];
+    if(!q.length){ box.innerHTML='<div class="mr-empty-q">播放列表还是空的，去歌单里挑一首吧</div>'; return; }
+    box.innerHTML=q.map(function(tr,i){
+      var cv=mmCoverUrl(tr.cover);
+      return '<div class="mr-qitem'+(i===MM.queueIdx?' on':'')+'" onclick="mmPlayQueueIndex('+i+')">'+
+        '<span class="qn">'+(i+1)+'</span>'+
+        (cv?'<img src="'+esc(cv)+'" alt="">':'<div class="ph">♪</div>')+
+        '<div class="mr-qinfo"><div class="mr-qtitle">'+esc(tr.title||"未知歌曲")+'</div><div class="mr-qartist">'+esc(tr.artist||"未知歌手")+'</div></div>'+
+        '<button class="qplay" onclick="event.stopPropagation();mmPlayQueueIndex('+i+')" aria-label="播放">▶</button>'+
+        '<button class="mr-qdel" onclick="event.stopPropagation();mmRemoveQueue('+i+')" aria-label="移除">✕</button></div>';
+    }).join("");
+  }
+  window.mmPlayQueueIndex=function(i){
+    var tr=(MM.queue||[])[i]; if(!tr) return;
+    MM.queueIdx=i; mmPlayTrack(tr);
+  };
+  window.mmRemoveQueue=function(i){
+    if(!MM.queue||!MM.queue[i]) return;
+    MM.queue.splice(i,1);
+    if(i<MM.queueIdx) MM.queueIdx--;
+    if(MM.queueIdx>=MM.queue.length) MM.queueIdx=MM.queue.length-1;
+    mmUpdateRoomPeople();
+  };
+  window.mmSeekRange=function(v){
+    var a=mmEnsureAudio(); if(!a||!isFinite(a.duration)||a.duration<=0) return;
+    try{ a.currentTime=(Number(v)/100)*a.duration; }catch(e){}
+  };
   function mmUpdateProgress(){
     var a=MM.audio; if(!a) return;
     var cur=Number(a.currentTime)||0, dur=Number(a.duration)||0;
-    var f=document.getElementById("mr-bar-fill"); if(f) f.style.width=(dur>0?Math.min(100,cur/dur*100):0)+"%";
+    var rg=document.getElementById("mr-range"); if(rg&&!rg._drag){ rg.value=String(dur>0?Math.min(100,cur/dur*100):0); }
     var ct=document.getElementById("mr-cur"), dt=document.getElementById("mr-dur");
     var fmt=function(s){ s=Math.max(0,Math.floor(s||0)); var m=Math.floor(s/60), r=s%60; return ("0"+m).slice(-2)+":"+("0"+r).slice(-2); };
     if(ct) ct.textContent=fmt(cur);
@@ -9131,6 +9208,28 @@ function bindSplash(){
     MM.queue=(MM.recent||[]).slice(); MM.queueIdx=i;
     mmCloseTracks(); mmPlayTrack(tr);
   };
+  window.mmPickAvatar=function(){
+    var inp=document.getElementById("mm-avatar-file"); if(inp){ inp.value=""; inp.click(); }
+  };
+  window.mmAvatarChosen=function(input){
+    var f=input&&input.files&&input.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=320, sc=Math.min(1,max/Math.max(img.width,img.height));
+        var cv=document.createElement("canvas");
+        cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        MM.avatar=cv.toDataURL("image/jpeg",.82);
+        mmSave(); renderMirrorMusic();
+        try{ toast("头像已经换好啦"); }catch(e){}
+      };
+      img.onerror=function(){ try{toast("这张图读不了，换一张试试")}catch(e){} };
+      img.src=String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  };
   window.mmEditBio=function(){
     var v=prompt("音乐主页简介（最多 60 字）",MM.bio||"把喜欢的歌，留给同一个人。和 TA 一起听");
     if(v===null) return;
@@ -9223,7 +9322,7 @@ function bindSplash(){
     if(tr.src){
       MM.track=tr; a.src=tr.src; try{ a.load(); }catch(e){}
       var pr0=a.play(); if(pr0&&pr0.then) pr0.then(function(){ mmSyncPlayBtn(); }).catch(function(){ try{toast("点一下播放键再试一次")}catch(e){} });
-      mmUpdateNow(); mmSyncPlayBtn();
+      mmUpdateNow(); mmSyncPlayBtn(); mmUpdateRoomPeople();
       try{ MM.roomMsgs.push({who:"sys",text:"正在一起听《"+(tr.title||"未知歌曲")+"》",ts:Date.now()}); if(MM.roomMsgs.length>80) MM.roomMsgs=MM.roomMsgs.slice(-80); mmSave(); mrRenderChat(); }catch(e){}
       return;
     }
@@ -9311,6 +9410,7 @@ function bindSplash(){
     mmLoad(); mmEnsureAudio();
     document.getElementById("v-music").classList.remove("active");
     var r=document.getElementById("v-music-room"); if(r){ r.classList.add("active"); r.scrollTop=0; }
+    mmUpdateRoomPeople(); mmUpdateProgress(); mmSyncPlayBtn();
     mmUpdateRoomPeople(); mmUpdateProgress(); mrRenderChat(); mmSyncPlayBtn();
     if(!MM.roomMsgs.length){
       MM.roomMsgs.push({who:"sys",text:"你和 "+mmTaName()+" 进入了同一间音乐小屋",ts:Date.now()});
