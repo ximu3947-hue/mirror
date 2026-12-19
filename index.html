@@ -1623,6 +1623,91 @@ body.dual-on .dual-view{display:flex}
 #v-home .hc2-bav{width:29px;height:29px;flex:0 0 29px;border:2px solid #fff;box-shadow:0 4px 10px rgba(40,48,62,.12);background:#eef0f3}
 #v-home .hc2-btxt{flex:0 1 auto;max-width:calc(100% - 34px);background:#fff;border:none;border-radius:999px;padding:9px 9px;font-size:11px;font-weight:600;color:#858c96;line-height:1.35;letter-spacing:0;text-align:center;box-shadow:0 7px 18px rgba(50,60,80,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-home .hc2-bub.r .hc2-btxt{text-align:center}
+
+/* ===== 陪伴 ===== */
+#accompanyPage{position:fixed;inset:0;z-index:975;display:none;flex-direction:column;color:#17191d;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f5f6f8;overflow:hidden}
+#accompanyPage.on{display:flex}
+#accompanyPage.ac-start{background-color:#f6f7f9;background-image:radial-gradient(circle,rgba(186,192,203,.55) 1.25px,transparent 1.6px);background-size:27px 27px}
+.ac-head{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:calc(13px + env(safe-area-inset-top)) 14px 8px;background:transparent;position:relative;z-index:3}
+.ac-back{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;color:#17191d;cursor:pointer;padding-bottom:3px;box-sizing:border-box;flex:0 0 36px}
+.ac-title{flex:1;text-align:center;font-size:18px;font-weight:800;color:#17191d;padding-right:36px}
+.ac-hbtn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#17191d;cursor:pointer;flex:0 0 36px}
+.ac-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+/* 开始页 */
+.ac-startbody{display:flex;flex-direction:column;align-items:center;padding:6px 26px 34px;min-height:100%;box-sizing:border-box;justify-content:center}
+.ac-bigav{width:118px;height:118px;border-radius:50%;background:#eef0f4;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8d939d;flex:0 0 auto;box-shadow:0 8px 26px rgba(60,70,90,.07)}
+.ac-bigav img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-quote{margin-top:22px;text-align:center;color:#2b2f36;font-size:15.5px;line-height:1.75;cursor:pointer}
+.ac-quote div{padding:1px 4px;border-radius:8px}
+.ac-picklabel{font-size:13px;color:#a5aab3;margin:27px 0 14px;letter-spacing:.3px}
+.ac-presets{display:flex;justify-content:center;gap:11px;width:100%;flex-wrap:wrap}
+.ac-pill{height:42px;padding:0 21px;border-radius:999px;border:1.5px solid #22262c;background:transparent;color:#17191d;font-family:inherit;font-size:14.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.ac-pill.on{background:#17191d;color:#fff}
+.ac-pill:active{transform:scale(.96)}
+.ac-custom{width:100%;height:47px;border-radius:999px;border:1.5px solid #e3e6ea;background:#fff;padding:0 22px;margin-top:16px;font-family:inherit;font-size:15px;color:#262a30;outline:none;box-sizing:border-box}
+.ac-custom::placeholder{color:#a9aeb7}
+.ac-custom:focus{border-color:#c7ccd4}
+.ac-startbtn{width:100%;height:56px;border-radius:999px;border:none;background:#17191d;color:#fff;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:4px;margin-top:18px;cursor:pointer;box-shadow:0 10px 24px rgba(20,24,30,.18)}
+.ac-startbtn:active{transform:scale(.985)}
+/* 陪伴中 */
+#accompanyPage.ac-session{background:linear-gradient(180deg,#fff9fb 0%,#fff0f5 52%,#ffe9f1 100%)}
+.ac-sessionbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.ac-duo{display:flex;align-items:center;justify-content:center;gap:13px;padding:12px 18px 0;flex:0 0 auto}
+.ac-avwrap{width:86px;height:86px;border-radius:50%;padding:3px;background:#fff;box-shadow:0 0 22px 5px var(--acglow,#f48fb6);flex:0 0 86px;box-sizing:border-box}
+.ac-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#f1f3f6;display:flex;align-items:center;justify-content:center;color:#8d939d}
+.ac-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-heartwave{flex:0 0 auto;color:#17191d;line-height:0}
+.ac-dist{text-align:center;font-size:13px;color:#8c919b;margin-top:13px;letter-spacing:.2px;flex:0 0 auto}
+.ac-timer{text-align:center;font-size:45px;font-weight:800;color:#101216;letter-spacing:1px;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ac-msgbox{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 8px;-webkit-overflow-scrolling:touch}
+.ac-hintstart{text-align:center;color:#b4b8c0;font-size:13.5px;line-height:1.95;padding-top:14px}
+.ac-msg{display:flex;align-items:flex-end;gap:7px;margin-bottom:10px}
+.ac-msg.me{flex-direction:row-reverse}
+.ac-mav{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:0 0 28px;background:#eef0f4;display:flex;align-items:center;justify-content:center;color:#8f96a0}
+.ac-mav img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-mbub{max-width:72%;padding:9px 12px;border-radius:15px;background:#fff;color:#3a3f47;font-size:13.5px;line-height:1.55;word-break:break-word;white-space:pre-wrap;box-shadow:0 4px 12px rgba(50,60,80,.06)}
+.ac-msg.me .ac-mbub{background:#ffdbe8;color:#5a3545}
+/* 表情面板 */
+.ac-sticker{flex:0 0 auto;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 26px rgba(50,60,80,.08);margin-top:2px}
+.ac-stktop{display:flex;align-items:center;gap:16px;padding:12px 16px 10px;border-bottom:1px solid #eceef2}
+.ac-stkwho{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#9aa0a9;cursor:pointer;min-width:44px}
+.ac-stkav{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#eef0f4;display:flex;align-items:center;justify-content:center;color:#8d939d;border:2px solid transparent}
+.ac-stkwho.on{color:#17191d;font-weight:700}
+.ac-stkwho.on .ac-stkav{border-color:#17191d}
+.ac-stkav img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-stkclose{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#f1f2f5;display:flex;align-items:center;justify-content:center;color:#6f757f;font-size:15px;cursor:pointer}
+.ac-stkbody{height:96px;display:flex;align-items:center;justify-content:center;color:#b1b6be;font-size:13.5px}
+/* 输入栏 */
+.ac-inputbar{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:transparent}
+.ac-inputpill{flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:46px;border-radius:999px;background:#fff;padding:0 13px;box-shadow:0 5px 16px rgba(50,60,80,.07);box-sizing:border-box}
+.ac-inputpill svg{flex:0 0 auto;color:#8b919b}
+.ac-inputpill input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:14.5px;color:#262a30;padding:0}
+.ac-inputpill input::placeholder{color:#a9aeb7}
+.ac-sendbtn{width:45px;height:45px;border-radius:50%;background:#fff;border:none;display:flex;align-items:center;justify-content:center;color:#7d838d;cursor:pointer;flex:0 0 45px;box-shadow:0 5px 16px rgba(50,60,80,.07);padding:0}
+.ac-sendbtn.has{background:#17191d;color:#fff}
+/* 弹出菜单 */
+.ac-dim{position:absolute;inset:0;background:rgba(40,44,52,.34);z-index:20;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.ac-sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;padding:0 10px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box}
+.ac-sheet-card{background:#fff;border-radius:18px;overflow:hidden}
+.ac-sheet-t{text-align:center;font-size:15px;font-weight:700;color:#17191d;padding:17px 14px 8px}
+.ac-colors{display:flex;justify-content:center;gap:12px;padding:4px 14px 15px;border-bottom:1px solid #eef0f2}
+.ac-color{width:25px;height:25px;border-radius:50%;cursor:pointer;border:2px solid transparent;box-sizing:border-box;position:relative}
+.ac-color.on{border-color:#17191d;box-shadow:0 0 0 2px #fff inset}
+.ac-sheet-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #eef0f2;font-size:15px;color:#17191d}
+.ac-sheet-row .btns{display:flex;align-items:center;gap:8px}
+.ac-btn-line{height:37px;padding:0 13px;border-radius:7px;border:1px solid #c9ced6;background:#fff;color:#2a2e35;font-family:inherit;font-size:13.5px;cursor:pointer}
+.ac-btn-gray{height:37px;padding:0 14px;border-radius:7px;border:none;background:#f1f2f5;color:#8a9099;font-family:inherit;font-size:13.5px;cursor:pointer}
+.ac-sheet-exit{text-align:center;padding:16px 14px;font-size:15.5px;color:#e5484d;font-weight:500;cursor:pointer}
+.ac-sheet-cancel{margin-top:8px;height:52px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15.5px;color:#17191d;cursor:pointer;font-weight:500}
+/* 陪伴记录 */
+.ac-hist{padding:12px 14px 28px}
+.ac-hcard{background:#fff;border-radius:16px;padding:13px 15px;margin-bottom:9px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 16px rgba(50,60,80,.055)}
+.ac-hmain{flex:1;min-width:0}
+.ac-hname{font-size:15px;font-weight:700;color:#1d2127;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-hdate{font-size:11.5px;color:#9aa0a9;margin-top:4px}
+.ac-hdur{font-size:16px;font-weight:800;color:#3d434d;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ac-hempty{text-align:center;color:#9aa0a9;font-size:13.5px;line-height:1.9;padding:70px 24px}
+.ac-hnow{border:1.5px solid #ffd3e2;background:#fff7fa}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1673,6 +1758,9 @@ body.dual-on .dual-view{display:flex}
 
   <!-- icity 小日记 -->
   <div id="icityPage"></div>
+
+  <!-- 陪伴 -->
+  <div id="accompanyPage"></div>
 
   <!-- 其他功能 -->
   <div class="view" id="v-more">
@@ -2413,6 +2501,10 @@ function normalize(o){
     Object.keys(im).forEach(k=>{ if(o.icity.me[k]==null) o.icity.me[k]=im[k]; });
     if(!o.icity.peers || typeof o.icity.peers!=="object") o.icity.peers={};
     if(!Array.isArray(o.icity.posts)) o.icity.posts=[]; }
+  { const ad={glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="};
+    if(!o.accompany || typeof o.accompany!=="object") o.accompany=Object.assign({},ad);
+    Object.keys(ad).forEach(k=>{ if(o.accompany[k]==null) o.accompany[k]=ad[k]; });
+    if(!Array.isArray(o.accompany.history)) o.accompany.history=[]; }
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
     if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
@@ -2584,6 +2676,7 @@ function blankState(){
     me: {name:"我", avatar:null},
     home: {cover:null,polaroid:null,quoteA:null,quoteB:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"},
     icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
+    accompany: {glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="},
     stk: [], stkMigrated: true,
     lastActive: now(),
     seedCleared:true, legacyClean:true, roleSeedTA:true, emojiBack:true
@@ -5805,6 +5898,7 @@ function homeQiSvg(kind){
     heart:'<path d="M12 20.1S4 15.4 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z"/>',
     phone:'<rect x="6.8" y="3.2" width="10.4" height="17.6" rx="2.4"/><circle cx="12" cy="17.8" r=".9" fill="currentColor" stroke="none"/>',
     icity:'<rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/><path d="M5.2 16.6h13.6"/>'
+    ,spark:'<path d="M11.6 3.6l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'
   };
   return '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+(P[kind]||"")+'</svg>';
 }
@@ -5822,9 +5916,10 @@ function renderHomeQuick2(){
   const el=document.getElementById("homeQuick2"); if(!el) return;
   const items=[
     ['icity','icity','openIcity()'],
+    ['heart','陪伴','openAccompany()'],
     ['shop','零钱','openWallet()'],
     ['book','字卡','openCardManage()'],
-    ['heart','小动作','openMjActs()'],
+    ['spark','小动作','openMjActs()'],
     ['phone','TA的手机',"openRoleBehavior('check')"]
   ];
   el.innerHTML=items.map(it=>'<div class="ins-qi" onclick="'+it[2]+'"><span class="qi-ic">'+homeQiSvg(it[0])+'</span><span>'+it[1]+'</span></div>').join("");
@@ -6101,6 +6196,267 @@ function renderIcity(){
       '</div>'+
       '<div class="ic-prof-list">'+(list.length?list.map(x=>icityPostCard(x,true)).join(''):'<div class="ic-empty">还没有日记，快去写一篇吧</div>')+'</div>'+
     '</div>'+icityTabsHtml();
+}
+/* ================= 陪伴 ================= */
+let _acView="start", _acSelPreset=-1, _acCustomDraft="", _acDraft="", _acWho="me", _acSheet=false, _acSticker=false, _acTimer=null, _acQuoteKey="q1";
+const AC_PRESETS=["睡觉","吃饭","散步"];
+const AC_COLORS=["#f48fb6","#c39af5","#8fb8f5","#86d7c2","#f4c27a","#b8bec8"];
+function acData(){
+  const ad={glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="};
+  if(!S.accompany || typeof S.accompany!=="object") S.accompany=Object.assign({},ad);
+  Object.keys(ad).forEach(k=>{ if(S.accompany[k]==null) S.accompany[k]=ad[k]; });
+  if(!Array.isArray(S.accompany.history)) S.accompany.history=[];
+  return S.accompany;
+}
+function acRole(){ return (S.roles||[])[0]||null; }
+function acFmt(sec){
+  sec=Math.max(0,Math.floor(sec||0));
+  return hcPad2(Math.floor(sec/3600))+":"+hcPad2(Math.floor(sec%3600/60))+":"+hcPad2(sec%60);
+}
+function acDateTxt(ts){
+  const d=new Date(ts);
+  return d.getFullYear()+"/"+hcPad2(d.getMonth()+1)+"/"+hcPad2(d.getDate())+" "+hcPad2(d.getHours())+":"+hcPad2(d.getMinutes());
+}
+function acAv(kind){
+  if(kind==="me") return (S.me&&S.me.avatar)?'<img src="'+S.me.avatar+'" alt="">':hcPersonSvg(34);
+  const r=acRole(); return (r&&r.avatar)?'<img src="'+r.avatar+'" alt="">':hcPersonSvg(34);
+}
+function acHeartWaveSvg(){
+  return '<svg viewBox="0 0 76 44" width="70" height="42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M4 20v4M11 15v14M18 19v6"/>'+
+    '<path d="M38 34c-6.4-4.7-13.5-8.8-13.5-15.4a7.2 7.2 0 0 1 13.5-3.8 7.2 7.2 0 0 1 13.5 3.8c0 6.6-7.1 10.7-13.5 15.4z"/>'+
+    '<path d="M58 19v6M65 15v14M72 20v4"/></svg>';
+}
+function acClockSvg(size){
+  return '<svg viewBox="0 0 24 24" width="'+(size||24)+'" height="'+(size||24)+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg>';
+}
+function acDotsSvg(){
+  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>';
+}
+function acSmileSvg(){
+  return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M8.4 14.2c.9 1.4 2.1 2.1 3.6 2.1s2.7-.7 3.6-2.1"/><circle cx="9" cy="9.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.8" r=".9" fill="currentColor" stroke="none"/></svg>';
+}
+function acArrowSvg(){
+  return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+}
+function acChatSvg(){
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.6h15.6c.8 0 1.4.6 1.4 1.4v9c0 .8-.6 1.4-1.4 1.4H9.2l-3.8 3v-3H4.2c-.8 0-1.4-.6-1.4-1.4v-9c0-.8.6-1.4 1.4-1.4z"/></svg>';
+}
+function acStopTimer(){ if(_acTimer){ clearInterval(_acTimer); _acTimer=null; } }
+function acStartTimer(){
+  acStopTimer();
+  const d=acData(); if(!d.active) return;
+  _acTimer=setInterval(acTimerTick,500);
+}
+function acTimerTick(){
+  const d=acData(); if(!d.active) return;
+  const el=document.getElementById("acTimer"); if(el) el.textContent=acFmt((now()-d.active.start)/1000);
+}
+function openAccompany(){
+  const d=acData();
+  _acSheet=false; _acSticker=false; _acDraft=""; _acSelPreset=-1; _acCustomDraft=""; _acWho="me";
+  _acView=d.active?"session":"start";
+  renderAccompany();
+  const pg=document.getElementById("accompanyPage"); if(pg){ pg.classList.add("on"); }
+}
+function closeAccompany(){
+  const pg=document.getElementById("accompanyPage"); if(pg) pg.classList.remove("on");
+  acStopTimer();
+}
+function acBack(){
+  if(_acSheet){ _acSheet=false; renderAccompany(); return; }
+  if(_acView==="history"){ _acView=acData().active?"session":"start"; renderAccompany(); return; }
+  closeAccompany();
+}
+function acOpenSheet(){ _acSheet=true; _acSticker=false; renderAccompany(); }
+function acCloseSheet(){ _acSheet=false; renderAccompany(); }
+function acHistoryGo(){ _acView="history"; _acSheet=false; _acSticker=false; renderAccompany(); }
+function acSelPreset(i){ _acSelPreset=i; _acCustomDraft=""; renderAccompany(); }
+function acCustomInput(v){
+  _acCustomDraft=v;
+  if(String(v||"").trim()){
+    _acSelPreset=-1;
+    document.querySelectorAll("#accompanyPage .ac-pill").forEach(p=>p.classList.remove("on"));
+  }
+}
+function acStart(){
+  const d=acData();
+  const act=_acSelPreset>=0?AC_PRESETS[_acSelPreset]:String(_acCustomDraft||"").trim();
+  if(!act){ toast("先选一个陪伴内容吧～"); return; }
+  d.active={id:uid(),activity:act,start:now(),dist:(8+Math.random()*22).toFixed(1),msgs:[],glow:d.glow};
+  save();
+  _acView="session"; _acSheet=false; _acSticker=false; _acDraft=""; _acWho="me";
+  renderAccompany();
+  toast("开始陪伴啦，好好待在一起吧～");
+}
+function acEditQuote(key,label){
+  _acQuoteKey=key; const d=acData();
+  openSheet('<h3>改'+label+'</h3><input class="srch" id="acQuoteBox" value="'+esc(d[key]||"")+'" placeholder="写点什么…">'+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">取消</button><button style="flex:1" onclick="acSaveQuote()">保存</button></div>');
+  const mk=document.getElementById("mask"); if(mk) mk.style.zIndex="1200";
+  setTimeout(()=>{ const e=document.getElementById("acQuoteBox"); if(e) e.focus(); },120);
+}
+function acSaveQuote(){
+  const e=document.getElementById("acQuoteBox"); const v=String((e&&e.value)||"").trim();
+  const d=acData(); const k=_acQuoteKey;
+  if(k==="q1") d.q1=v||"幸福无教程"; else d.q2=v||"你在我身边便是幸福='人'=";
+  save(); closeSheet(); const mk=document.getElementById("mask"); if(mk) mk.style.zIndex=""; if(_acView==="start") renderAccompany(); toast("改好啦");
+}
+function acSetGlow(c){
+  const d=acData(); d.glow=c; if(d.active) d.active.glow=c; save(); _acSheet=false; renderAccompany();
+  toast("光环颜色换好啦");
+}
+function acPickBg(){
+  const i=document.createElement("input"); i.type="file"; i.accept="image/*";
+  i.onchange=()=>{
+    const f=i.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=1000; const sc=Math.min(1,max/Math.max(img.width,img.height));
+        const cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        const cx=cv.getContext("2d"); cx.fillStyle="#ffffff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
+        const d=acData(); d.bg=cv.toDataURL("image/jpeg",0.84); save(); _acSheet=false; renderAccompany(); toast("背景换好啦");
+      };
+      img.onerror=()=>toast("这张图读不了");
+      img.src=String(rd.result);
+    };
+    rd.readAsDataURL(f);
+  };
+  i.click();
+}
+function acClearBg(){
+  const d=acData(); d.bg=null; save(); _acSheet=false; renderAccompany(); toast("背景清掉啦");
+}
+function acExit(){
+  const d=acData(); if(!d.active){ closeAccompany(); return; }
+  const a=d.active; const end=now(); const dur=Math.max(0,Math.floor((end-a.start)/1000));
+  d.history.unshift({id:a.id||uid(),activity:a.activity||"陪伴",start:a.start,end:end,dur:dur});
+  if(d.history.length>80) d.history.length=80;
+  d.active=null; save();
+  _acSheet=false; _acSticker=false; _acDraft=""; _acView="start";
+  closeAccompany();
+  toast("陪伴结束啦，已记入陪伴记录");
+}
+function acSetWho(who){ _acWho=who==="him"?"him":"me"; renderAccompany(); }
+function acStickerToggle(){ _acSticker=!_acSticker; renderAccompany(); }
+function acInputChanged(v){
+  _acDraft=String(v||"");
+  const has=!!_acDraft.trim();
+  const b=document.getElementById("acSendBtn");
+  if(b){ b.classList.toggle("has",has); b.innerHTML=has?acArrowSvg():acSmileSvg(); }
+}
+function acSendOrEmoji(){
+  if(_acDraft.trim()){ acSend(); return; }
+  acStickerToggle();
+}
+function acSend(){
+  const d=acData(); if(!d.active) return;
+  const txt=String(_acDraft||"").trim(); if(!txt){ return; }
+  if(!Array.isArray(d.active.msgs)) d.active.msgs=[];
+  d.active.msgs.push({id:uid(),from:_acWho==="him"?"him":"me",text:txt,ts:now()});
+  save(); _acDraft=""; _acSticker=false;
+  renderAccompany();
+}
+function acStickerHtml(){
+  const r=acRole();
+  return '<div class="ac-sticker">'+
+    '<div class="ac-stktop">'+
+      '<div class="ac-stkwho'+(_acWho==="me"?" on":"")+'" onclick="acSetWho(\'me\')"><span class="ac-stkav">'+acAv("me")+'</span><span>我</span></div>'+
+      '<div class="ac-stkwho'+(_acWho==="him"?" on":"")+'" onclick="acSetWho(\'him\')"><span class="ac-stkav">'+acAv("him")+'</span><span>'+esc((r&&r.name)||"TA")+'</span></div>'+
+      '<div class="ac-stkclose" onclick="acStickerToggle()">✕</div>'+
+    '</div>'+
+    '<div class="ac-stkbody">暂无表情包</div>'+
+  '</div>';
+}
+function acSheetHtml(){
+  const d=acData();
+  return '<div class="ac-dim" onclick="acCloseSheet()"></div>'+
+    '<div class="ac-sheet">'+
+      '<div class="ac-sheet-card">'+
+        '<div class="ac-sheet-t">更改头像光环颜色</div>'+
+        '<div class="ac-colors">'+AC_COLORS.map(c=>'<span class="ac-color'+(d.glow===c?" on":"")+'" style="background:'+c+'" onclick="acSetGlow(\''+c+'\')"></span>').join('')+'</div>'+
+        '<div class="ac-sheet-row"><span>背景图</span><span class="btns"><button class="ac-btn-line" onclick="acPickBg()">点击选择图片</button><button class="ac-btn-gray" onclick="acClearBg()">清除</button></span></div>'+
+        '<div class="ac-sheet-exit" onclick="acExit()">退出陪伴</div>'+
+      '</div>'+
+      '<div class="ac-sheet-cancel" onclick="acCloseSheet()">取消</div>'+
+    '</div>';
+}
+function acStartHtml(){
+  const d=acData(); const r=acRole();
+  const av=(r&&r.avatar)?'<img src="'+r.avatar+'" alt="">':hcPersonSvg(52);
+  return '<div class="ac-head"><div class="ac-back" onclick="acBack()">‹</div><div style="flex:1"></div><div class="ac-hbtn" onclick="acHistoryGo()">'+acClockSvg(25)+'</div></div>'+
+    '<div class="ac-body"><div class="ac-startbody">'+
+      '<div class="ac-bigav">'+av+'</div>'+
+      '<div class="ac-quote"><div onclick="acEditQuote(\'q1\',\'第一行文字\')">'+esc(d.q1||"幸福无教程")+'</div><div onclick="acEditQuote(\'q2\',\'第二行文字\')">'+esc(d.q2||"你在我身边便是幸福='人'=")+'</div></div>'+
+      '<div class="ac-picklabel">选择这次的陪伴内容</div>'+
+      '<div class="ac-presets">'+AC_PRESETS.map((p,i)=>'<button class="ac-pill'+(_acSelPreset===i?" on":"")+'" onclick="acSelPreset('+i+')">'+p+'</button>').join('')+'</div>'+
+      '<input class="ac-custom" id="acCustomInput" value="'+esc(_acCustomDraft||"")+'" placeholder="自定义内容..." oninput="acCustomInput(this.value)">'+
+      '<button class="ac-startbtn" onclick="acStart()">开始陪伴</button>'+
+    '</div></div>';
+}
+function acHistoryHtml(){
+  const d=acData();
+  let cards="";
+  if(d.active){
+    cards+='<div class="ac-hcard ac-hnow"><div class="ac-hmain"><div class="ac-hname">正在陪伴 · '+esc(d.active.activity||"陪伴")+'</div><div class="ac-hdate">'+acDateTxt(d.active.start)+' 开始</div></div><div class="ac-hdur">'+acFmt((now()-d.active.start)/1000)+'</div></div>';
+  }
+  if(d.history.length){
+    cards+=d.history.map(h=>'<div class="ac-hcard"><div class="ac-hmain"><div class="ac-hname">'+esc(h.activity||"陪伴")+'</div><div class="ac-hdate">'+acDateTxt(h.start)+'</div></div><div class="ac-hdur">'+acFmt(h.dur||0)+'</div></div>').join('');
+  } else if(!d.active){
+    cards='<div class="ac-hempty">还没有陪伴记录<br>选一个陪伴内容，和 TA 待一会儿吧～</div>';
+  }
+  return '<div class="ac-head"><div class="ac-back" onclick="acBack()">‹</div><div class="ac-title">陪伴记录</div><div style="width:36px;flex:0 0 36px"></div></div>'+
+    '<div class="ac-body"><div class="ac-hist">'+cards+'</div></div>';
+}
+function acSessionHtml(){
+  const d=acData(); const a=d.active; if(!a) return acStartHtml();
+  const r=acRole(); const rAv=acAv("him"), mAv=acAv("me");
+  const msgs=Array.isArray(a.msgs)?a.msgs:[];
+  let mid="";
+  if(!msgs.length){ mid='<div class="ac-hintstart">陪伴开始啦<br>在下面发条消息给对方吧～</div>'; }
+  else {
+    mid=msgs.map(m=>{
+      const mine=m.from==="me";
+      return '<div class="ac-msg'+(mine?" me":"")+'"><span class="ac-mav">'+(mine?mAv:rAv)+'</span><div class="ac-mbub">'+esc(m.text||"")+'</div></div>';
+    }).join('');
+  }
+  const has=!!String(_acDraft||"").trim();
+  return '<div class="ac-head"><div class="ac-back" onclick="acBack()">‹</div><div class="ac-title">陪伴</div><div class="ac-hbtn" onclick="acOpenSheet()">'+acDotsSvg()+'</div></div>'+
+    '<div class="ac-sessionbody">'+
+      '<div class="ac-duo">'+
+        '<div class="ac-avwrap"><div class="ac-av">'+mAv+'</div></div>'+
+        '<div class="ac-heartwave">'+acHeartWaveSvg()+'</div>'+
+        '<div class="ac-avwrap"><div class="ac-av">'+rAv+'</div></div>'+
+      '</div>'+
+      '<div class="ac-dist">TA距离你'+esc(a.dist||"19.3")+'米</div>'+
+      '<div class="ac-timer" id="acTimer">'+acFmt((now()-a.start)/1000)+'</div>'+
+      '<div class="ac-msgbox" id="acMsgBox">'+mid+'</div>'+
+      (_acSticker?acStickerHtml():'')+
+      '<div class="ac-inputbar">'+
+        '<div class="ac-inputpill">'+acChatSvg()+'<input id="acInput" value="'+esc(_acDraft||"")+'" placeholder="说点什么..." oninput="acInputChanged(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();acSend();}"></div>'+
+        '<button class="ac-sendbtn'+(has?" has":"")+'" id="acSendBtn" onclick="acSendOrEmoji()">'+(has?acArrowSvg():acSmileSvg())+'</button>'+
+      '</div>'+
+    '</div>'+
+    (_acSheet?acSheetHtml():'');
+}
+function renderAccompany(){
+  const pg=document.getElementById("accompanyPage"); if(!pg) return;
+  const d=acData();
+  pg.className = "on" + (_acView==="session"?" ac-session":(_acView==="start"?" ac-start":""));
+  pg.style.backgroundImage=""; pg.style.backgroundSize=""; pg.style.backgroundPosition="";
+  if(_acView==="session" && d.sessionBg){} 
+  if(_acView==="session" && d.bg){
+    pg.style.backgroundImage="linear-gradient(rgba(255,249,251,.72),rgba(255,238,245,.80)),url('"+d.bg+"')";
+    pg.style.backgroundSize="cover, cover"; pg.style.backgroundPosition="center, center";
+  }
+  if(_acView==="session") pg.style.setProperty("--acglow", d.glow||"#f48fb6"); else pg.style.removeProperty("--acglow");
+  if(_acView==="start"){ pg.innerHTML=acStartHtml(); acStopTimer(); return; }
+  if(_acView==="history"){ pg.innerHTML=acHistoryHtml(); if(d.active) acStartTimer(); else acStopTimer(); return; }
+  pg.innerHTML=acSessionHtml();
+  if(d.active) acStartTimer(); else acStopTimer();
+  const mb=document.getElementById("acMsgBox"); if(mb) mb.scrollTop=mb.scrollHeight;
 }
 function shade(hex){
   try{
