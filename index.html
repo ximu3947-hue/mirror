@@ -5233,7 +5233,7 @@ function importStickers(){
     const put=async (file, group)=>{
       if(!group){ skip++; skips.push("没选分组"); return; }
       const src=await stkImgFileToSrc(file);
-      if(!src){ skip++; skips.push(file.name||"图片"); return; }
+      if(!src){ skip++; skips.push("「"+(file.name||"图片")+"」不是能识别的图片（"+(file.type||"无类型")+"，"+(file.size>1048576?((file.size/1048576).toFixed(1)+"MB"):(Math.max(1,Math.round(file.size/1024))+"KB"))+"）"); return; }
       if(existing.has(src)){ skip++; skips.push("重复"); return; }
       existing.add(src);
       const id=uid();
@@ -5306,8 +5306,15 @@ function importStickers(){
     }
     save();
     openStickerLib();
-    const why = skips.length ? ("（"+skips[0]+(skips.length>1?(" 等 "+skips.length+" 项"):"")+"）") : "";
-    toast("导入完成："+added+" 张"+(newGroups?("，新建 "+newGroups+" 个分组"):"")+(skip?("，跳过 "+skip+" 张"+why):""));
+    if(skips.length){
+      openSheet('<h3>导入结果</h3>'+
+        '<div class="hint">成功导入 <b>'+added+'</b> 张'+(newGroups?('，新建 '+newGroups+' 个分组'):'')+'；跳过 <b>'+skip+'</b> 张<br><br>'+
+        skips.slice(0,6).map(s=>esc(String(s))).join('<br>')+
+        (skips.length>6?('<br>…还有 '+(skips.length-6)+' 条'):'')+'</div>'+
+        '<div class="inputline"><button style="flex:1" onclick="openStickerLib()">知道了</button></div>');
+    } else {
+      toast("导入完成："+added+" 张"+(newGroups?("，新建 "+newGroups+" 个分组"):""));
+    }
   };
   inp.click();
 }
