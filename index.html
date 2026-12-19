@@ -999,6 +999,9 @@ body.rd-off .rdmark{display:none}
       <div class="item" onclick="openMoments()"><div class="ic" data-ic="camera"></div><div class="tx"><b>朋友圈</b><span id="momStat">还没发过</span></div><div class="ar">›</div></div>
     </div>
     <div class="block">
+      <div class="item" onclick="openMirrorMusic()"><div class="ic" data-ic="music"></div><div class="tx"><b>音乐 · 一起听</b><span>和 TA 共用一间音乐小屋</span></div><div class="ar">›</div></div>
+    </div>
+    <div class="block">
       <div class="item" onclick="openLetters()"><div class="ic" data-ic="mail"></div><div class="tx"><b>信件</b><span id="ltStat">还没有信</span></div><div class="ar">›</div></div>
     </div>
   </div>
@@ -1454,6 +1457,7 @@ const ROLE_SEED = [
 
 /* ---------------- 线性图标（跟渡念一样用 SVG，不用 emoji） ---------------- */
 const ICONS={
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
   grid:'<rect x="3.6" y="3.6" width="7.4" height="7.4" rx="2"/><rect x="13" y="3.6" width="7.4" height="7.4" rx="2"/><rect x="3.6" y="13" width="7.4" height="7.4" rx="2"/><rect x="13" y="13" width="7.4" height="7.4" rx="2"/>',
   home:'<path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 9.8V20h11V9.8"/>',
   gear:'<path d="M4 8h16M4 16h16"/><circle cx="9.4" cy="8" r="2.5" fill="currentColor" stroke="none"/><circle cx="14.6" cy="16" r="2.5" fill="currentColor" stroke="none"/>',
@@ -8271,6 +8275,32 @@ function bindSplash(){
   // 美化主题色
   applyThemeVars();
   }
+  /* ---------- 音乐 · 一起听（复用十一音乐页，同源共享数据） ---------- */
+  let mmOverlay=null, mmOpenState=false;
+  window.openMirrorMusic=function(){
+    if(!mmOverlay){
+      mmOverlay=document.createElement("div");
+      mmOverlay.id="mirrorMusicOverlay";
+      mmOverlay.style.cssText="position:fixed;inset:0;z-index:99999;background:#fff;display:none;";
+      mmOverlay.innerHTML='<iframe id="mirrorMusicFrame" allow="autoplay; encrypted-media; fullscreen" style="width:100%;height:100%;border:0;background:#fff;display:block;"></iframe><button id="mirrorMusicClose" style="position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;border:none;border-radius:999px;padding:8px 14px;font-size:12px;background:rgba(20,24,30,.62);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);">返回 Mirror</button>';
+      document.body.appendChild(mmOverlay);
+      mmOverlay.querySelector("#mirrorMusicClose").addEventListener("click",function(){closeMirrorMusic(false)});
+    }
+    mmOverlay.querySelector("#mirrorMusicFrame").src="https://ximu3947-hue.github.io/muxix0208/?view=music&embed=1&t="+Date.now();
+    mmOverlay.style.display="block";
+    try{ history.pushState({mirrorMusic:1},"",location.href); mmOpenState=true; }catch(e){}
+  };
+  window.closeMirrorMusic=function(fromPop){
+    if(!mmOverlay) return;
+    mmOverlay.style.display="none";
+    try{ mmOverlay.querySelector("#mirrorMusicFrame").src="about:blank"; }catch(e){}
+    if(mmOpenState){ mmOpenState=false; if(!fromPop){ try{ history.back(); }catch(e){} } }
+  };
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://ximu3947-hue.github.io") return;
+    if(e.data&&e.data.type==="e11-music-back") closeMirrorMusic(false);
+  });
+  window.addEventListener("popstate",function(){ if(mmOpenState) closeMirrorMusic(true); });
   boot();
 
 </script>
