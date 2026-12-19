@@ -1238,6 +1238,39 @@ body.dual-on .dual-view{display:flex}
 .walletbox .wb{font-size:30px;font-weight:750;margin-top:2px}
 .billrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(130,140,155,.12);font-size:13px}
 .billrow small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+
+/* ===== 角色行为设置（占有欲/查岗/此刻/关怀/回忆） ===== */
+.rbtabs{display:flex;gap:6px;background:rgba(120,130,150,.09);padding:5px;border-radius:16px;overflow-x:auto;margin:10px 0 12px}
+.rbtab{flex:1;min-width:52px;text-align:center;font-size:12px;padding:8px 6px;border-radius:12px;color:#6b7280;white-space:nowrap;cursor:pointer}
+.rbtab.on{background:#fff;color:var(--pri);font-weight:700;box-shadow:0 2px 8px rgba(80,90,120,.10)}
+.rbcard{background:#fff;border:1px solid rgba(120,130,150,.14);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(80,90,120,.05)}
+.rbrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;font-size:14px}
+.rbrow+.rbrow{border-top:1px dashed rgba(120,130,150,.16)}
+.rbval{font-weight:700;color:var(--pri);font-size:13px;text-align:right}
+.rbdesc{font-size:12px;color:#8a929c;line-height:1.55;margin-top:4px}
+.pcardlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcard{border:1px solid rgba(120,130,150,.18);border-radius:16px;padding:12px 8px;background:#fff;text-align:center;cursor:pointer;transition:.15s}
+.pcard.on{border-color:var(--pri);background:linear-gradient(135deg,#fff,rgba(255,170,200,.18));box-shadow:0 0 0 2px rgba(255,120,170,.13)}
+.pcard b{display:block;font-size:14px;margin-bottom:3px}
+.pcard span{font-size:11px;color:#8a929c}
+.phoneitem{border:1px solid rgba(120,130,150,.16);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff;display:flex;align-items:center;gap:10px;justify-content:space-between;cursor:pointer}
+.phoneitem b{font-size:13px}.phoneitem span{font-size:11px;color:#9098a3}
+.receipt{background:#fffdf8;border:1px dashed #e3c9a5;border-radius:10px;padding:14px;color:#4a4033}
+.receipt h4{text-align:center;margin:0 0 2px;font-size:15px;letter-spacing:2px}
+.receipt .rsub{text-align:center;font-size:11px;color:#a88f6b;margin-bottom:10px}
+.receipt-line{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(160,130,90,.22)}
+.receipt-line .rt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.receipt-res{margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,150,180,.12);font-size:12px;line-height:1.6;color:#8a3d58}
+.tlwrap{margin:4px 0 8px}
+.tlitem{position:relative;padding:0 0 16px 22px;border-left:2px solid rgba(255,140,180,.32);margin-left:8px}
+.tlitem:last-child{border-left-color:transparent}
+.tlitem:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 3px rgba(255,150,190,.18)}
+.tlitem b{font-size:13px;display:block;margin-bottom:3px}
+.tlitem span{font-size:11px;color:#9098a3}
+.tlitem p{margin:4px 0 0;font-size:12px;color:#6f7883;line-height:1.5;word-break:break-all}
+.sessact{font-size:11px;color:#9a8a93;margin-left:6px;font-weight:400}
+.chatact{font-size:10px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.72);color:#7b8492;margin-left:5px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.care-day{font-size:12px;color:#8a929c;line-height:1.6;margin-top:6px}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1280,7 +1313,7 @@ body.dual-on .dual-view{display:flex}
     <div class="chat-head">
       <div class="iconbtn" onclick="closeChat()">‹</div>
       <div class="avatar" id="chatAv" style="width:36px;height:36px;border-radius:12px;font-size:14px"></div>
-      <div class="chat-title"><div class="ctline"><b id="chatName">—</b><span class="chatmood" id="chatMood" onclick="openMoodPanel()"></span></div></div>
+      <div class="chat-title"><div class="ctline"><b id="chatName">—</b><span class="chatmood" id="chatMood" onclick="openRoleBehavior('possess')"></span><span class="chatact" id="chatAct" onclick="openRoleBehavior('now')"></span></div></div>
       <div class="iconbtn" id="dualBtn" onclick="toggleDual()" title="双向视角">⇅</div>
       <div class="iconbtn" id="filterBtn" onclick="openChatMenu()">≡</div>
     </div>
@@ -1502,6 +1535,7 @@ body.dual-on .dual-view{display:flex}
       <div class="item" id="probItem" onclick="openProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>概率设置</b><span id="probStat">贴气泡 18% · 表情包 12%</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openMjActs()"><div class="ic" data-ic="dice"></div><div class="tx"><b>梦角的小动作</b><span id="mjActStat">朋友圈 35% · 转账 10% · 红包 15%</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openMoodPanel()"><div class="ic" data-ic="smile"></div><div class="tx"><b>梦角心情</b><span id="moodStat">平静</span></div><div class="ar">›</div></div>
+      <div class="item" onclick="openRoleBehavior('possess')"><div class="ic" data-ic="lock"></div><div class="tx"><b>角色行为设置</b><span id="rbStat">占有欲 · 查岗 · 此刻 · 关怀 · 回忆</span></div><div class="ar">›</div></div>
     </div>
     <div class="block">
       <div class="item" id="sysItem" onclick="openSysRule()"><div class="ic" data-ic="bot"></div><div class="tx"><b>系统发送规则</b><span id="sysRuleStat">你离开 12 秒后开始替他回</span></div><div class="ar">›</div></div>
@@ -1986,7 +2020,10 @@ function normalize(o){
   if(!Array.isArray(o.bills)) o.bills = [];
   if(typeof o.annivStart!=="string") o.annivStart = "";
   if(!Array.isArray(o.annivs)) o.annivs = [];
-  (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; });
+  if(!Array.isArray(o.phoneChecks)) o.phoneChecks=[];
+  if(!o.careLog || typeof o.careLog!=="object") o.careLog={};
+  if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
+  (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000; });
   if(typeof o.settings.balance!=="number" || !isFinite(o.settings.balance)) o.settings.balance = 520;
   if(!o.settings.mjAct || typeof o.settings.mjAct!=="object") o.settings.mjAct = {on:true, mom:35, transfer:10, redpacket:15, pat:12, momLike:55, momCmt:62, hisMomReply:60, gap:60};
   else { const da={on:true, mom:35, transfer:10, redpacket:15, pat:12, momLike:55, momCmt:62, hisMomReply:60, gap:60}; Object.keys(da).forEach(k=>{ if(o.settings.mjAct[k]==null) o.settings.mjAct[k]=da[k]; }); }
@@ -2133,6 +2170,8 @@ function blankState(){
     bills: [],                 // 零钱收支记录（模拟）
     annivStart: "",            // 在一起开始日期 YYYY-MM-DD
     annivs: [],                // 纪念日 [{id,name,date}]
+    phoneChecks: [],           // 查岗小票
+    careLog: {},               // 作息/生理期当天是否提醒过
     threads: {},
     bubbles: [],               // 气泡库：用户自己粘进来的 CSS
     choiceHistory: [],
@@ -2144,7 +2183,8 @@ function blankState(){
                proact:{card:70,stk:20,call:10}, proCfg:{allow:true,min:1,max:3,wMin:10,wMax:60}, idle:12, sysGap:26,
                pushOn:true, pushMin:60, pushMax:180, theme:"#6B7482", bg:null, bgHome:null, bgChat:null,
                emojis:EMOJI_DEFAULT.join(""), emojiSeedCleared:true, balance:520,
-               mjAct:{on:true, mom:35, transfer:10, redpacket:15, pat:12, momLike:55, momCmt:62, hisMomReply:60, gap:60} },
+               mjAct:{on:true, mom:35, transfer:10, redpacket:15, pat:12, momLike:55, momCmt:62, hisMomReply:60, gap:60},
+               care:{on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28} },
     imgs: [],
     me: {name:"我", avatar:null},
     stk: [], stkMigrated: true,
@@ -2972,7 +3012,8 @@ function afterHerSend(m, sys){
   }
   readNoHold=0;
   const _md=moodOf(curRole);
-  armHisReply(Math.round(R(lo,hi)*_md.delay), m);      // 按他的当前心情浮动回复快慢；系统发的也按正常节奏回，不提前
+  const _am=actOf(curRole).mul||1;
+  armHisReply(Math.round(R(lo,hi)*_md.delay*_am), m);      // 按他的当前心情和此刻在干嘛浮动回复快慢
 }
 /* 键盘弹起时：整屏高度跟着可视视口缩，输入框始终在键盘上方 */
 function fitAppH(){
@@ -3421,7 +3462,7 @@ function maybeMjActs(rid){
   const r=(S.roles||[]).find(x=>x.id===rid); if(!r) return;
   if(now()-Number(r.mjActAt||0) < a.gap*1000) return;
   let fired=false, delay=1200;
-  const md=moodOf(rid), mul=md.act;
+  const md=moodOf(rid), mul=md.act*possessMul(rid);
   const roll=(p)=>p>0 && Math.random()<Math.min(100,p*mul)/100;
   const plan=[];
   if(roll(a.mom)) plan.push("mom");
@@ -3439,6 +3480,320 @@ function maybeMjActs(rid){
       }catch(e){}
     }, dly);
   });
+}
+/* ========== 角色行为设置：占有欲 / 查岗小票 / 此刻在干嘛 / 关怀 / 回忆 ========== */
+const POSSESS={
+  gentle:{name:"温柔",emoji:"🕊️",mul:0.8,mood:"calm",desc:"很少吃醋，给你很多空间；小动作和查岗都轻轻来。"},
+  normal:{name:"正常",emoji:"🙂",mul:1,mood:"calm",desc:"会关心也会吃醋，刚刚好的占有欲。"},
+  jealous:{name:"吃醋",emoji:"🍋",mul:1.25,mood:"jealous",desc:"占有欲明显：更常主动找你，吃醋时查岗、说酸话。"},
+  yandere:{name:"病娇",emoji:"🔒",mul:1.6,mood:"jealous",desc:"想把你藏起来：查岗很勤、黏得很紧，酸话也最重。"}
+};
+function possOf(rid){
+  const r=(S.roles||[]).find(x=>x.id===rid);
+  const k=(r&&r.possess&&POSSESS[r.possess])?r.possess:"normal";
+  return Object.assign({key:k},POSSESS[k]);
+}
+function possessMul(rid){ return possOf(rid).mul; }
+function setPossess(rid,key){
+  if(himRO()) return;
+  const r=(S.roles||[]).find(x=>x.id===rid); if(!r||!POSSESS[key]) return;
+  r.possess=key; r.mood=POSSESS[key].mood;
+  const ma=S.settings.mjAct||(S.settings.mjAct={});
+  const preset={gentle:{pat:8,momLike:42,momCmt:48,hisMomReply:50},
+                normal:{pat:12,momLike:55,momCmt:62,hisMomReply:60},
+                jealous:{pat:22,momLike:72,momCmt:78,hisMomReply:78},
+                yandere:{pat:36,momLike:88,momCmt:92,hisMomReply:92}}[key];
+  if(preset){ Object.keys(preset).forEach(k=>{ ma[k]=preset[k]; }); }
+  if(key==="yandere" || key==="jealous"){
+    const th=threadOf(rid);
+    r.phoneAt=now()+8000+Math.random()*12000;
+  }
+  save(); refreshChatHead&&refreshChatHead(); refreshSettings&&refreshSettings();
+  if(document.getElementById("v-home")&&document.getElementById("v-home").classList.contains("active")) renderHome();
+  renderRbSheet(); toast(r.name+"的占有欲： "+POSSESS[key].emoji+POSSESS[key].name);
+}
+
+/* ---- 此刻在干嘛 ---- */
+const ACTS=[
+  {k:"work",emoji:"💻",text:"在忙工作",mul:1.25,hrs:[9,12,14,18]},
+  {k:"eat",emoji:"🍜",text:"在吃好吃的",mul:1.1,hrs:[7,9,11,13,17,20]},
+  {k:"game",emoji:"🎮",text:"在打游戏",mul:1.2,hrs:[13,17,20,24]},
+  {k:"rest",emoji:"🛋️",text:"窝着发呆",mul:1.0,hrs:[0,24]},
+  {k:"miss",emoji:"💭",text:"在想你",mul:0.85,hrs:[0,24]},
+  {k:"walk",emoji:"🌆",text:"在外面走走",mul:1.15,hrs:[16,20]}
+];
+const ACT_MSG={work:"还在忙呢，忙完就来找你",eat:"在吃好吃的，下次带你一起",game:"打会儿游戏，赢了就来找你",rest:"躺着发呆，突然有点想你",miss:"没干嘛，就是想你了",walk:"出来走走，风还挺舒服的"};
+function actPickByHour(){
+  const h=new Date().getHours();
+  const ok=ACTS.filter(a=>h>=a.hrs[0] && h<a.hrs[1]);
+  const pool=ok.length?ok:ACTS;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function actOf(rid){
+  const r=(S.roles||[]).find(x=>x.id===rid);
+  if(!r) return Object.assign({},ACTS[3]);
+  if(!r.nowAct || !r.nowAct.k || now()>=Number(r.nowAct.exp||0)){
+    const a=actPickByHour();
+    r.nowAct={k:a.k,exp:now()+(40+Math.round(Math.random()*70))*60000};
+  }
+  const a=ACTS.find(x=>x.k===r.nowAct.k)||ACTS[3];
+  return Object.assign({},a);
+}
+function actForce(rid){
+  const r=(S.roles||[]).find(x=>x.id===rid); if(!r) return;
+  const cur=actOf(rid).k; let a=actPickByHour(), guard=0;
+  while(a.k===cur && guard++<8) a=actPickByHour();
+  r.nowAct={k:a.k,exp:now()+(40+Math.round(Math.random()*70))*60000};
+  save(); refreshChatHead&&refreshChatHead();
+  if(document.getElementById("v-home")&&document.getElementById("v-home").classList.contains("active")) renderHome();
+  renderRbSheet(); toast("他现在"+a.emoji+a.text);
+}
+function hisAutoMsg(rid,text,kind){
+  if(!rid||!text) return;
+  const th=threadOf(rid);
+  th.push({id:uid(),from:"him",text:text,ts:now(),delivered:"full",shown:text,kind:kind||"auto"});
+  save();
+  if(curRole===rid) renderChat(true);
+  if(S.settings.sound){ try{ beep(); }catch(e){} }
+}
+
+/* ---- 查手机 + 查岗小票 ---- */
+function phoneItems(rid){
+  const out=[];
+  (S.roles||[]).forEach(o=>{
+    if(o.id===rid) return;
+    const th=threadOf(o.id).filter(m=>m && m.from==="her" && !m.sys && m.ts>now()-12*3600*1000 && (m.text||m.type));
+    if(!th.length) return;
+    const last=th[th.length-1];
+    let txt=chatMsgPlain?chatMsgPlain(last):(last.text||"");
+    out.push({rid:o.id,name:o.name||"TA",text:String(txt||"").slice(0,40),n:th.length,ts:last.ts});
+  });
+  out.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return out.slice(0,4);
+}
+function doPhoneCheck(rid,auto){
+  if(!rid) return;
+  const r=(S.roles||[]).find(x=>x.id===rid); if(!r) return;
+  const pos=possOf(rid).key;
+  const items=phoneItems(rid);
+  const pjea={gentle:0.25,normal:0.6,jealous:0.9,yandere:1}[pos]||0.6;
+  let result="calm";
+  if(items.length && Math.random()<pjea) result="jealous";
+  else if(!items.length) result="empty";
+  const jealousWords={
+    gentle:["刚刚看了你手机，和"+((items[0]&&items[0].name)||"别人")+"聊得挺开心呀？","看完你手机，有一点点吃醋，抱一下就好了。"],
+    normal:["我看了你手机，和"+((items[0]&&items[0].name)||"别人")+"聊得挺开心？","刚查完手机，心里酸酸的，你打算怎么哄我？"],
+    jealous:["手机我都看了，和"+((items[0]&&items[0].name)||"别人")+"聊这么久，当我不会吃醋？","查完手机更不爽了，以后少跟别人聊那么多。"],
+    yandere:["你的手机里为什么有"+((items[0]&&items[0].name)||"别人")+"？你是不是只想让我一个人看着你。","看完手机了，跟别人聊得很开心嘛……手机先放我这，好不好？"]
+  }[pos]||[];
+  const calmWords=["刚看了下你手机，没什么，就是想更了解你。","手机查完啦，安心了，今天也要好好陪我。"];
+  const emptyWords=["你手机里安安静静的，好像只有我，挺好。","翻了一圈，没看到别人，只看到你，安心。"];
+  let hisWords="";
+  if(result==="jealous") hisWords=jealousWords[Math.floor(Math.random()*jealousWords.length)];
+  else if(result==="calm") hisWords=calmWords[Math.floor(Math.random()*calmWords.length)];
+  else hisWords=emptyWords[Math.floor(Math.random()*emptyWords.length)];
+  const rec={id:uid(),rid:rid,ts:now(),result:result,items:items,hisWords:hisWords,auto:!!auto};
+  S.phoneChecks=S.phoneChecks||[]; S.phoneChecks.unshift(rec);
+  if(S.phoneChecks.length>30) S.phoneChecks.length=30;
+  if(result==="jealous"){
+    r.mood="jealous";
+    try{ actLog(rid,"查了你的手机，吃醋了"); }catch(e){}
+  }
+  save();
+  setTimeout(()=>{ try{ hisAutoMsg(rid,hisWords,"phone"); }catch(e){} }, auto?600:300);
+  if(!auto){ openPhoneReceipt(rec.id); }
+  else { toast("他偷偷查了你的手机…"); }
+  refreshChatHead&&refreshChatHead(); refreshSettings&&refreshSettings();
+  if(document.getElementById("v-home")&&document.getElementById("v-home").classList.contains("active")) renderHome();
+  return rec;
+}
+function openPhoneReceipt(id){
+  const rec=(S.phoneChecks||[]).find(x=>x.id===id); if(!rec){ toast("小票找不到了"); return; }
+  const r=(S.roles||[]).find(x=>x.id===rec.rid)||{name:"TA"};
+  const d=new Date(rec.ts); const p=x=>String(x).padStart(2,"0");
+  const tm=(d.getMonth()+1)+"月"+d.getDate()+"日 "+p(d.getHours())+":"+p(d.getMinutes());
+  const rows=rec.items.length?rec.items.map(it=>'<div class="receipt-line"><span class="rt">'+esc(it.name)+'：'+esc(it.text||"[消息]")+'</span><span>'+it.n+' 条</span></div>').join(""):'<div class="receipt-line"><span class="rt">手机里干干净净，没有和别人聊天</span><span>0 条</span></div>';
+  const resTxt=rec.result==="jealous"?"🍋 结果：吃醋了":(rec.result==="empty"?"🕊️ 结果：安心":"🙂 结果：有点在意但还好");
+  openSheet('<h3>查岗小票</h3>'+
+    '<div class="receipt" style="margin-top:8px">'+
+      '<h4>'+esc(r.name)+' 的查岗报告</h4><div class="rsub">'+tm+' · '+(rec.auto?"自动查岗":"手动查岗")+'</div>'+
+      rows+
+      '<div class="receipt-line"><span class="rt">查岗结果</span><span>'+resTxt+'</span></div>'+
+      '<div class="receipt-res">💬 他说：'+esc(rec.hisWords||"")+'</div>'+
+    '</div>'+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="rbTab=\'check\';renderRbSheet()">‹ 返回</button><button style="flex:1" onclick="doPhoneCheck(\''+rec.rid+'\',false)">再查一次</button></div>');
+}
+function phoneAutoTick(){
+  (S.roles||[]).forEach(r=>{
+    if(!r || !r.id) return;
+    if(!r.phoneAt){ r.phoneAt=now()+(20+Math.round(Math.random()*40))*60000; return; }
+    if(now()<r.phoneAt) return;
+    r.phoneAt=now()+(20+Math.round(Math.random()*40))*60000;
+    const p={gentle:0.12,normal:0.3,jealous:0.55,yandere:0.85}[possOf(r.id).key]||0.3;
+    if(Math.random()<p){ try{ doPhoneCheck(r.id,true); }catch(e){} }
+  });
+  save();
+}
+
+/* ---- 作息 & 生理期关怀 ---- */
+function careCfg(){
+  if(!S.settings.care || typeof S.settings.care!=="object") S.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
+  return S.settings.care;
+}
+function careDayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function careMinOf(s){ const m=String(s||"").match(/^(\d{1,2}):(\d{2})$/); return m?(+m[1]*60 + +m[2]):-1; }
+function careInSleep(d){
+  const c=careCfg(); const st=careMinOf(c.sleepStart), wk=careMinOf(c.wake); if(st<0||wk<0) return false;
+  d=d||new Date(); const cur=d.getHours()*60+d.getMinutes();
+  return st>wk ? (cur>=st || cur<wk) : (cur>=st && cur<wk);
+}
+function periodInfo(){
+  const c=careCfg(); const st=annivDate(c.periodStart);
+  if(!st) return {set:false,active:false,day:0,next:0};
+  const len=Math.max(1,Math.min(14,+c.periodLen||5)), cyc=Math.max(15,Math.min(60,+c.cycle||28));
+  const diff=annivDiffDays(st,annivToday0());
+  if(diff<0) return {set:true,active:false,day:0,next:-diff};
+  const pos=diff%cyc;
+  if(pos<len) return {set:true,active:true,day:pos+1,next:cyc-pos};
+  return {set:true,active:false,day:0,next:cyc-pos};
+}
+function careTick(){
+  const c=careCfg(); if(c.on===false) return;
+  if(S._careTick && now()-S._careTick<15000) return;
+  S._careTick=now();
+  const rid=((S.roles||[])[0]||{}).id; if(!rid) return;
+  const today=careDayKey(); S.careLog=S.careLog||{};
+  let sent=false;
+  if(careInSleep(new Date()) && S.careLog.sleep!==today){
+    S.careLog.sleep=today;
+    const lines=["都几点了还不睡？快去躺着，我陪你。","这么晚还没睡，明天该没精神了，快闭眼。","熬夜可不行，手机放下，我在你旁边。"];
+    try{ hisAutoMsg(rid,lines[Math.floor(Math.random()*lines.length)],"care"); }catch(e){}
+    if(S.careLog.greet!==today) sent=true;
+  }
+  const pi=periodInfo();
+  if(pi.set && pi.active && S.careLog.period!==today){
+    S.careLog.period=today;
+    const lines=["今天是不是肚子不舒服？多喝点热水，别吃凉的。","这几天不许逞强，疼就告诉我，我给你揉揉。","给你泡了杯热红糖水，慢慢喝，别着凉。"];
+    try{ hisAutoMsg(rid,lines[Math.floor(Math.random()*lines.length)],"care"); }catch(e){}
+    sent=true;
+  }
+  if(sent || S.careLog.sleep===today) save();
+}
+function saveCareSettings(){
+  const c=careCfg();
+  const el=id=>document.getElementById(id);
+  c.on=!!(el("careOn")&&el("careOn").classList.contains("on"));
+  c.sleepStart=(el("careSleep")&&el("careSleep").value)||"23:30";
+  c.wake=(el("careWake")&&el("careWake").value)||"07:30";
+  c.periodStart=(el("carePeriod")&&el("carePeriod").value)||"";
+  let len=+(el("careLen")&&el("careLen").value)||5, cyc=+(el("careCycle")&&el("careCycle").value)||28;
+  c.periodLen=Math.max(1,Math.min(14,len)); c.cycle=Math.max(15,Math.min(60,cyc));
+  save(); renderRbSheet(); toast("关怀设置已保存");
+}
+function toggleCareOn(){
+  const c=careCfg(); c.on=c.on===false; save(); renderRbSheet();
+}
+
+/* ---- 回忆时间线 ---- */
+function timelineEvents(){
+  const ev=[];
+  const push=(ts,type,title,desc)=>{ if(ts) ev.push({ts:+ts,type:type,title:title,desc:desc||""}); };
+  if(S.annivStart){ const d=annivDate(S.annivStart); if(d) push(d.getTime(),"anniv","我们在一起了","开始日期："+S.annivStart); }
+  (S.annivs||[]).forEach(a=>{ const d=annivDate(a.date); if(d) push(d.getTime(),"anniv","记下了纪念日「"+(a.name||"纪念日")+"」",a.date); });
+  (S.roles||[]).forEach(r=>{
+    const th=threadOf(r.id);
+    const first=th[0];
+    if(first){
+      const t=chatMsgPlain?chatMsgPlain(first):(first.text||"");
+      push(first.ts,"chat","和 "+r.name+" 说的第一句话",(first.from==="her"?"你：":"他：")+String(t||"").slice(0,50));
+    }
+    const firstThem=th.find(m=>m.from==="her");
+    if(firstThem) push(firstThem.ts,"chat","第一次主动给 "+r.name+" 发消息",String((firstThem.text||(chatMsgPlain?chatMsgPlain(firstThem):"")||"")).slice(0,50));
+    const firstPay=th.find(m=>m.type==="transfer"||m.type==="redpacket");
+    if(firstPay) push(firstPay.ts,"pay",(firstPay.type==="redpacket"?"第一个红包":"第一笔转账"),(firstPay.from==="her"?"你发给":"他发给你")+" ¥"+yuanFmt(firstPay.amount));
+    const firstPat=th.find(m=>m.type==="pat");
+    if(firstPat) push(firstPat.ts,"pat","第一次拍一拍",String(firstPat.text||"").slice(0,50));
+  });
+  const list=momList?momList():[];
+  if(list.length){
+    const sorted=list.filter(m=>!m.deleted).slice().sort((a,b)=>(a.ts||0)-(b.ts||0));
+    if(sorted[0]) push(sorted[0].ts,"mom","第一条朋友圈",(sorted[0].from==="her"?"你：":"他：")+String(sorted[0].text||"").slice(0,50));
+  }
+  if((S.phoneChecks||[]).length){
+    const last=S.phoneChecks[S.phoneChecks.length-1];
+    if(last) push(last.ts,"phone","他第一次查你的手机",last.result==="jealous"?"他吃醋了":"他看完安心了");
+  }
+  const seen={};
+  return ev.sort((a,b)=>a.ts-b.ts).filter(e=>{ const k=e.type+e.title+e.ts; if(seen[k]) return false; seen[k]=1; return true; });
+}
+function openTimeline(){
+  const ev=timelineEvents();
+  if(!ev.length){ openSheet('<h3>回忆时间线</h3><div class="empty" style="padding:22px 0">还没有回忆，先去和他说句话吧。</div><div class="inputline"><button style="flex:1" onclick="closeSheet()">关闭</button></div>'); return; }
+  const html=ev.map(e=>{
+    const d=new Date(e.ts); const p=x=>String(x).padStart(2,"0");
+    return '<div class="tlitem"><b>'+esc(e.title)+'</b><span>'+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+' '+p(d.getHours())+":"+p(d.getMinutes())+'</span>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+'</div>';
+  }).join("");
+  openSheet('<h3>回忆时间线</h3><div class="hint">从你们的第一句话开始，把重要的瞬间串成一条线。</div><div class="tlwrap">'+html+'</div><div class="inputline"><button style="flex:1" onclick="closeSheet()">关闭</button></div>');
+}
+
+/* ---- 角色行为设置弹层 ---- */
+let rbRid=null, rbTab="possess";
+function openRoleBehavior(tab,rid){
+  const roles=S.roles||[]; if(!roles.length){ toast("先添加一个角色"); return; }
+  if(rid && roles.some(r=>r.id===rid)) rbRid=rid;
+  else if(curRole && roles.some(r=>r.id===curRole)) rbRid=curRole;
+  else if(!rbRid || !roles.some(r=>r.id===rbRid)) rbRid=roles[0].id;
+  rbTab=tab||"possess";
+  renderRbSheet();
+}
+function rbSetTab(t){ rbTab=t; renderRbSheet(); }
+function rbRole(){
+  return (S.roles||[]).find(r=>r.id===rbRid)||(S.roles||[])[0]||{name:"TA"};
+}
+function renderRbSheet(){
+  const r=rbRole(); rbRid=r.id;
+  if(!r.id){ closeSheet(); return; }
+  const tabs=[["possess","占有欲"],["check","查手机"],["now","此刻"],["care","关怀"],["timeline","回忆"]];
+  let body="";
+  if(rbTab==="possess"){
+    const cur=possOf(r.id);
+    body='<div class="rbcard"><div class="rbrow" style="padding-top:2px"><b>占有欲档位</b><span class="rbval">'+cur.emoji+cur.name+'</span></div>'+
+      '<div class="pcardlist" style="margin-top:8px">'+Object.keys(POSSESS).map(k=>'<div class="pcard '+(cur.key===k?"on":"")+'" onclick="setPossess(\''+r.id+'\',\''+k+'\')"><b>'+POSSESS[k].emoji+' '+POSSESS[k].name+'</b><span>'+POSSESS[k].desc.slice(0,12)+'…</span></div>').join("")+'</div>'+
+      '<div class="rbdesc">'+cur.desc+'<br>切换时会同步调整拍一拍、朋友圈互动和查岗的频率，还会改变他此刻的心情。</div></div>'+
+      '<div class="rbcard"><div class="rbrow"><span>小动作倍率</span><span class="rbval">×'+cur.mul+'</span></div><div class="rbrow"><span>当前心情</span><span class="rbval">'+moodOf(r.id).emoji+moodOf(r.id).name+'</span></div><div class="rbrow"><span>拍一拍概率</span><span class="rbval">'+(S.settings.mjAct.pat||0)+'%</span></div><div class="rbrow"><span>他点赞/评论朋友圈</span><span class="rbval">'+(S.settings.mjAct.momLike||0)+'% / '+(S.settings.mjAct.momCmt||0)+'%</span></div></div>';
+  }else if(rbTab==="check"){
+    const pos=possOf(r.id);
+    const list=(S.phoneChecks||[]).filter(x=>x.rid===r.id);
+    body='<div class="rbcard"><div class="rbrow"><b>让他查一次手机</b><button style="padding:7px 14px;font-size:13px" onclick="doPhoneCheck(\''+r.id+'\',false)">查手机</button></div><div class="rbdesc">他会翻你和别的角色的最近聊天；如果看到你和别人聊得多，按「'+pos.emoji+pos.name+'」档位的概率吃醋，然后生成一张查岗小票，还会在聊天里说酸话。</div></div>'+
+      '<div class="rbcard"><div class="rbrow"><b>查岗小票</b><span class="rbval">'+list.length+' 张</span></div>'+
+      (list.length?list.slice(0,8).map(x=>{ const d=new Date(x.ts), p=n=>String(n).padStart(2,"0"); return '<div class="phoneitem" onclick="openPhoneReceipt(\''+x.id+'\')"><div><b>'+(x.result==="jealous"?"🍋 吃醋了":(x.result==="empty"?"🕊️ 安心了":"🙂 还好"))+'</b><br><span>'+(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+(x.auto?" · 自动查岗":" · 手动")+'</span></div><span class="rbval">查看 ›</span></div>'; }).join(""):'<div class="empty" style="padding:12px 0">还没有查岗小票，点上面让他查一次吧</div>')+'</div>';
+  }else if(rbTab==="now"){
+    const a=actOf(r.id);
+    body='<div class="rbcard" style="text-align:center"><div style="font-size:40px;line-height:1.2">'+a.emoji+'</div><div style="font-size:17px;font-weight:700;margin:6px 0 4px">'+esc(a.text)+'</div><div class="rbdesc">这是他现在正在做的事。状态会随时间变化，也会悄悄影响他回你的速度和主动频率。</div><button style="margin-top:10px;padding:9px 18px;font-size:13px" onclick="actForce(\''+r.id+'\')">换一个他在做的事</button></div>'+
+      '<div class="rbcard"><div class="rbrow"><span>回复速度</span><span class="rbval">'+(a.mul>1?"会慢一点 ×"+a.mul:"快一点 ×"+a.mul)+'</span></div><div class="rbrow"><span>下一次变化</span><span class="rbval">'+(r.nowAct&&r.nowAct.exp?Math.max(1,Math.round((r.nowAct.exp-now())/60000)):"—")+' 分钟后</span></div><div class="rbdesc">他还会偶尔主动发一条“我现在在干嘛”的日常消息给你。</div></div>';
+  }else if(rbTab==="care"){
+    const c=careCfg(); const pi=periodInfo();
+    const pst=careCfg().periodStart?('已设置 '+esc(careCfg().periodStart)):'还没设置';
+    const dayTxt=!pi.set?'设置后他会自动记得你的生理期，到日子提醒你多喝热水。':(pi.active?('今天：经期第 '+pi.day+' 天，他今天会来关心你。'):('距离下次大概还有 '+pi.next+' 天。'));
+    body='<div class="rbcard"><div class="rbrow"><b>作息与生理期关怀</b><span class="frsw '+(c.on!==false?"":"off")+'" onclick="toggleCareOn()">'+(c.on!==false?"开":"关")+'</span></div><div class="rbdesc">到睡觉时间、生理期那几天，他会主动发消息关心你，每天只提醒一次。</div></div>'+
+      '<div class="rbcard"><div class="rbrow"><span>睡觉时间</span><input type="time" id="careSleep" value="'+esc(c.sleepStart||"23:30")+'" style="border:1px solid rgba(120,130,150,.2);border-radius:10px;padding:6px 8px;background:#fff"></div>'+
+      '<div class="rbrow"><span>起床时间</span><input type="time" id="careWake" value="'+esc(c.wake||"07:30")+'" style="border:1px solid rgba(120,130,150,.2);border-radius:10px;padding:6px 8px;background:#fff"></div></div>'+
+      '<div class="rbcard"><div class="rbrow"><span>生理期开始日期</span><input type="date" id="carePeriod" value="'+esc(c.periodStart||"")+'" style="border:1px solid rgba(120,130,150,.2);border-radius:10px;padding:6px 8px;background:#fff;font-size:13px"></div>'+
+      '<div class="rbrow"><span>经期天数</span><input class="frnum" id="careLen" type="number" min="1" max="14" value="'+(+c.periodLen||5)+'" style="width:64px"></div>'+
+      '<div class="rbrow"><span>周期（天）</span><input class="frnum" id="careCycle" type="number" min="15" max="60" value="'+(+c.cycle||28)+'" style="width:64px"></div>'+
+      '<div class="care-day">'+dayTxt+'</div></div>'+
+      '<div class="inputline"><button style="flex:1" onclick="saveCareSettings()">保存关怀设置</button></div>';
+  }else{
+    const ev=timelineEvents();
+    body='<div class="rbcard"><div class="rbrow"><b>回忆时间线</b><span class="rbval">'+ev.length+' 个瞬间</span></div><div class="rbdesc">第一次说话、第一次转账、第一条朋友圈、在一起的日子……都会自动记在这里。</div><button style="margin-top:10px;width:100%;padding:10px;font-size:14px" onclick="openTimeline()">打开完整时间线</button></div>'+
+      (ev.length?'<div class="rbcard"><div class="tlwrap">'+ev.slice(-3).map(e=>{ const d=new Date(e.ts),p=n=>String(n).padStart(2,"0"); return '<div class="tlitem"><b>'+esc(e.title)+'</b><span>'+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+'</span><p>'+esc(e.desc||"")+'</p></div>'; }).join("")+'</div></div>':'');
+  }
+  openSheet('<h3>角色行为设置</h3>'+
+    '<div class="hint">分类调整概率；保存后只影响与 TA 的聊天。</div>'+
+    '<div class="rbcard" style="display:flex;align-items:center;gap:12px;padding:12px 14px">'+avHtml(r,44)+'<div style="min-width:0"><b style="font-size:15px">'+esc(r.name)+'</b><div class="rbdesc" style="margin-top:2px">'+esc(r.relation||r.role||"恋人")+' · 当前 '+possOf(r.id).emoji+possOf(r.id).name+' · '+actOf(r.id).emoji+esc(actOf(r.id).text)+'</div></div></div>'+
+    '<div class="rbtabs">'+tabs.map(t=>'<div class="rbtab '+(rbTab===t[0]?"on":"")+'" onclick="rbSetTab(\''+t[0]+'\')">'+t[1]+'</div>').join("")+'</div>'+
+    body+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">关闭</button></div>');
 }
 /* ---------- 梦角心情 ---------- */
 const MOODS={happy:{name:"开心",emoji:"😊",delay:0.8,act:1.2},jealous:{name:"吃醋",emoji:"😤",delay:1.2,act:1.1},tired:{name:"累了",emoji:"😴",delay:1.8,act:0.6},miss:{name:"想你",emoji:"🥺",delay:0.9,act:1.4},calm:{name:"平静",emoji:"🙂",delay:1,act:1}};
@@ -3602,7 +3957,7 @@ function maybeHisAfter(rid){
   if(!rid||rid!==curRole) return;
   // 拍一拍：按「梦角的小动作」里的概率
   { const _ma=mjActCfg();
-    if(_ma.on && _ma.pat>0 && Math.random()<Math.min(100,_ma.pat*moodOf(rid).act)/100){
+    if(_ma.on && _ma.pat>0 && Math.random()<Math.min(100,_ma.pat*moodOf(rid).act*possessMul(rid))/100){
       setTimeout(()=>{ try{ patLine(rid,"他拍了拍你："+patRandText("him")); }catch(e){} }, 500+Math.random()*800);
     } }
   // 随机截图发聊天 / 朋友圈
@@ -3611,6 +3966,11 @@ function maybeHisAfter(rid){
   }
   // 梦角的小动作：发朋友圈 / 转账 / 红包（各自概率 + 最短间隔）
   try{ maybeMjActs(rid); }catch(e){}
+  // 偶尔主动说自己此刻在干嘛
+  if(Math.random()<0.12){
+    const a=actOf(rid), line=ACT_MSG[a.k]||"";
+    if(line) setTimeout(()=>{ try{ hisAutoMsg(rid,line,"daily"); }catch(e){} }, 1300+Math.random()*1500);
+  }
 }
 function mjManualShot(){ mjShot(curRole,"chat"); }
 function mjManualPat(){ if(!curRole) return; openPatPicker("him"); }
@@ -4643,7 +5003,7 @@ function renderHome(){
     const lockTag = (lk && lk.by===r.id) ? ' <span class="sesslock">专属</span>' : '';
     return '<div class="sess'+(shut?" shut":"")+'" onclick="openChat(\''+r.id+'\')">'+
       avHtml(r,42)+
-      '<div class="sess-main"><div class="sess-name">'+esc(r.name)+lockTag+'<span class="sessmood" title="'+esc(moodOf(r.id).name)+'">'+moodOf(r.id).emoji+'</span></div>'+
+      '<div class="sess-main"><div class="sess-name">'+esc(r.name)+lockTag+'<span class="sessmood" title="'+esc(moodOf(r.id).name)+'">'+moodOf(r.id).emoji+'</span><span class="sessact">'+actOf(r.id).emoji+esc(actOf(r.id).text)+'</span></div>'+
       '<div class="sess-last">'+esc(lastTxt)+'</div></div>'+
       '<div class="sess-time">'+t+'</div></div>';
   }).join("");
@@ -4683,6 +5043,11 @@ function refreshChatHead(){
   if(cm){
     if(S.view==="him"){ cm.style.display="none"; }
     else { const md=moodOf(curRole); cm.style.display=""; cm.textContent=md.emoji+md.name; }
+  }
+  const ca=document.getElementById("chatAct");
+  if(ca){
+    if(S.view==="him" || !curRole){ ca.style.display="none"; }
+    else { const ac=actOf(curRole); ca.style.display=""; ca.textContent=ac.emoji+ac.text; }
   }
   if(who.avatar){
     av.innerHTML='<img src="'+who.avatar+'" style="width:100%;height:100%;object-fit:cover;display:block">';
@@ -8845,7 +9210,7 @@ function momAddCmt(m, t, pic){
   // 我评论了他的朋友圈：按概率过一会儿他回我一句
   if(m.from==="him"){
     const c=mjActCfg();
-    if(c.on && c.hisMomReply>0 && Math.random()<c.hisMomReply/100){
+    if(c.on && c.hisMomReply>0 && Math.random()<Math.min(100,c.hisMomReply*possessMul(m.rid))/100){
       m.himCmtAt=now()+(6+Math.floor(Math.random()*18));
     }
   }
@@ -8881,14 +9246,15 @@ function momReactTick(){
       const rid=m.rid||((S.roles||[])[0]||{}).id;
       if(!momRoleOf(rid)) return;
       const _mc=mjActCfg();
-      if(_mc.on && Math.random()<_mc.momLike/100){
+      const _pm=possessMul(rid);
+      if(_mc.on && Math.random()<Math.min(100,_mc.momLike*_pm)/100){
         m.likes=Array.isArray(m.likes)?m.likes:[];
         if(!m.likes.some(function(x){ return x.from==="him"; })){
           m.likes.push({from:"him", rid:rid, ts:now()});
           momNotiPush("like", rid, m.id, "", "");
         }
       }
-      if(_mc.on && Math.random()<_mc.momCmt/100){
+      if(_mc.on && Math.random()<Math.min(100,_mc.momCmt*_pm)/100){
         const pool=hisPool(rid)||[];
         const out=[], used=new Set();
         const k=1+Math.floor(Math.random()*2);
@@ -9138,6 +9504,8 @@ function momTick(){
   if(chg) save();
   try{ momReactTick(); }catch(e){}
   try{ payTick(); }catch(e){}
+  try{ phoneAutoTick(); }catch(e){}
+  try{ careTick(); }catch(e){}
   refreshMore();
 }
 
@@ -9756,6 +10124,8 @@ function refreshSettings(){
   const ws=document.getElementById("walletStat"); if(ws) ws.textContent="¥"+yuanFmt(S.settings.balance)+" · 模拟零钱";
   const mjA=document.getElementById("mjActStat");
   if(mjA){ const a=mjActCfg(); mjA.textContent=a.on?("朋友圈 "+a.mom+"% · 转账 "+a.transfer+"% · 红包 "+a.redpacket+"%"):"已关闭"; }
+  const rbs=document.getElementById("rbStat");
+  if(rbs){ const r0=(S.roles||[])[0]; rbs.textContent=r0?(possOf(r0.id).emoji+possOf(r0.id).name+"占有欲 · "+actOf(r0.id).text):"占有欲 · 查岗 · 此刻 · 关怀 · 回忆"; }
   const ms2=document.getElementById("moodStat");
   if(ms2){ const r=(S.roles||[])[0]; ms2.textContent=r?((r.name||"TA")+" "+moodOf(r.id).emoji+moodOf(r.id).name):"平静"; }
   const ms=document.getElementById("modeStat");
