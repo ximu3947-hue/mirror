@@ -7098,10 +7098,18 @@ function copyBubbleGuide(){
 /* ---------- ② 背景 ---------- */
 function beautyBgHtml(){
   const st=S.settings||{}, cols=THEME_COLORS;
+  const cur=String(st.theme||"#6B7482");
   return '<div class="secttl" style="margin-top:4px">主题色</div>'+
     '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 2px">'+
-      cols.map(c=>'<div class="thc'+(st.theme===c?" on":"")+'" data-c="'+c+'" onclick="setTheme(\''+c+'\')" style="background:'+c+'"></div>').join("")+
+      cols.map(c=>'<div class="thc'+(cur.toLowerCase()===c.toLowerCase()?" on":"")+'" data-c="'+c+'" onclick="setTheme(\''+c+'\')" style="background:'+c+'"></div>').join("")+
     '</div>'+
+    '<div class="secttl">自定义颜色</div>'+
+    '<div style="display:flex;align-items:center;gap:9px;margin:2px 0 6px">'+
+      '<input type="color" id="themeColorPick" value="'+esc(cur)+'" oninput="setTheme(this.value)" style="width:48px;height:38px;border:1px solid var(--glassline);border-radius:12px;background:var(--card);padding:2px;cursor:pointer">'+
+      '<input id="themeHex" value="'+esc(cur)+'" placeholder="#F98CB4" maxlength="7" onkeydown="if(event.key===\'Enter\')applyThemeHex()" style="flex:1;min-width:0;height:38px;box-sizing:border-box;border:1px solid var(--glassline);border-radius:12px;padding:0 11px;font-size:13px;font-family:inherit;outline:none;background:var(--card);color:var(--txt)">'+
+      '<button class="cbtn do" style="flex:0 0 64px;padding:9px 0" onclick="applyThemeHex()">应用</button>'+
+    '</div>'+
+    '<div class="frnote" style="padding:0 2px 10px 30px">点左边色块选任意颜色，或者填 #RRGGBB 十六进制色号。</div>'+
     '<div class="secttl">背景库 <span class="secsub">两张以上每次随机换；聊天背景在聊天页 ≡ 里</span></div>'+
     bgGrid("home");
 }
@@ -7285,10 +7293,20 @@ function delBgItem(kind,idx){
   if(kind==="home") openBeauty(); else openChatMenu();
   toast("删掉了");
 }
-function setTheme(c){
+function setTheme(c, silent){
+  c=String(c||"").trim();
+  if(!/^#[0-9a-fA-F]{6}$/.test(c)) return;
   S.settings.theme=c; save(); applyThemeVars();
-  document.querySelectorAll("#sheet .thc").forEach(el=>el.classList.toggle("on", el.dataset.c===c));
-  toast("已换主题色");
+  document.querySelectorAll("#sheet .thc, #bp_bg .thc").forEach(el=>el.classList.toggle("on", (el.dataset.c||"").toLowerCase()===c.toLowerCase()));
+  const pk=document.getElementById("themeColorPick"); if(pk && pk.value.toLowerCase()!==c.toLowerCase()) pk.value=c;
+  const hx=document.getElementById("themeHex"); if(hx && hx.value.toLowerCase()!==c.toLowerCase()) hx.value=c;
+  if(!silent) toast("已换主题色");
+}
+function applyThemeHex(){
+  const hx=document.getElementById("themeHex"); var v=String(hx&&hx.value||"").trim();
+  if(/^[0-9a-fA-F]{6}$/.test(v)) v="#"+v;
+  if(!/^#[0-9a-fA-F]{6}$/.test(v)){ toast("色号格式要对，比如 #F98CB4"); return; }
+  setTheme(v.toLowerCase(), false);
 }
 function pickBg(key){
   key = key==="bgChat" ? "bgChat" : "bgHome";
