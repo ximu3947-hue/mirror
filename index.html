@@ -1284,6 +1284,20 @@ body.dual-on .dual-view{display:flex}
 .lockcard:after{content:"";display:block;clear:both}
 .lockcard .lc-done{font-size:12px;color:#98a0aa;margin-top:8px;text-align:right}
 .sesslock.lockedtag{background:rgba(229,72,77,.13);color:#d33a4a}
+
+/* ===== 查手机权限设置 ===== */
+.pcstep{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.pcstep button{width:34px;height:30px;border-radius:10px;border:1px solid rgba(120,130,150,.22);background:#f4f6fa;font-size:18px;line-height:1;color:#3b4350}
+.pcstep input[type=range]{flex:1;accent-color:var(--pri)}
+.pcrange{display:flex;justify-content:space-between;font-size:11px;color:#9aa2ad;margin-bottom:4px}
+.pchkrow{display:flex;align-items:flex-start;gap:10px;padding:11px 0;cursor:pointer}
+.pchkrow+.pchkrow{border-top:1px solid rgba(120,130,150,.10)}
+.pchkrow.sub{padding-left:26px}
+.pchkrow b{font-size:14px;font-weight:600}
+.pchk{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(120,130,150,.4);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;margin-top:2px;background:#fff}
+.pchk.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pcmin{width:46px;border:1px solid rgba(120,130,150,.22);border-radius:7px;padding:2px 5px;text-align:center;font-size:12px;background:#fff}
+.pcbtnmain{width:100%;padding:11px;border-radius:13px;font-size:14px;font-weight:700}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -2038,7 +2052,10 @@ function normalize(o){
   if(!Array.isArray(o.chatLocks)) o.chatLocks=[];
   if(!o.careLog || typeof o.careLog!=="object") o.careLog={};
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
-  (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000; });
+  (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
+    if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
+    else { const pd={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20}; Object.keys(pd).forEach(k=>{ if(r.phoneCfg[k]==null) r.phoneCfg[k]=pd[k]; }); r.phoneCfg.auto=Math.max(1,Math.min(30,+r.phoneCfg.auto||8)); r.phoneCfg.lockMin=Math.max(1,Math.min(120,+r.phoneCfg.lockMin||20)); }
+  });
   if(typeof o.settings.balance!=="number" || !isFinite(o.settings.balance)) o.settings.balance = 520;
   if(!o.settings.mjAct || typeof o.settings.mjAct!=="object") o.settings.mjAct = {on:true, mom:35, transfer:10, redpacket:15, pat:12, momLike:55, momCmt:62, hisMomReply:60, gap:60};
   else { const da={on:true, mom:35, transfer:10, redpacket:15, pat:12, momLike:55, momCmt:62, hisMomReply:60, gap:60}; Object.keys(da).forEach(k=>{ if(o.settings.mjAct[k]==null) o.settings.mjAct[k]=da[k]; }); }
@@ -3600,9 +3617,95 @@ function phoneItems(rid){
   out.sort((a,b)=>(b.ts||0)-(a.ts||0));
   return out.slice(0,4);
 }
+function phoneCfg(rid){
+  const r=(S.roles||[]).find(x=>x.id===rid)||{};
+  if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
+  const d={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
+  Object.keys(d).forEach(k=>{ if(r.phoneCfg[k]==null) r.phoneCfg[k]=d[k]; });
+  return r.phoneCfg;
+}
+function phonePickMsg(){
+  const pool=["你要相信我","早点睡吧，别聊太晚","我这边有点事，晚点找你","先不聊啦","今天先到这儿"];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function sendPhoneMsgAsHer(by,target,msg){
+  try{
+    const tt=threadOf(target);
+    tt.push({id:uid(),from:"her",text:msg,ts:now(),delivered:"full",shown:msg,byPhone:by});
+  }catch(e){}
+  try{
+    const tb=threadOf(by);
+    tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+soleName(by)+"拿起了你的手机……",ts:now()});
+    tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+soleName(by)+"用你的手机给「"+soleName(target)+"」发了一条消息：「"+msg+"」",ts:now()+1});
+  }catch(e){}
+  try{ actLog(by,"用你的手机给「"+soleName(target)+"」发了一条消息：「"+msg+"」"); }catch(e){}
+}
+function runPhoneActions(by,target,rec,mins,msg,wantLock,wantMsg){
+  if(!by||!target) return;
+  let lk=null;
+  if(wantLock){
+    lk=createChatLock(by,target,mins,{msg:wantMsg?msg:"",noMsg:!wantMsg,noToast:true});
+    if(lk && rec){ rec.lockedTarget=target; rec.lockMins=Math.round(lk.dur/60000); }
+  } else if(wantMsg){
+    sendPhoneMsgAsHer(by,target,msg);
+    if(rec) rec.sentMsg=msg;
+  }
+  if(rec && wantMsg) rec.sentMsg=msg;
+  save();
+  if(wantLock) toast("🔒 "+soleName(by)+" 锁住了你和「"+soleName(target)+"」的聊天 "+mins+" 分钟");
+  else if(wantMsg) toast("TA 用你的手机给「"+soleName(target)+"」发了消息");
+  renderHome();
+  if(curRole && (curRole===by || curRole===target)) renderChat(true); else updateLockDom();
+  refreshChatHead&&refreshChatHead();
+  return lk;
+}
+let _phoneAsk=null;
+function askPhoneAction(by,target,rec,mins,msg,wantLock,wantMsg){
+  const cfg=phoneCfg(by); _phoneAsk={by:by,target:target,recId:rec.id,mins:mins,msg:msg,wantLock:!!wantLock,wantMsg:!!wantMsg};
+  const lines=[];
+  if(wantLock && !cfg.lockNoAsk) lines.push("🔒 锁住你和「"+esc(soleName(target))+"」的聊天 "+mins+" 分钟");
+  if(wantMsg && !cfg.sendNoAsk) lines.push("💬 以你的名义给「"+esc(soleName(target))+"」发一条消息：「"+esc(msg)+"」");
+  openSheet('<h3>'+esc(soleName(by))+' 想动你的手机</h3>'+
+    '<div class="hint">他查完手机后想这样做，需要你同意：</div>'+
+    '<div class="rbcard">'+lines.map(x=>'<div class="rbrow" style="font-size:13px;justify-content:flex-start">'+x+'</div>').join("")+'</div>'+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="phoneAskResolve(false)">拒绝</button><button style="flex:1" onclick="phoneAskResolve(true)">同意</button></div>');
+}
+function phoneAskResolve(ok){
+  const q=_phoneAsk; _phoneAsk=null; if(!q) return;
+  const rec=(S.phoneChecks||[]).find(x=>x.id===q.recId);
+  if(ok){
+    runPhoneActions(q.by,q.target,rec,q.mins,q.msg,q.wantLock,q.wantMsg);
+    if(rec){ rec.approved=true; save(); }
+    if(rec && !rec.auto){ setTimeout(()=>openPhoneReceipt(q.recId),80); } else closeSheet();
+  }else{
+    if(rec){ rec.refused=true; save(); }
+    try{
+      const tb=threadOf(q.by);
+      tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+soleName(q.by)+"想了想，没有动你的手机。",ts:now()});
+    }catch(e){}
+    save();
+    if(curRole===q.by) renderChat(true); else updateLockDom();
+    if(rec && !rec.auto){ setTimeout(()=>openPhoneReceipt(q.recId),80); } else closeSheet();
+    toast("你拒绝了，他收回了手");
+  }
+}
+function phoneAfterCheck(by,target,rec){
+  const cfg=phoneCfg(by);
+  if(!target) return false;
+  const wantLock=cfg.lock!==false, wantMsg=cfg.send!==false;
+  if(!wantLock && !wantMsg) return false;
+  const mins=Math.max(1,Math.min(120,Math.round(+cfg.lockMin||20)));
+  const msg=phonePickMsg();
+  const needAsk=(wantLock && !cfg.lockNoAsk)||(wantMsg && !cfg.sendNoAsk);
+  if(needAsk){ askPhoneAction(by,target,rec,mins,msg,wantLock,wantMsg); return true; }
+  runPhoneActions(by,target,rec,mins,msg,wantLock,wantMsg);
+  return false;
+}
 function doPhoneCheck(rid,auto){
   if(!rid) return;
   const r=(S.roles||[]).find(x=>x.id===rid); if(!r) return;
+  const cfg=phoneCfg(rid);
+  if(cfg.allow===false){ if(!auto) toast("你还没允许 TA 查手机，先把开关打开"); return; }
   const pos=possOf(rid).key;
   const items=phoneItems(rid);
   const pjea={gentle:0.25,normal:0.6,jealous:0.9,yandere:1}[pos]||0.6;
@@ -3622,10 +3725,6 @@ function doPhoneCheck(rid,auto){
   else if(result==="calm") hisWords=calmWords[Math.floor(Math.random()*calmWords.length)];
   else hisWords=emptyWords[Math.floor(Math.random()*emptyWords.length)];
   const rec={id:uid(),rid:rid,ts:now(),result:result,items:items,hisWords:hisWords,auto:!!auto};
-  if(result==="jealous" && items.length){
-    const lk=chatLockOnCheck(rid,items,pos);
-    if(lk){ rec.lockedTarget=lk.target; rec.lockMins=Math.round(lk.dur/60000); }
-  }
   S.phoneChecks=S.phoneChecks||[]; S.phoneChecks.unshift(rec);
   if(S.phoneChecks.length>30) S.phoneChecks.length=30;
   if(result==="jealous"){
@@ -3633,9 +3732,11 @@ function doPhoneCheck(rid,auto){
     try{ actLog(rid,"查了你的手机，吃醋了"); }catch(e){}
   }
   save();
+  let asked=false;
+  if(result==="jealous" && items.length){ try{ asked=phoneAfterCheck(rid,items[0].rid,rec); }catch(e){} }
   setTimeout(()=>{ try{ hisAutoMsg(rid,hisWords,"phone"); }catch(e){} }, auto?600:300);
-  if(!auto){ openPhoneReceipt(rec.id); }
-  else { toast("他偷偷查了你的手机…"); }
+  if(!auto && !asked){ openPhoneReceipt(rec.id); }
+  else if(auto && !asked){ toast("他偷偷查了你的手机…"); }
   refreshChatHead&&refreshChatHead(); refreshSettings&&refreshSettings();
   if(document.getElementById("v-home")&&document.getElementById("v-home").classList.contains("active")) renderHome();
   return rec;
@@ -3653,6 +3754,8 @@ function openPhoneReceipt(id){
       rows+
       '<div class="receipt-line"><span class="rt">查岗结果</span><span>'+resTxt+'</span></div>'+
       (rec.lockedTarget?'<div class="receipt-line"><span class="rt">附加操作</span><span>🔒 锁定「'+esc(soleName(rec.lockedTarget))+'」'+rec.lockMins+' 分钟</span></div>':'')+
+      (rec.sentMsg&&!rec.lockedTarget?'<div class="receipt-line"><span class="rt">附加操作</span><span>💬 代发消息：「'+esc(rec.sentMsg)+'」</span></div>':'')+
+      (rec.refused?'<div class="receipt-line"><span class="rt">附加操作</span><span>你拒绝了</span></div>':'')+
       '<div class="receipt-res">💬 他说：'+esc(rec.hisWords||"")+'</div>'+
     '</div>'+
     '<div class="inputline"><button class="btn2" style="flex:1" onclick="rbTab=\'check\';renderRbSheet()">‹ 返回</button><button style="flex:1" onclick="doPhoneCheck(\''+rec.rid+'\',false)">再查一次</button></div>');
@@ -3663,7 +3766,9 @@ function phoneAutoTick(){
     if(!r.phoneAt){ r.phoneAt=now()+(20+Math.round(Math.random()*40))*60000; return; }
     if(now()<r.phoneAt) return;
     r.phoneAt=now()+(20+Math.round(Math.random()*40))*60000;
-    const p={gentle:0.12,normal:0.3,jealous:0.55,yandere:0.85}[possOf(r.id).key]||0.3;
+    const pc=phoneCfg(r.id);
+    if(pc.allow===false) return;
+    const p=Math.max(0,Math.min(30,+pc.auto||8))/100;
     if(Math.random()<p){ try{ doPhoneCheck(r.id,true); }catch(e){} }
   });
   save();
@@ -3735,7 +3840,8 @@ function chatLockCardHtml(m){
     (active?'<button class="lc-btn" onclick="forceUnlockChat(\''+l.target+'\')">强行解除</button>':'<div class="lc-done">已解除</div>')+
     '</div>';
 }
-function createChatLock(by,target,mins){
+function createChatLock(by,target,mins,opts){
+  opts=opts||{};
   if(!by||!target||by===target) return null;
   if(!(S.roles||[]).some(r=>r.id===target)) return null;
   const old=chatLockFind(target);
@@ -3744,25 +3850,27 @@ function createChatLock(by,target,mins){
   const l={id:uid(),by:by,target:target,ts:now(),dur:dur,until:now()+dur};
   S.chatLocks=S.chatLocks||[]; S.chatLocks.push(l);
   const byN=soleName(by), tgN=soleName(target);
-  const msgPool=["你要相信我","早点睡吧，别聊太晚","我这边有点事，晚点找你","先不聊啦","今天先到这儿"];
-  const msg=msgPool[Math.floor(Math.random()*msgPool.length)];
+  const doMsg=opts.noMsg!==true;
+  const msg=opts.msg||phonePickMsg();
   // 他以你的名义给对方发一条
-  try{
-    const tt=threadOf(target);
-    tt.push({id:uid(),from:"her",text:msg,ts:now(),delivered:"full",shown:msg,byPhone:by});
-  }catch(e){}
+  if(doMsg){
+    try{
+      const tt=threadOf(target);
+      tt.push({id:uid(),from:"her",text:msg,ts:now(),delivered:"full",shown:msg,byPhone:by});
+    }catch(e){}
+  }
   // 在你的对话框里留系统提示 + 锁定卡片
   try{
     const tb=threadOf(by);
     tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+byN+"拿起了你的手机……",ts:now()});
-    tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+byN+"用你的手机给「"+tgN+"」发了一条消息：「"+msg+"」",ts:now()+1});
+    if(doMsg) tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+byN+"用你的手机给「"+tgN+"」发了一条消息：「"+msg+"」",ts:now()+1});
     tb.push({id:uid(),from:"sys",type:"phone",text:"【锁聊天】"+byN+"锁住了你与「"+tgN+"」的聊天，时长 "+(dur/60000)+" 分钟。",ts:now()+2});
     tb.push({id:uid(),from:"sys",type:"chatlock",text:"聊天已锁定",ts:now()+3,lock:{by:by,target:target,until:l.until,dur:dur}});
   }catch(e){}
   try{ actLog(by,"查岗后锁住了你和「"+tgN+"」的聊天 "+Math.round(dur/60000)+" 分钟"); }catch(e){}
   save();
   if(S.settings.sound){ try{ beep(); }catch(e){} }
-  toast("🔒 "+byN+" 锁住了你和「"+tgN+"」的聊天 "+Math.round(dur/60000)+" 分钟");
+  if(!opts.noToast) toast("🔒 "+byN+" 锁住了你和「"+tgN+"」的聊天 "+Math.round(dur/60000)+" 分钟");
   renderHome();
   if(curRole && (curRole===by || curRole===target)) renderChat(true); else updateLockDom();
   return l;
@@ -3918,8 +4026,21 @@ function renderRbSheet(){
       '<div class="rbcard"><div class="rbrow"><span>小动作倍率</span><span class="rbval">×'+cur.mul+'</span></div><div class="rbrow"><span>当前心情</span><span class="rbval">'+moodOf(r.id).emoji+moodOf(r.id).name+'</span></div><div class="rbrow"><span>拍一拍概率</span><span class="rbval">'+(S.settings.mjAct.pat||0)+'%</span></div><div class="rbrow"><span>他点赞/评论朋友圈</span><span class="rbval">'+(S.settings.mjAct.momLike||0)+'% / '+(S.settings.mjAct.momCmt||0)+'%</span></div></div>';
   }else if(rbTab==="check"){
     const pos=possOf(r.id);
+    const cfg=phoneCfg(r.id);
     const list=(S.phoneChecks||[]).filter(x=>x.rid===r.id);
-    body='<div class="rbcard"><div class="rbrow"><b>让他查一次手机</b><button style="padding:7px 14px;font-size:13px" onclick="doPhoneCheck(\''+r.id+'\',false)">查手机</button></div><div class="rbdesc">他会翻你和别的角色的最近聊天；如果看到你和别人聊得多，按「'+pos.emoji+pos.name+'」档位的概率吃醋，然后生成一张查岗小票，还会在聊天里说酸话。</div></div>'+
+    const chk=(id,on,label,desc,sub)=>'<div class="pchkrow'+(sub?' sub':'')+'" id="'+id+'" onclick="toggleChk(this)"><span class="pchk '+(on?'on':'')+'">✓</span><div><b>'+label+'</b><div class="rbdesc">'+desc+'</div></div></div>';
+    body='<div class="rbcard"><div style="font-size:13px;font-weight:800;display:flex;gap:6px;align-items:center;margin-bottom:4px">🔒 查手机权限</div>'+
+        '<div class="rbrow"><div><b>允许查手机</b><div class="rbdesc">允许 TA 查看你与别人的聊天</div></div><span class="frsw '+((cfg.allow!==false)?"on":"off")+'" onclick="togglePhoneUi(\'allow\',this)">'+(cfg.allow!==false?'开':'关')+'</span></div></div>'+
+      '<div class="rbcard"><div style="display:flex;justify-content:space-between;align-items:center"><b>自动触发概率</b><span class="rbval"><span id="pcAutoVal">'+(+cfg.auto||8)+'</span>%</span></div>'+
+        '<div class="pcstep"><button onclick="pcStep(-1)">−</button><input id="pcAuto" type="range" min="1" max="30" step="1" value="'+(+cfg.auto||8)+'" oninput="document.getElementById(\'pcAutoVal\').textContent=this.value"><button onclick="pcStep(1)">+</button></div>'+
+        '<div class="pcrange"><span>1%</span><span>拖动或点按调整</span><span>30%</span></div>'+
+        chk("pcLock",cfg.lock!==false,"锁住另一个联系人的聊天","发起 <input id=\"pcLockMin\" class=\"pcmin\" type=\"number\" min=\"1\" max=\"120\" value=\""+Math.max(1,+cfg.lockMin||20)+"\" onclick=\"event.stopPropagation()\"> 分钟锁定申请",false)+
+        chk("pcLockNoAsk",cfg.lockNoAsk!==false,"锁聊天不需要我同意","开启后角色直接锁定，不再弹允许/不允许",true)+
+        chk("pcSend",cfg.send!==false,"代你给另一个角色发消息","以你的名义发送一条消息",false)+
+        chk("pcSendNoAsk",cfg.sendNoAsk!==false,"代发消息不需要我同意","开启后角色直接代发，不再弹允许/不允许",true)+
+      '</div>'+
+      '<div class="rbcard" style="padding:10px"><button class="pcbtnmain" onclick="rbPhoneCheckNow()">🔒 立即让 TA 查一次手机</button></div>'+
+      '<button class="pcbtnmain" style="width:100%;margin-bottom:10px;background:var(--pri);color:#fff;border:0" onclick="savePhoneCfg()">保存设置</button>'+
       '<div class="rbcard"><div class="rbrow"><b>查岗小票</b><span class="rbval">'+list.length+' 张</span></div>'+
       (list.length?list.slice(0,8).map(x=>{ const d=new Date(x.ts), p=n=>String(n).padStart(2,"0"); return '<div class="phoneitem" onclick="openPhoneReceipt(\''+x.id+'\')"><div><b>'+(x.result==="jealous"?"🍋 吃醋了":(x.result==="empty"?"🕊️ 安心了":"🙂 还好"))+'</b><br><span>'+(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+(x.auto?" · 自动查岗":" · 手动")+'</span></div><span class="rbval">查看 ›</span></div>'; }).join(""):'<div class="empty" style="padding:12px 0">还没有查岗小票，点上面让他查一次吧</div>')+'</div>';
   }else if(rbTab==="now"){
@@ -3950,6 +4071,36 @@ function renderRbSheet(){
     body+
     '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">关闭</button></div>');
 }
+function togglePhoneUi(key,el){
+  const on=!el.classList.contains("on");
+  el.classList.toggle("on",on); el.classList.toggle("off",!on); el.textContent=on?"开":"关";
+}
+function pcStep(d){
+  const r=document.getElementById("pcAuto"); if(!r) return;
+  const v=Math.max(1,Math.min(30,+r.value+d)); r.value=v;
+  const l=document.getElementById("pcAutoVal"); if(l) l.textContent=v;
+}
+function toggleChk(el){
+  const c=el&&el.querySelector(".pchk"); if(c) c.classList.toggle("on");
+}
+function savePhoneCfg(silent){
+  const r=(S.roles||[]).find(x=>x.id===rbRid); if(!r) return;
+  const cfg=phoneCfg(r.id);
+  const allowEl=document.querySelector('#sheet .frsw'); if(allowEl) cfg.allow=allowEl.classList.contains("on");
+  const auto=document.getElementById("pcAuto"); if(auto) cfg.auto=Math.max(1,Math.min(30,+auto.value||8));
+  const chk=id=>{ const e=document.getElementById(id); return e?!!e.querySelector(".pchk.on"):true; };
+  if(document.getElementById("pcLock")){
+    cfg.lock=chk("pcLock"); cfg.lockNoAsk=chk("pcLockNoAsk"); cfg.send=chk("pcSend"); cfg.sendNoAsk=chk("pcSendNoAsk");
+    const lm=document.getElementById("pcLockMin"); if(lm) cfg.lockMin=Math.max(1,Math.min(120,Math.round(+lm.value||20)));
+  }
+  save();
+  if(!silent){ renderRbSheet(); toast("查手机权限已保存"); }
+}
+function rbPhoneCheckNow(){
+  savePhoneCfg(true);
+  doPhoneCheck(rbRid,false);
+}
+
 /* ---------- 梦角心情 ---------- */
 const MOODS={happy:{name:"开心",emoji:"😊",delay:0.8,act:1.2},jealous:{name:"吃醋",emoji:"😤",delay:1.2,act:1.1},tired:{name:"累了",emoji:"😴",delay:1.8,act:0.6},miss:{name:"想你",emoji:"🥺",delay:0.9,act:1.4},calm:{name:"平静",emoji:"🙂",delay:1,act:1}};
 function moodOf(rid){
