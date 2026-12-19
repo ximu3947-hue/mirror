@@ -8847,6 +8847,12 @@ function bindSplash(){
       });
     }).catch(function(){ box.innerHTML='<div class="mm-empty">读取失败，请检查网络后重试</div>'; });
   }
+  function mmTrackView(s){
+    if(s&&s.title&&!s.name) return {id:String(s.id||""),title:s.title,artist:s.artist||"未知歌手",cover:s.cover||""};
+    var ar=((s&&s.ar)||(s&&s.artists)||[]).map(function(a){return a&&a.name||""}).filter(Boolean).join(" / ");
+    var al=(s&&(s.al||s.album))||{};
+    return {id:String((s&&s.id)||""),title:(s&&s.name)||"未知歌曲",artist:ar||"未知歌手",cover:al.picUrl||(s&&s.cover)||""};
+  }
   function mmShowTracks(songs){
     MM._tracks=(songs||[]).map(mmTrackView);
     var box=document.getElementById("mm-track-list"); if(!box) return;
@@ -8862,12 +8868,12 @@ function bindSplash(){
     var tr=(MM._tracks||[])[i]; if(!tr) return;
     mmPushToTa(tr);
   };
-  function mmPushToTa(tr){
+  function mmPushToTa(tr,fromSearch){
     if(!tr||!tr.id) return;
     MM.taFavs=MM.taFavs.filter(function(x){return String(x.id)!==String(tr.id)});
     MM.taFavs.unshift({id:String(tr.id),title:tr.title||"未知歌曲",artist:tr.artist||"未知歌手",cover:tr.cover||""});
     if(MM.taFavs.length>100) MM.taFavs=MM.taFavs.slice(0,100);
-    mmSave(); renderMirrorMusic(); mmShowTracks(MM._tracks.slice());
+    mmSave(); renderMirrorMusic(); if(!fromSearch) mmShowTracks(MM._tracks.slice());
     try{ toast("已把「"+(tr.title||"这首歌")+"」推给 "+mmTaName()); }catch(e){}
     try{ MM.roomMsgs.push({who:"sys",text:"你把《"+(tr.title||"这首歌")+"》推给了 "+mmTaName()+"，TA 收藏了这首歌",ts:Date.now()}); if(MM.roomMsgs.length>80)MM.roomMsgs=MM.roomMsgs.slice(-80); mmSave(); mrRenderChat(); }catch(e){}
   }
@@ -9064,11 +9070,7 @@ function bindSplash(){
   };
   window.mmSearchPush=function(i){
     var tr=(MM._searchRes||[])[i]; if(!tr) return;
-    MM._tracks=(MM._searchRes||[]).slice(); MM._searchPushIdx=i;
-    mmPushToTa(tr);
-    // 恢复搜索结果列表（mmPushToTa 会改 track list）
-    var box=document.getElementById("mm-search-list");
-    if(box&&MM._searchRes.length){ var saved=MM._searchRes.slice(); MM._tracks=saved; }
+    mmPushToTa(tr,true);
   };
   window.mmOpenAdd=function(batch){
     MM._addBatch=!!batch;
