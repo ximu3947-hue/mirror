@@ -1189,6 +1189,40 @@ body.dual-on .dual-view{display:flex}
 .mmf-artist{font-size:10.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mmf-btn{border:0;background:var(--pri-soft);color:var(--pri);width:28px;height:28px;flex:0 0 28px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .mmf-x{border:0;background:transparent;color:var(--sub);font-size:12px;padding:2px;cursor:pointer;flex:0 0 auto}
+
+/* ---------- 转账 / 红包 / 零钱 ---------- */
+.bubble.paybub{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;color:var(--txt) !important;overflow:visible !important;max-width:100% !important;min-width:0 !important;animation:payin .28s cubic-bezier(.34,1.3,.64,1)}
+@keyframes payin{from{transform:scale(.86) translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+.paycard{width:212px;max-width:100%;border-radius:16px;padding:12px 14px;color:#fff;position:relative;overflow:hidden;cursor:default;box-shadow:0 8px 20px rgba(20,24,30,.16)}
+.paycard.tr{background:linear-gradient(135deg,#ffa4c2,#ff6f9f)}
+.paycard.rp{background:linear-gradient(135deg,#ff6a62,#e6353f)}
+.paycard.paydone{filter:saturate(.72);opacity:.86}
+.paycard .pc-top{display:flex;align-items:center;gap:9px}
+.paycard .pc-ic{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 34px}
+.paycard .pc-tt{font-size:13px;line-height:1.3;opacity:.95;font-weight:600}
+.paycard .pc-sub{font-size:11px;opacity:.82;margin-top:2px}
+.paycard .pc-amt{font-size:25px;font-weight:750;margin:10px 0 2px;letter-spacing:.2px}
+.paycard .pc-note{font-size:12px;line-height:1.45;opacity:.92;margin-top:3px;word-break:break-word}
+.paycard .pc-line{height:1px;background:rgba(255,255,255,.28);margin:9px 0 7px}
+.paycard .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;opacity:.9}
+.paycard .pc-btn{border:0;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.92);color:#d93b67;cursor:pointer;font-family:inherit;flex:0 0 auto}
+.paycard.rp .pc-btn{color:#d92b34}
+.paycard .pc-btn.ghost{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.paycard .pc-btns{display:flex;gap:6px;flex:0 0 auto}
+.paycard .pc-open{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;background:#ffe3a8;color:#a32025;cursor:pointer;font-family:inherit}
+.paycard .pc-open:active{transform:scale(.95)}
+.paycard .pc-opened{font-size:12px;font-weight:700;opacity:.95}
+.paycard .pc-stamp{position:absolute;right:-22px;top:14px;transform:rotate(16deg);font-size:10px;font-weight:700;padding:3px 28px;background:rgba(255,255,255,.24);letter-spacing:1px}
+#payFx{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:payfx 1.45s ease forwards}
+#payFx .fxbox{background:linear-gradient(150deg,#ff8a8a,#e6353f);color:#fff;border-radius:24px;padding:22px 30px;text-align:center;box-shadow:0 18px 50px rgba(200,40,50,.35);font-weight:700}
+#payFx .fxbox b{display:block;font-size:28px;margin:6px 0 2px}
+#payFx .fxbox span{font-size:12px;opacity:.9;font-weight:500}
+@keyframes payfx{0%{opacity:0;transform:scale(.6)}22%{opacity:1;transform:scale(1.06)}50%{transform:scale(1);opacity:1}100%{opacity:0;transform:scale(1.02)}}
+.walletbox{background:linear-gradient(135deg,#ffb3cd,#ff7fa9);border-radius:18px;padding:16px 18px;color:#fff;margin:4px 0 12px;box-shadow:0 10px 24px rgba(240,100,140,.22)}
+.walletbox .wl{font-size:12px;opacity:.9}
+.walletbox .wb{font-size:30px;font-weight:750;margin-top:2px}
+.billrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(130,140,155,.12);font-size:13px}
+.billrow small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1445,6 +1479,7 @@ body.dual-on .dual-view{display:flex}
       <div class="item" onclick="toggleSound()"><div class="ic" data-ic="bell"></div><div class="tx"><b>消息提示音</b><span id="soundStat">已开启</span></div><div class="ar" id="soundAr">开</div></div>
       <div class="item" onclick="openStickerLib()"><div class="ic" data-ic="image"></div><div class="tx"><b>表情包</b><span id="emojiStat">0 张图片</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openCardManage()"><div class="ic" data-ic="cards"></div><div class="tx"><b>字卡管理</b><span id="cardStat">60 张字卡</span></div><div class="ar">›</div></div>
+      <div class="item" onclick="openWallet()"><div class="ic" data-ic="backup"></div><div class="tx"><b>零钱余额</b><span id="walletStat">¥520.00 · 模拟零钱</span></div><div class="ar">›</div></div>
       <div class="item" id="mjItem" onclick="openMJRuler()" style="display:none"><div class="ic" data-ic="lock"></div><div class="tx"><b>梦角控制</b><span id="mjStat">条数 · 时间 · 限制</span></div><div class="ar">›</div></div>
       <div class="item" id="actItem" onclick="openActLog()" style="display:none"><div class="ic" data-ic="clock"></div><div class="tx"><b>历史动作</b><span id="actStat">他调了什么、锁了什么</span></div><div class="ar">›</div></div>
       <div class="item" id="rateItem" onclick="openRate()"><div class="ic" data-ic="clock"></div><div class="tx"><b>回复频率</b><span id="rateStat">1 ～ 6 秒</span></div><div class="ar">›</div></div>
@@ -1930,6 +1965,8 @@ function normalize(o){
   if(!Array.isArray(o.patCards)) o.patCards = [];
   if(!Array.isArray(o.patMyCards)) o.patMyCards = [];
   if(!Array.isArray(o.kaoCards)) o.kaoCards = KAO_DEFAULT.map(t=>({id:uid(),t:t}));
+  if(!Array.isArray(o.bills)) o.bills = [];
+  if(typeof o.settings.balance!=="number" || !isFinite(o.settings.balance)) o.settings.balance = 520;
   // 一次性清掉早期内置的示例字卡，用户自己写的一条不动
   if(!o.seedCleared){
     o.cards = o.cards.filter(c=>!SEED_TEXTS.has(c.t));
@@ -2070,6 +2107,7 @@ function blankState(){
     patCards: [],              // 梦角的拍一拍字卡：他拍你时弹出来让你挑
     patMyCards: [],            // 我的拍一拍字卡：我拍他时弹出来让你挑
     kaoCards: KAO_DEFAULT.map(t=>({id:uid(),t:t})), // 颜文字库
+    bills: [],                 // 零钱收支记录（模拟）
     threads: {},
     bubbles: [],               // 气泡库：用户自己粘进来的 CSS
     choiceHistory: [],
@@ -2080,7 +2118,7 @@ function blankState(){
                mode:"normal", pNormal:20, pDist:20, pPart:20, pLost:20, pCut:20, pQuad:true, pFive:true,
                proact:{card:70,stk:20,call:10}, proCfg:{allow:true,min:1,max:3,wMin:10,wMax:60}, idle:12, sysGap:26,
                pushOn:true, pushMin:60, pushMax:180, theme:"#6B7482", bg:null, bgHome:null, bgChat:null,
-               emojis:EMOJI_DEFAULT.join(""), emojiSeedCleared:true },
+               emojis:EMOJI_DEFAULT.join(""), emojiSeedCleared:true, balance:520 },
     imgs: [],
     me: {name:"我", avatar:null},
     stk: [], stkMigrated: true,
@@ -3174,6 +3212,8 @@ function toggleDual(){
 function dualBubble(m, mirror){
   const isHer=m.from==="her";
   if(m.type==="pat") return '<div class="d-pat">'+esc(m.text||"拍了拍")+'</div>';
+  if(m.type==="transfer") return '<div class="d-sys">💸 '+esc((m.from==="her"?"我":"他")+" "+(m._mir?"":"")+"转账 ¥"+yuanFmt(m.amount)+" · "+payStatusText(m))+'</div>';
+  if(m.type==="redpacket") return '<div class="d-sys">🧧 '+esc((m.from==="her"?"我":"他")+" 红包 ¥"+yuanFmt(m.amount)+" · "+payStatusText(m))+'</div>';
   if(m.type==="call") return '<div class="d-sys">'+esc(m.text||"通话")+'</div>';
   if(m.type==="choice") return '<div class="d-row '+(mirror?!isHer:isHer?"r":"")+'"><div class="d-av">'+(isHer?"我":"他")+'</div><div class="d-bub">'+esc((m.ch&&m.ch.q)||"抉择卡")+'</div></div>';
   const right = mirror ? !isHer : isHer;
@@ -3270,7 +3310,7 @@ function mjMakeShot(rid){
   const lines=[];
   th.forEach(m=>{
     const who=m.from==="her"?"你":"他";
-    const raw=imgOf(m)?"[图片]":(m.type==="choice"?"[抉择卡]":(m.text||m.emoji||""));
+    const raw=imgOf(m)?"[图片]":(m.type==="choice"?"[抉择卡]":(m.type==="transfer"?("[转账 ¥"+yuanFmt(m.amount)+"]"):(m.type==="redpacket"?("[红包 ¥"+yuanFmt(m.amount)+"]"):(m.text||m.emoji||""))));
     if(!raw) return;
     const words=ctx.measureText(who+"："+raw);
     const maxW=600; const chars=Array.from(raw);
@@ -3553,6 +3593,174 @@ function delKaoCard(id){
   if(i>-1) arr.splice(i,1);
   save(); openCardManage(); toast("删掉了");
 }
+/* ---------- 转账 / 红包 / 零钱（纯本机模拟，不涉及真实支付） ---------- */
+function yuanFmt(n){ n=Number(n)||0; return n.toFixed(2); }
+function billPush(type,amt,dir,label){
+  if(!Array.isArray(S.bills)) S.bills=[];
+  S.bills.unshift({id:uid(),type:type,amt:Math.round(amt*100)/100,dir:dir,label:label||"",ts:now()});
+  if(S.bills.length>60) S.bills.length=60;
+}
+function payFindMessage(id){
+  if(!curRole) return null;
+  return threadOf(curRole).find(m=>m.id===id && (m.type==="transfer"||m.type==="redpacket")) || null;
+}
+function payStatusText(m){
+  if(m.status==="received") return m.type==="transfer" ? "已收款" : "已领取";
+  if(m.status==="returned") return "已退回";
+  if(m.type==="redpacket") return m.status==="opened" ? "已领取" : "待领取";
+  return "待收款";
+}
+function payCardHtml(m){
+  const isMe=m.from==="her", rp=m.type==="redpacket";
+  const st=m.status||"pending";
+  const done = st==="received"||st==="opened"||st==="returned";
+  const amt="¥"+yuanFmt(m.amount);
+  const title = rp ? (isMe ? "你发了一个红包" : "TA 发来一个红包") : (isMe ? "你向TA转账" : "TA向你转账");
+  const sub = rp ? (m.wish||"恭喜发财，大吉大利") : (isMe ? "等TA收下" : "请确认收款");
+  let foot="";
+  if(rp){
+    if(st==="pending"){
+      if(isMe) foot='<span>等TA领取</span><button class="pc-btn" onclick="event.stopPropagation();payUrge(\''+m.id+'\')">催一催</button>';
+      else foot='<span>点开看看手气</span><button class="pc-open" onclick="event.stopPropagation();payOpen(\''+m.id+'\')">🧧 开红包</button>';
+    }else if(st==="opened") foot='<span>已领取 '+amt+'</span><span class="pc-opened">已拆开</span>';
+    else if(st==="returned") foot='<span>红包已退回</span>';
+  }else{
+    if(st==="pending"){
+      if(isMe) foot='<span>待对方收款</span><button class="pc-btn ghost" onclick="event.stopPropagation();payUrge(\''+m.id+'\')">提醒收钱</button>';
+      else foot='<span>待你确认</span><span class="pc-btns"><button class="pc-btn ghost" onclick="event.stopPropagation();payReturn(\''+m.id+'\')">退回</button><button class="pc-btn" onclick="event.stopPropagation();payAccept(\''+m.id+'\')">确认收款</button></span>';
+    }else if(st==="received") foot='<span>'+(isMe?"TA 已收款":"已收款")+" "+amt+'</span><span class="pc-opened">✓</span>';
+    else if(st==="returned") foot='<span>'+(isMe?"TA 已退回":"已退回")+'</span>';
+  }
+  const stamp = done ? '<div class="pc-stamp">'+esc(payStatusText(m))+'</div>' : "";
+  return '<div class="paycard '+(rp?"rp":"tr")+(done?" paydone":"")+'">'+stamp+
+    '<div class="pc-top"><div class="pc-ic">'+(rp?"🧧":"💸")+'</div><div><div class="pc-tt">'+esc(title)+'</div><div class="pc-sub">'+esc(rp?(m.wish||"恭喜发财，大吉大利"):"零钱")+'</div></div></div>'+
+    '<div class="pc-amt">'+amt+'</div>'+
+    (rp?'':('<div class="pc-note">'+esc(m.note||"转账")+'</div>'))+
+    '<div class="pc-line"></div>'+
+    '<div class="pc-foot">'+foot+'</div></div>';
+}
+function showPayFx(amt, rp){
+  const old=document.getElementById("payFx"); if(old) old.remove();
+  const d=document.createElement("div"); d.id="payFx";
+  d.innerHTML='<div class="fxbox">'+(rp?"🧧":"💰")+'<b>+¥'+yuanFmt(amt)+'</b><span>'+(rp?"手气不错":"已收款")+'</span></div>';
+  document.body.appendChild(d);
+  setTimeout(()=>{ try{ d.remove(); }catch(e){} },1500);
+}
+function payAccept(id){
+  const m=payFindMessage(id); if(!m || m.status!=="pending") return;
+  if(m.type!=="transfer"){ payOpen(id); return; }
+  if(m.from==="her"){ payUrge(id); return; }
+  m.status="received"; S.settings.balance=Math.round((Number(S.settings.balance||0)+Number(m.amount||0))*100)/100;
+  billPush("transfer",m.amount,"in","收到TA的转账");
+  save(); closeSheet(); if(curRole) renderChat(true); refreshSettings&&refreshSettings();
+  toast("已收款 +¥"+yuanFmt(m.amount)); if(S.settings.sound) beep();
+}
+function payReturn(id){
+  const m=payFindMessage(id); if(!m || m.status!=="pending") return;
+  m.status="returned"; save(); if(curRole) renderChat(true);
+  toast(m.type==="redpacket"?"红包已退回":"转账已退回");
+}
+function payUrge(id){
+  const m=payFindMessage(id); if(!m || m.status!=="pending") return;
+  if(m.type==="transfer"){ m.status="received"; toast("TA 已收款"); }
+  else { m.status="opened"; toast("TA 拆开了红包"); }
+  save(); if(curRole) renderChat(true);
+}
+function payOpen(id){
+  const m=payFindMessage(id); if(!m || m.status!=="pending") return;
+  if(m.from==="her"){ payUrge(id); return; }
+  m.status="opened"; S.settings.balance=Math.round((Number(S.settings.balance||0)+Number(m.amount||0))*100)/100;
+  billPush("redpacket",m.amount,"in","拆开TA的红包");
+  save(); closeSheet(); if(curRole) renderChat(true); refreshSettings&&refreshSettings();
+  showPayFx(m.amount,true); if(S.settings.sound) beep();
+}
+function payQuickBtns(target){
+  return '<div style="display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px">'+
+    ["5.20","13.14","52.00","99.99","520"].map(v=>'<span class="gtag" onclick="document.getElementById(\''+target+'\').value=\''+v+'\'">¥'+v+'</span>').join("")+'</div>';
+}
+function openTransfer(){
+  if(S.view==="him"){ toast("他的视角不能发"); return; }
+  if(!curRole){ toast("先选个人"); return; }
+  openSheet('<h3>转账</h3>'+
+    '<div class="hint">零钱余额：<b>¥'+yuanFmt(S.settings.balance)+'</b>（本机模拟，不涉及真实支付）</div>'+
+    '<div style="font-size:12px;color:var(--sub);margin:8px 0 2px">金额</div>'+
+    '<input class="srch" id="trAmt" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="输入金额，比如 52.00" style="font-size:18px;font-weight:700;height:46px">'+
+    payQuickBtns("trAmt")+
+    '<div style="font-size:12px;color:var(--sub);margin:8px 0 2px">备注</div>'+
+    '<input class="srch" id="trNote" maxlength="40" placeholder="写句备注，可不填">'+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">取消</button>'+
+      '<button style="flex:1" onclick="doSendTransfer()">确认转账</button></div>');
+}
+function doSendTransfer(){
+  const amtEl=document.getElementById("trAmt"), noteEl=document.getElementById("trNote");
+  const raw=String((amtEl&&amtEl.value)||"").trim();
+  const amt=Math.round(Number(raw)*100)/100;
+  if(!raw || !/^\d+(\.\d{1,2})?$/.test(raw) || !(amt>0)){ toast("金额要大于 0，最多两位小数"); return; }
+  const bal=Number(S.settings.balance||0);
+  if(amt>bal){ toast("零钱不够，去「设置 → 零钱余额」充点"); return; }
+  const note=String((noteEl&&noteEl.value)||"").trim()||"转账";
+  S.settings.balance=Math.round((bal-amt)*100)/100;
+  billPush("transfer",amt,"out","转账给TA");
+  const th=threadOf(curRole);
+  th.push({id:uid(),from:"her",type:"transfer",amount:amt,note:note,status:"pending",ts:now(),delivered:"full",shown:"[转账 ¥"+yuanFmt(amt)+"]"});
+  S.lastActive=now(); save(); closeSheet(); renderChat(true); refreshSettings&&refreshSettings();
+  if(S.settings.sound) beep();
+  toast("已转账 ¥"+yuanFmt(amt));
+}
+function openRedPacket(){
+  if(S.view==="him"){ toast("他的视角不能发"); return; }
+  if(!curRole){ toast("先选个人"); return; }
+  openSheet('<h3>发红包</h3>'+
+    '<div class="hint">零钱余额：<b>¥'+yuanFmt(S.settings.balance)+'</b>（本机模拟，不涉及真实支付）</div>'+
+    '<div style="font-size:12px;color:var(--sub);margin:8px 0 2px">红包金额</div>'+
+    '<input class="srch" id="rpAmt" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="输入金额，比如 52.00" style="font-size:18px;font-weight:700;height:46px">'+
+    payQuickBtns("rpAmt")+
+    '<div style="font-size:12px;color:var(--sub);margin:8px 0 2px">祝福语</div>'+
+    '<input class="srch" id="rpWish" maxlength="40" placeholder="恭喜发财，大吉大利">'+
+    '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">取消</button>'+
+      '<button style="flex:1" onclick="doSendRedPacket()">塞进红包</button></div>');
+}
+function doSendRedPacket(){
+  const amtEl=document.getElementById("rpAmt"), wishEl=document.getElementById("rpWish");
+  const raw=String((amtEl&&amtEl.value)||"").trim();
+  const amt=Math.round(Number(raw)*100)/100;
+  if(!raw || !/^\d+(\.\d{1,2})?$/.test(raw) || !(amt>0)){ toast("金额要大于 0，最多两位小数"); return; }
+  const bal=Number(S.settings.balance||0);
+  if(amt>bal){ toast("零钱不够，去「设置 → 零钱余额」充点"); return; }
+  const wish=String((wishEl&&wishEl.value)||"").trim()||"恭喜发财，大吉大利";
+  S.settings.balance=Math.round((bal-amt)*100)/100;
+  billPush("redpacket",amt,"out","发红包给TA");
+  const th=threadOf(curRole);
+  th.push({id:uid(),from:"her",type:"redpacket",amount:amt,wish:wish,status:"pending",ts:now(),delivered:"full",shown:"[红包 ¥"+yuanFmt(amt)+"]"});
+  S.lastActive=now(); save(); closeSheet(); renderChat(true); refreshSettings&&refreshSettings();
+  if(S.settings.sound) beep();
+  toast("红包已发出 ¥"+yuanFmt(amt));
+}
+function openWallet(){
+  const b=Number(S.settings.balance||0);
+  const bills=(S.bills||[]).slice(0,20).map(x=>{
+    const t=new Date((x.ts||0)*1000), hm2=String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+    return '<div class="billrow"><div>'+esc(x.label||(x.type==="redpacket"?"红包":"转账"))+'<small>'+hm2+'</small></div>'+
+      '<b style="color:'+(x.dir==="in"?"#e05a7e":"var(--txt)")+'">'+(x.dir==="in"?"+":"-")+'¥'+yuanFmt(x.amt)+'</b></div>';
+  }).join("");
+  openSheet('<h3>零钱余额</h3>'+
+    '<div class="walletbox"><div class="wl">当前余额（模拟零钱）</div><div class="wb">¥'+yuanFmt(b)+'</div></div>'+
+    '<div class="hint">只是自己发着玩的模拟金额，不涉及真实支付、不能提现。</div>'+
+    '<div class="gwrap" style="margin-top:8px"><div class="grouprow">'+
+      '<div class="gtag" onclick="walletRecharge(100)">充 ¥100</div>'+
+      '<div class="gtag" onclick="walletRecharge(520)">充 ¥520</div>'+
+      '<div class="gtag" onclick="walletRecharge(1314)">充 ¥1314</div>'+
+    '</div></div>'+
+    '<div class="secttl" style="margin-top:12px">最近记录</div>'+
+    (bills || '<div class="empty" style="padding:12px 0">还没有转账或红包记录</div>')+
+    '<div class="inputline"><button style="flex:1" onclick="closeSheet()">关闭</button></div>');
+}
+function walletRecharge(n){
+  n=Number(n)||0; if(n<=0) return;
+  S.settings.balance=Math.round((Number(S.settings.balance||0)+n)*100)/100;
+  billPush("recharge",n,"in","充值零钱");
+  save(); refreshSettings&&refreshSettings(); openWallet(); toast("充好了 +¥"+yuanFmt(n));
+}
 function pushHisOnce(rid, first){
   const all=hisPool(rid);
   const th=threadOf(rid);
@@ -3611,6 +3819,8 @@ function openMore(){
   openSheet('<h3>更多</h3>'+
     '<div class="mgrid">'+ cardCell +
       '<div class="mcell" onclick="closeSheet();openPatPicker(\'mine\')"><span style="font-size:22px;line-height:1">👋</span><span>拍一拍</span></div>'+
+      '<div class="mcell" onclick="closeSheet();openTransfer()"><span style="font-size:22px;line-height:1">💸</span><span>转账</span></div>'+
+      '<div class="mcell" onclick="closeSheet();openRedPacket()"><span style="font-size:22px;line-height:1">🧧</span><span>红包</span></div>'+
       '<div class="mcell" onclick="closeSheet();openChoice()">'+ic("choice",22)+'<span>抉择</span></div>'+
       '<div class="mcell" onclick="closeSheet();openCallMenu()">'+ic("phone",22)+'<span>通话</span></div>'+
     '</div>');
@@ -4490,7 +4700,7 @@ function applyBubbleLibCss(){
       });
     });
     return out;
-  }).filter(Boolean).join("") + "\n#msglist .row .bubble:not(.lost):not(.timeout), #msglist .row .bubble:not(.lost):not(.timeout) *{color:#000000 !important}\n";
+  }).filter(Boolean).join("") + "\n#msglist .row .bubble:not(.lost):not(.timeout):not(.paybub), #msglist .row .bubble:not(.lost):not(.timeout):not(.paybub) *{color:#000000 !important}\n";
 }
 function refreshBubAttr(){
   const m=document.getElementById("msglist");
@@ -4584,7 +4794,7 @@ function applySkin(){
   const id=st.bubbleSkin||"fxzk";
   if(id==="lib") el.textContent=(SKINS.fxzk||{}).css||"";
   else el.textContent = (id==="custom") ? (st.customBubbleCss||"") : ((SKINS[id]||SKINS.fxzk).css);
-  el.textContent += "\n#msglist .row .bubble:not(.lost):not(.timeout), #msglist .row .bubble:not(.lost):not(.timeout) *{color:#000000 !important}";
+  el.textContent += "\n#msglist .row .bubble:not(.lost):not(.timeout):not(.paybub), #msglist .row .bubble:not(.lost):not(.timeout):not(.paybub) *{color:#000000 !important}";
 }
 function applyLook(){
   const st=S.settings||{}, b=document.body;
@@ -4736,7 +4946,9 @@ function renderOne(m){
 
   let body="", bubbleCls="";
 
-  if(m.type==="voice"){
+  if(m.type==="transfer" || m.type==="redpacket"){
+    body = payCardHtml(m); bubbleCls = " paybub";
+  } else if(m.type==="voice"){
     body = voiceBubbleHtml(m);
   } else if(S.view==="her"){
     // 梦女视角：只看到自己说了什么
@@ -9066,6 +9278,7 @@ function setMode(m){
   toast(S.settings.mode==="normal"?"已切到正常模式":"已切到反向字卡模式");
 }
 function refreshSettings(){
+  const ws=document.getElementById("walletStat"); if(ws) ws.textContent="¥"+yuanFmt(S.settings.balance)+" · 模拟零钱";
   const ms=document.getElementById("modeStat");
   if(ms) ms.textContent = (S.settings.mode==="normal") ? "正常模式" : "反向字卡模式";
   const n=(S.imgs||[]).length, d=imgDup();
