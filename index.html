@@ -1175,6 +1175,17 @@ body.dual-on .dual-view{display:flex}
 .mr-qdel{border:0;background:transparent;color:var(--sub);font-size:17px;padding:4px 6px;cursor:pointer}
 .mr-qitem .qplay{width:32px;height:32px;border-radius:50%;border:0;background:var(--pri-soft);color:var(--pri);font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .mr-empty-q{font-size:12px;color:var(--sub);text-align:center;padding:12px 0}
+
+/* ---------- 音乐浮窗 ---------- */
+.mm-float{display:none;position:fixed;right:10px;bottom:78px;z-index:9000;width:238px;max-width:calc(100vw - 24px);box-sizing:border-box;align-items:center;gap:8px;padding:8px 9px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--glassline);box-shadow:0 12px 30px rgba(20,24,30,.2), var(--glass-hi);backdrop-filter:var(--glass2);-webkit-backdrop-filter:var(--glass2);color:var(--txt);cursor:pointer;user-select:none;touch-action:none}
+.mm-float.show{display:flex}
+.mmf-cover{width:38px;height:38px;flex:0 0 38px;border-radius:50%;overflow:hidden;background:var(--pri-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.mmf-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mmf-info{flex:1;min-width:0}
+.mmf-title{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmf-artist{font-size:10.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmf-btn{border:0;background:var(--pri-soft);color:var(--pri);width:28px;height:28px;flex:0 0 28px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mmf-x{border:0;background:transparent;color:var(--sub);font-size:12px;padding:2px;cursor:pointer;flex:0 0 auto}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1320,8 +1331,8 @@ body.dual-on .dual-view{display:flex}
     </div>
     <div class="mm-room-body">
       <div class="mr-pair">
-        <div class="mr-av" id="mr-av-me">我</div>
-        <div class="mr-av" id="mr-av-ta">TA</div>
+        <div class="mr-av" id="mr-av-me" onclick="mmPickAvatar('me')" title="点一下换头像">我</div>
+        <div class="mr-av" id="mr-av-ta" onclick="mmPickAvatar('ta')" title="点一下换头像">TA</div>
       </div>
       <div class="mr-names"><b id="mr-name-me">我</b> · <b id="mr-name-ta">TA</b></div>
       <div class="mr-dist" id="mr-dist">一起听了</div>
@@ -1439,6 +1450,14 @@ body.dual-on .dual-view{display:flex}
   </div>
 
   <audio id="kaAudio" loop muted playsinline webkit-playsinline preload="auto" style="display:none"></audio>
+  <div class="mm-float" id="mm-float" onclick="mmFloatOpen()">
+    <div class="mmf-cover" id="mmf-cover">♪</div>
+    <div class="mmf-info"><div class="mmf-title" id="mmf-title">—</div><div class="mmf-artist" id="mmf-artist"></div></div>
+    <button class="mmf-btn" onclick="event.stopPropagation();mmFloatToggle()" id="mmf-play" aria-label="播放暂停">▶</button>
+    <button class="mmf-btn" onclick="event.stopPropagation();mmFloatNext()" aria-label="下一首">⏭</button>
+    <button class="mmf-x" onclick="event.stopPropagation();mmFloatClose()" aria-label="关闭浮窗">✕</button>
+  </div>
+
   <div class="tabbar" id="tabbar">
     <div class="tab active" data-tab="home" onclick="switchTab('home')"><div class="ti" data-ic="home" data-ic-size="22"></div>首页</div>
     <div class="tab" data-tab="more" onclick="switchTab('more')"><div class="ti" data-ic="grid" data-ic-size="22"></div>其他</div>
@@ -8815,7 +8834,7 @@ function bindSplash(){
     cookie:"", profile:null, playlists:[], recent:[], listenSec:0,
     audio:null, track:null, qrKey:"", qrTimer:null, qrSeq:0,
     _shownPls:[], _tracks:[], roomMsgs:[], queue:[], queueIdx:-1,
-    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false, mode:"order", bio:"", _localSeq:0, avatar:""
+    myFavs:[], taFavs:[], _searchRes:[], _addBatch:false, mode:"order", bio:"", _localSeq:0, avatar:"", taAvatar:"", _avatarTarget:"me", _floatClosed:""
   };
   function mmLoad(){
     try{
@@ -8829,10 +8848,11 @@ function bindSplash(){
       MM.taFavs=Array.isArray(j.taFavs)?j.taFavs:[];
       MM.mode=j.mode||"order"; MM.bio=typeof j.bio==="string"?j.bio:"";
       MM.avatar=typeof j.avatar==="string"?j.avatar:"";
+      MM.taAvatar=typeof j.taAvatar==="string"?j.taAvatar:"";
     }catch(e){}
   }
   function mmSave(){
-    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs,mode:MM.mode,bio:MM.bio,avatar:MM.avatar})); }catch(e){}
+    try{ localStorage.setItem("mirrorMusicV1",JSON.stringify({cookie:MM.cookie,profile:MM.profile,playlists:MM.playlists,recent:MM.recent,listenSec:MM.listenSec,roomMsgs:MM.roomMsgs.slice(-80),myFavs:MM.myFavs,taFavs:MM.taFavs,mode:MM.mode,bio:MM.bio,avatar:MM.avatar,taAvatar:MM.taAvatar})); }catch(e){}
   }
   function mmCoverUrl(u){
     u=String(u||"").trim();
@@ -8976,7 +8996,7 @@ function bindSplash(){
     var lt=document.getElementById("mm-listen-av-ta"); if(lt) lt.textContent=ta.slice(0,1);
     var ls=document.getElementById("mm-listen-sub"); if(ls) ls.textContent="和 "+ta+" 进入同一个房间，一起听歌聊天";
     var am=document.getElementById("mr-av-me"); if(am){ am.textContent=me.slice(0,1); am.style.backgroundImage=""; var av=MM.avatar||mmCoverUrl((MM.profile||{}).avatarUrl||(MM.profile||{}).avatar||""); if(av){ am.style.backgroundImage="url(\""+av+"\")"; am.textContent=""; } }
-    var at=document.getElementById("mr-av-ta"); if(at) at.textContent=ta.slice(0,1);
+    var at=document.getElementById("mr-av-ta"); if(at){ at.textContent=ta.slice(0,1); at.style.backgroundImage=""; if(MM.taAvatar){ at.style.backgroundImage="url(\""+MM.taAvatar+"\")"; at.textContent=""; } }
     var md=document.getElementById("mr-dist"); if(md) md.textContent="一起听了";
     var mt=document.getElementById("mr-title"), ma=document.getElementById("mr-artist"), mc=document.getElementById("mr-disc"), mi=document.getElementById("mr-idx");
     if(MM.track){
@@ -9049,7 +9069,7 @@ function bindSplash(){
     if(title) title.textContent=MM.track.title||"未知歌曲";
     if(art) art.textContent=MM.track.artist||"未知歌手";
     if(cov){ var cv=mmCoverUrl(MM.track.cover); cov.innerHTML=cv?('<img src="'+esc(cv)+'" alt="">'):"♪"; }
-    mmUpdateRoomPeople(); mmUpdateProgress();
+    mmUpdateRoomPeople(); mmUpdateProgress(); mmFloatSync();
   }
   function mmSyncPlayBtn(){
     var b=document.getElementById("mm-play-btn"); if(!b) return;
@@ -9208,7 +9228,8 @@ function bindSplash(){
     MM.queue=(MM.recent||[]).slice(); MM.queueIdx=i;
     mmCloseTracks(); mmPlayTrack(tr);
   };
-  window.mmPickAvatar=function(){
+  window.mmPickAvatar=function(target){
+    MM._avatarTarget=(target==="ta")?"ta":"me";
     var inp=document.getElementById("mm-avatar-file"); if(inp){ inp.value=""; inp.click(); }
   };
   window.mmAvatarChosen=function(input){
@@ -9221,8 +9242,9 @@ function bindSplash(){
         var cv=document.createElement("canvas");
         cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
         cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-        MM.avatar=cv.toDataURL("image/jpeg",.82);
-        mmSave(); renderMirrorMusic();
+        var data=cv.toDataURL("image/jpeg",.82);
+        if(MM._avatarTarget==="ta"){ MM.taAvatar=data; } else { MM.avatar=data; }
+        mmSave(); renderMirrorMusic(); try{ mmUpdateRoomPeople(); }catch(e){}
         try{ toast("头像已经换好啦"); }catch(e){}
       };
       img.onerror=function(){ try{toast("这张图读不了，换一张试试")}catch(e){} };
@@ -9502,6 +9524,53 @@ function bindSplash(){
       else if(st){ st.style.color="var(--sub)"; st.textContent="没有新增（可能已在歌单里，或链接无效）"; }
     });
   };
+  /* ---------- 音乐浮窗 ---------- */
+  function mmInMusicView(){
+    var a=document.getElementById("v-music"), b=document.getElementById("v-music-room");
+    return !!(a&&a.classList.contains("active"))||!!(b&&b.classList.contains("active"));
+  }
+  function mmFloatSync(){
+    var el=document.getElementById("mm-float"); if(!el) return;
+    var tr=MM.track;
+    var show=!!(tr && MM.audio && MM.audio.src && MM.audio.src!=="about:blank" && MM._floatClosed!==String(tr.id) && !mmInMusicView());
+    el.classList.toggle("show",show);
+    if(!show) return;
+    var cv=mmCoverUrl(tr.cover), c=document.getElementById("mmf-cover");
+    if(c) c.innerHTML=cv?('<img src="'+esc(cv)+'" alt="">'):"♪";
+    var t=document.getElementById("mmf-title"); if(t) t.textContent=tr.title||"未知歌曲";
+    var ar=document.getElementById("mmf-artist"); if(ar) ar.textContent=tr.artist||"";
+    var b=document.getElementById("mmf-play"); if(b){ var playing=MM.audio&&!MM.audio.paused&&!MM.audio.ended; b.textContent=playing?"⏸":"▶"; }
+  }
+  window.mmFloatOpen=function(){
+    var r=document.getElementById("v-music-room"); if(r){ r.classList.add("active"); r.scrollTop=0; }
+    closeMirrorMusic(); try{ openMusicRoom(); }catch(e){}
+    mmFloatSync();
+  };
+  window.mmFloatToggle=function(){ mmTogglePlay(); setTimeout(mmFloatSync,120); };
+  window.mmFloatNext=function(){ mmNext(); setTimeout(mmFloatSync,300); };
+  window.mmFloatClose=function(){
+    if(MM.track) MM._floatClosed=String(MM.track.id);
+    var el=document.getElementById("mm-float"); if(el) el.classList.remove("show");
+  };
+  // 浮窗拖动
+  (function(){
+    var el=document.getElementById("mm-float"), sx=0, sy=0, ox=0, oy=0, drag=false;
+    if(!el) return;
+    el.addEventListener("pointerdown",function(e){
+      if(e.target.closest&&e.target.closest("button")) return;
+      drag=true; sx=e.clientX; sy=e.clientY; var r=el.getBoundingClientRect(); ox=r.left; oy=r.top;
+      try{ el.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    el.addEventListener("pointermove",function(e){
+      if(!drag) return;
+      var nx=Math.max(4,Math.min(window.innerWidth-el.offsetWidth-4,ox+e.clientX-sx));
+      var ny=Math.max(4,Math.min(window.innerHeight-el.offsetHeight-4,oy+e.clientY-sy));
+      el.style.left=nx+"px"; el.style.top=ny+"px"; el.style.right="auto"; el.style.bottom="auto";
+    });
+    el.addEventListener("pointerup",function(){ drag=false; });
+    el.addEventListener("pointercancel",function(){ drag=false; });
+  })();
+  setInterval(function(){ try{ mmFloatSync(); }catch(e){} }, 900);
   mmLoad();
 
   boot();
