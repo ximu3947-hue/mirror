@@ -3382,20 +3382,26 @@ function patPanel(){
       '<div class="addbtncol"><button class="addbtn paste" onclick="pasteToPatBatch()">粘贴</button>'+
       '<button class="addbtn" onclick="batchAddPat()">添加</button></div></div>')+
     '<div class="cntrow"><span>共 <b>'+a.length+'</b> 张拍一拍字卡</span><span>'+
-      (ro?'':'<span class="lnk" onclick="importPatJsonFile()">导入 JSON</span>')+'</span></div>'+
+      (ro?'':'<span class="lnk" onclick="importPatJsonFile()">导入 JSON / TXT</span>')+'</span></div>'+
     '<div>'+list+'</div>';
 }
 function importPatJsonFile(){
   if(himRO()) return;
   const inp=document.createElement("input");
-  inp.type="file"; inp.accept=".json,application/json,text/plain,.txt";
+  inp.type="file"; inp.accept=".json,.txt,application/json,text/plain";
   inp.onchange=()=>{
     const f=inp.files[0]; if(!f) return;
     const rd=new FileReader();
     rd.onload=()=>{
-      let obj=null;
-      try{ obj=JSON.parse(rd.result); }catch(e){ toast("不是有效的 JSON 文件"); return; }
-      const cards=extractCards(obj);
+      const raw=String(rd.result||"").replace(/^\uFEFF/,"");
+      let cards=[];
+      try{
+        const obj=JSON.parse(raw);
+        cards=extractCards(obj);
+      }catch(e){
+        // TXT：一行一条拍一拍（空行自动忽略，行首序号/符号会去掉）
+        cards=raw.split(/\r?\n/).map(x=>String(x||"").replace(/^\s*(\d+[.、)）]|[-*•·])\s*/,"").trim()).filter(Boolean).map(t=>({g:"通用",t:t}));
+      }
       if(!cards.length){ toast("这个文件里没读到拍一拍字卡"); return; }
       const arr=patCardsArr(), have=new Set(arr.map(c=>c.t));
       let add=0, skip=0;
