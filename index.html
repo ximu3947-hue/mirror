@@ -282,6 +282,9 @@ body.mode-normal .viewpill,
   border:1.5px dashed rgba(130,140,155,.45);background:rgba(255,255,255,.28);color:var(--sub)}
 .epcell.img.add span{font-size:20px;font-weight:300;line-height:1}
 .epcell.img.add i{font-size:9px;font-style:normal}
+.epkao{display:flex;flex-wrap:wrap;gap:7px;padding:6px 2px;align-content:flex-start}
+.epkao .k{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 9px;border-radius:11px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);font-size:13px;line-height:1.2;cursor:pointer;white-space:nowrap;color:var(--txt)}
+.epkao .k:active{background:var(--pri-soft);transform:scale(.94)}
 .ephint{text-align:center;font-size:11px;color:var(--sub);padding:10px 0 4px}
 .cardbtn.on{border-color:var(--pri);background:var(--pri-soft)}
 .cardbtn.on svg{opacity:1;color:var(--pri)}
@@ -1874,6 +1877,7 @@ const DB_NAME="fxzk_db", DB_STORE="kv", DB_KEY="state";
 const SEED_TEXTS = new Set(CARD_SEED.map(c=>c[1]));
 /* 主题色板：全部调鲜亮，旧值自动映射过来 */
 const THEME_COLORS=["#6B7482","#6AA6FF","#AC8BF7","#F98CB4","#4FD2AF","#FFB75E","#FF8489","#5FC8EA"];
+const KAO_DEFAULT=["(＾▽＾)","(｡･ω･｡)","(≧∇≦)/","(；´д｀)","(*/ω＼*)","(｀・ω・´)","(づ￣ 3￣)づ","(つ´ω`)つ","(๑•̀ㅂ•́)و✧","(ง •̀_•́)ง","(´；ω；`)","(ノД`)・゜・。","ヽ(✿ﾟ▽ﾟ)ノ","(｡•́︿•̀｡)","(≧ω≦)","(๑´ㅂ`๑)","(´∀｀)","(・ω・)"];
 const THEME_OLD={"#3F444C":"#6B7482","#5A6270":"#6B7482","#6E8CB8":"#6AA6FF","#4C8DF6":"#6AA6FF","#8E88A3":"#AC8BF7","#9B7BF0":"#AC8BF7","#8F6BE8":"#AC8BF7","#C58AA0":"#F98CB4","#F0689C":"#F98CB4","#7FAF9E":"#4FD2AF","#22C3A0":"#4FD2AF","#B08B6E":"#FFB75E","#F2A03D":"#FFB75E","#F0645F":"#FF8489","#6F8E9E":"#5FC8EA","#3FB6D8":"#5FC8EA"};
 let S;
 
@@ -1924,6 +1928,8 @@ function normalize(o){
   if(!o) return null;
   o.cards = o.cards || [];
   if(!Array.isArray(o.patCards)) o.patCards = [];
+  if(!Array.isArray(o.patMyCards)) o.patMyCards = [];
+  if(!Array.isArray(o.kaoCards)) o.kaoCards = KAO_DEFAULT.map(t=>({id:uid(),t:t}));
   // 一次性清掉早期内置的示例字卡，用户自己写的一条不动
   if(!o.seedCleared){
     o.cards = o.cards.filter(c=>!SEED_TEXTS.has(c.t));
@@ -2061,7 +2067,9 @@ function blankState(){
     view:"her",
     roles: ROLE_SEED.map(r=>({...r})),
     cards: [],                 // 字卡完全由用户自己填，不预置
-    patCards: [],              // 拍一拍字卡：他拍你时弹出来让你挑
+    patCards: [],              // 梦角的拍一拍字卡：他拍你时弹出来让你挑
+    patMyCards: [],            // 我的拍一拍字卡：我拍他时弹出来让你挑
+    kaoCards: KAO_DEFAULT.map(t=>({id:uid(),t:t})), // 颜文字库
     threads: {},
     bubbles: [],               // 气泡库：用户自己粘进来的 CSS
     choiceHistory: [],
@@ -2842,9 +2850,9 @@ function readNoRange(){
 }
 function readNoChance(){ const r=readNoRange(); return (r.lo+Math.random()*(r.hi-r.lo))/100; }
 /* 照渡念的拍一拍：插一条居中的浅字条，不淡出、留在聊天里 */
-function patLine(rid, text){
+function patLine(rid, text, from){
   const th=threadOf(rid);
-  th.push({id:uid(),from:"him",type:"pat",text:text,ts:now(),delivered:"full",shown:text});
+  th.push({id:uid(),from:(from==="her"?"her":"him"),type:"pat",text:text,ts:now(),delivered:"full",shown:text});
   save();
   if(curRole===rid) renderChat(true);
 }
@@ -3325,7 +3333,7 @@ function maybeHisAfter(rid){
   if(!rid||rid!==curRole) return;
   // 拍一拍：没什么好说的
   if(Math.random()<0.12){
-    setTimeout(()=>{ try{ patLine(rid,"他拍了拍你："+patRandText()); }catch(e){} }, 500+Math.random()*800);
+    setTimeout(()=>{ try{ patLine(rid,"他拍了拍你："+patRandText("him")); }catch(e){} }, 500+Math.random()*800);
   }
   // 随机截图发聊天 / 朋友圈
   if(Math.random()<0.14){
@@ -3333,60 +3341,90 @@ function maybeHisAfter(rid){
   }
 }
 function mjManualShot(){ mjShot(curRole,"chat"); }
-function mjManualPat(){ if(!curRole) return; openPatPicker(); }
-/* ---------- 拍一拍字卡：拍的时候弹出来挑一张 ---------- */
-function patCardsArr(){ if(!Array.isArray(S.patCards)) S.patCards=[]; return S.patCards; }
+function mjManualPat(){ if(!curRole) return; openPatPicker("him"); }
+/* ---------- 拍一拍字卡：分「我的拍一拍」和「梦角的拍一拍」，拍的时候弹出来挑一张 ---------- */
+function patCardsArr(side){
+  if(side==="mine"){ if(!Array.isArray(S.patMyCards)) S.patMyCards=[]; return S.patMyCards; }
+  if(!Array.isArray(S.patCards)) S.patCards=[]; return S.patCards;
+}
 function patCleanText(t){
   t=String(t||"").trim();
-  t=t.replace(/^他?拍了拍(你|我)?[：:]\s*/,"").trim();
+  t=t.replace(/^(你|他)?拍了拍(你|我|他|她)?[：:]\s*/,"").trim();
   return t;
 }
-function patRandText(){
-  const a=patCardsArr().filter(c=>c && c.t);
-  return a.length ? a[Math.floor(Math.random()*a.length)].t : "没什么好说的";
+function patDefaultText(side){ return side==="mine" ? "拍了拍他" : "没什么好说的"; }
+function patRoleName(){ const r=(S.roles||[]).find(x=>x.id===curRole); return (r&&r.name)||"他"; }
+function patRandText(side){
+  const a=patCardsArr(side).filter(c=>c && c.t);
+  return a.length ? a[Math.floor(Math.random()*a.length)].t : patDefaultText(side);
 }
-function openPatPicker(){
+let patPickSide="mine";
+function openPatPicker(side){
   if(!curRole) return;
-  const a=patCardsArr();
-  const list=(a.length?a:[{t:"没什么好说的",_d:1}]).map(c=>{
+  patPickSide=(side==="him"?"him":"mine");
+  renderPatPicker();
+}
+function renderPatPicker(){
+  if(!curRole) return;
+  const side=patPickSide, mine=side==="mine";
+  const a=patCardsArr(side);
+  const prefix=mine ? ("你拍了拍"+patRoleName()+"：") : "他拍了拍你：";
+  const def=patDefaultText(side);
+  const list=(a.length?a:[{t:def,_d:1}]).map(c=>{
     const tx=c.t;
-    return '<div class="opt" onclick="sendPatCard(\''+jsq(tx)+'\')">👋 他拍了拍你：'+esc(tx)+'<span>选这个</span></div>';
+    return '<div class="opt" onclick="sendPatCard(\''+jsq(tx)+'\',\''+side+'\')">👋 '+esc(prefix+tx)+'<span>选这个</span></div>';
   }).join("");
-  openSheet('<h3>挑一张拍一拍</h3>'+
-    '<div class="hint">点哪一张，他就在聊天里拍你哪一句。</div>'+
-    (a.length?'':'<div class="hint">拍一拍字卡库还是空的，先用默认的「没什么好说的」；去「我的 → 字卡管理 → 拍一拍」加自己的。</div>')+
+  openSheet('<h3>拍一拍</h3>'+
+    '<div class="gwrap" style="margin-bottom:4px"><div class="grouprow">'+
+      '<div class="gtag '+(mine?"on":"")+'" onclick="patPickSide=\'mine\';renderPatPicker()">我的拍一拍</div>'+
+      '<div class="gtag '+(!mine?"on":"")+'" onclick="patPickSide=\'him\';renderPatPicker()">梦角的拍一拍</div>'+
+    '</div></div>'+
+    '<div class="hint">'+(mine?"点哪一张，就是你拍了拍他哪一句。":"点哪一张，就是他在聊天里拍你哪一句。")+'</div>'+
+    (a.length?'':('<div class="hint">'+(mine?"我的拍一拍":"梦角的拍一拍")+'字卡库还是空的，先用默认的「'+esc(def)+'」；去「我的 → 字卡管理 → 拍一拍」加自己的。</div>'))+
     '<div style="margin-top:6px">'+list+'</div>'+
     '<div class="inputline"><button class="btn2" style="flex:1" onclick="closeSheet()">取消</button>'+
       '<button style="flex:1;background:#6E7680" onclick="closeSheet();switchTab(\'mine\');manageTab=\'pat\';openCardManage()">管理拍一拍字卡</button></div>');
 }
-function sendPatCard(t){
+function sendPatCard(t, side){
   if(!curRole) return;
-  t=patCleanText(t)||"没什么好说的";
+  side=(side==="him"?"him":"mine");
+  t=patCleanText(t)||patDefaultText(side);
   closeSheet();
-  patLine(curRole,"他拍了拍你："+t);
-  toast("他拍了拍你");
+  if(side==="mine"){
+    patLine(curRole,"你拍了拍"+patRoleName()+"："+t,"her");
+    toast("你拍了拍"+patRoleName());
+  }else{
+    patLine(curRole,"他拍了拍你："+t,"him");
+    toast("他拍了拍你");
+  }
 }
 function patPanel(){
-  const a=patCardsArr();
   const ro=himROonly();
-  const list=a.length ? a.map((c,i)=>
-    '<div class="wcrow"><div class="wcinfo"><div class="wctx">'+esc(c.t)+'</div></div>'+
-    (ro?'':'<div class="wcops">'+
-      '<span class="wcop del" onclick="delPatCard(\''+c.id+'\')">'+ic("close",17)+'</span>'+
-    '</div>')+'</div>'
-  ).join("") : '<div class="empty">还没有拍一拍字卡<br>上面写几句，比如「拍了拍你的头」</div>';
+  const block=(side,title,desc,ph)=>{
+    const a=patCardsArr(side);
+    const list=a.length ? a.map(c=>
+      '<div class="wcrow"><div class="wcinfo"><div class="wctx">'+esc(c.t)+'</div></div>'+
+      (ro?'':'<div class="wcops">'+
+        '<span class="wcop del" onclick="delPatCard(\''+side+'\',\''+c.id+'\')">'+ic("close",17)+'</span>'+
+      '</div>')+'</div>'
+    ).join("") : '<div class="empty" style="padding:12px 0">还没有'+title+'字卡<br>上面写几句试试</div>';
+    return '<div class="secttl">'+title+' <span class="secsub">'+desc+'</span></div>'+
+      (ro?'<div class="hint">梦角视角只看，不能加、不能删。</div>':
+        '<div class="addrow"><textarea class="ta2" id="batchPat_'+side+'" placeholder="'+ph+'"></textarea>'+
+        '<div class="addbtncol"><button class="addbtn paste" onclick="pastePatBatch(\''+side+'\')">粘贴</button>'+
+        '<button class="addbtn" onclick="batchAddPat(\''+side+'\')">添加</button></div></div>')+
+      '<div class="cntrow"><span>共 <b>'+a.length+'</b> 张</span><span>'+
+        (ro?'':'<span class="lnk" onclick="importPatFile(\''+side+'\')">导入 JSON / TXT</span>')+'</span></div>'+
+      '<div>'+list+'</div>';
+  };
   return '<h3>字卡管理</h3>'+manageTabs()+
-    '<div class="hint">拍一拍字卡：每次点「让他拍一拍你」，会弹出这些卡片让你挑一张；空着就用默认的「没什么好说的」。</div>'+
-    (ro?'<div class="hint">梦角视角只看，不能加、不能删。</div>':
-      '<div class="addrow"><textarea class="ta2" id="batchPatCards" placeholder="每行一张拍一拍，比如：\n拍了拍你的头\n戳了戳你的脸\n递给你一杯奶茶"></textarea>'+
-      '<div class="addbtncol"><button class="addbtn paste" onclick="pasteToPatBatch()">粘贴</button>'+
-      '<button class="addbtn" onclick="batchAddPat()">添加</button></div></div>')+
-    '<div class="cntrow"><span>共 <b>'+a.length+'</b> 张拍一拍字卡</span><span>'+
-      (ro?'':'<span class="lnk" onclick="importPatJsonFile()">导入 JSON / TXT</span>')+'</span></div>'+
-    '<div>'+list+'</div>';
+    '<div class="hint">拍一拍字卡分两套：聊天「更多 → 拍一拍」时挑我的拍一拍；点「让他拍一拍你」时挑梦角的拍一拍。</div>'+
+    block("mine","我的拍一拍","我拍他时用","每行一张，比如：\n拍了拍他的头\n戳了戳他的脸")+
+    block("him","梦角的拍一拍","他拍我时用","每行一张，比如：\n拍了拍你的头\n递给你一杯奶茶");
 }
-function importPatJsonFile(){
+function importPatFile(side){
   if(himRO()) return;
+  const mine=side==="mine", arrSide=mine?"mine":"him";
   const inp=document.createElement("input");
   inp.type="file"; inp.accept=".json,.txt,application/json,text/plain";
   inp.onchange=()=>{
@@ -3395,15 +3433,12 @@ function importPatJsonFile(){
     rd.onload=()=>{
       const raw=String(rd.result||"").replace(/^\uFEFF/,"");
       let cards=[];
-      try{
-        const obj=JSON.parse(raw);
-        cards=extractCards(obj);
-      }catch(e){
-        // TXT：一行一条拍一拍（空行自动忽略，行首序号/符号会去掉）
+      try{ cards=extractCards(JSON.parse(raw)); }
+      catch(e){
         cards=raw.split(/\r?\n/).map(x=>String(x||"").replace(/^\s*(\d+[.、)）]|[-*•·])\s*/,"").trim()).filter(Boolean).map(t=>({g:"通用",t:t}));
       }
       if(!cards.length){ toast("这个文件里没读到拍一拍字卡"); return; }
-      const arr=patCardsArr(), have=new Set(arr.map(c=>c.t));
+      const arr=patCardsArr(arrSide), have=new Set(arr.map(c=>c.t));
       let add=0, skip=0;
       cards.forEach(c=>{
         const t=patCleanText(c.t); if(!t){ return; }
@@ -3417,17 +3452,18 @@ function importPatJsonFile(){
   };
   inp.click();
 }
-function pasteToPatBatch(){
-  const ta=document.getElementById("batchPatCards"); if(!ta) return;
+function pastePatBatch(side){
+  const ta=document.getElementById("batchPat_"+side); if(!ta) return;
   navigator.clipboard.readText().then(t=>{ ta.value=String(t||"").trim(); ta.focus(); toast("粘进来了，点添加"); })
   .catch(()=>{ ta.focus(); toast("系统不让读剪贴板，长按框里手动粘贴"); });
 }
-function batchAddPat(){
+function batchAddPat(side){
   if(himRO()) return;
-  const ta=document.getElementById("batchPatCards"); if(!ta) return;
+  side=(side==="mine"?"mine":"him");
+  const ta=document.getElementById("batchPat_"+side); if(!ta) return;
   const raw=(ta.value||"").trim();
   if(!raw){ toast("先写几句拍一拍"); return; }
-  const arr=patCardsArr(), have=new Set(arr.map(c=>c.t));
+  const arr=patCardsArr(side), have=new Set(arr.map(c=>c.t));
   let n=0, skip=0;
   raw.split(/\r?\n/).map(patCleanText).filter(Boolean).forEach(t=>{
     if(have.has(t)){ skip++; return; }
@@ -3436,9 +3472,84 @@ function batchAddPat(){
   save(); openCardManage();
   toast(n?("加了 "+n+" 张拍一拍字卡"+(skip?"，跳过重复 "+skip:"")):(skip?"这些都已经有了":"内容不能空"));
 }
-function delPatCard(id){
+function delPatCard(side,id){
   if(himRO()) return;
-  const arr=patCardsArr(), i=arr.findIndex(c=>c.id===id);
+  const arr=patCardsArr(side==="mine"?"mine":"him"), i=arr.findIndex(c=>c.id===id);
+  if(i>-1) arr.splice(i,1);
+  save(); openCardManage(); toast("删掉了");
+}
+
+/* ---------- 颜文字库（字卡管理 · 颜文字；底部 Emoji 面板里单独一栏） ---------- */
+function kaoArr(){ if(!Array.isArray(S.kaoCards)) S.kaoCards=[]; return S.kaoCards; }
+function kaoPanel(){
+  const a=kaoArr(), ro=himROonly();
+  const list=a.length ? a.map(c=>
+    '<div class="wcrow"><div class="wcinfo"><div class="wctx">'+esc(c.t)+'</div></div>'+
+    (ro?'':'<div class="wcops">'+
+      '<span class="wcop del" onclick="delKaoCard(\''+c.id+'\')">'+ic("close",17)+'</span>'+
+    '</div>')+'</div>'
+  ).join("") : '<div class="empty">还没有颜文字<br>上面写几个，比如 (｡･ω･｡)</div>';
+  return '<h3>字卡管理</h3>'+manageTabs()+
+    '<div class="hint">颜文字库：聊天输入栏点笑脸，切到「颜文字」那栏，点一下就直接发出去；不参与随机回复。</div>'+
+    (ro?'<div class="hint">梦角视角只看，不能加、不能删。</div>':
+      '<div class="addrow"><textarea class="ta2" id="batchKao" placeholder="每行一个颜文字，比如：\n(｡･ω･｡)\n(≧∇≦)/\n(๑•̀ㅂ•́)و✧"></textarea>'+
+      '<div class="addbtncol"><button class="addbtn paste" onclick="pasteKaoBatch()">粘贴</button>'+
+      '<button class="addbtn" onclick="batchAddKao()">添加</button></div></div>')+
+    '<div class="cntrow"><span>共 <b>'+a.length+'</b> 个颜文字</span><span>'+
+      (ro?'':'<span class="lnk" onclick="importKaoFile()">导入 JSON / TXT</span>')+'</span></div>'+
+    '<div>'+list+'</div>';
+}
+function pasteKaoBatch(){
+  const ta=document.getElementById("batchKao"); if(!ta) return;
+  navigator.clipboard.readText().then(t=>{ ta.value=String(t||"").trim(); ta.focus(); toast("粘进来了，点添加"); })
+  .catch(()=>{ ta.focus(); toast("系统不让读剪贴板，长按框里手动粘贴"); });
+}
+function batchAddKao(){
+  if(himRO()) return;
+  const ta=document.getElementById("batchKao"); if(!ta) return;
+  const raw=(ta.value||"").trim();
+  if(!raw){ toast("先写几个颜文字"); return; }
+  const arr=kaoArr(), have=new Set(arr.map(c=>c.t));
+  let n=0, skip=0;
+  raw.split(/\r?\n/).map(x=>String(x||"").trim()).filter(Boolean).forEach(t=>{
+    if(have.has(t)){ skip++; return; }
+    have.add(t); arr.push({id:uid(),t:t}); n++;
+  });
+  save(); openCardManage();
+  toast(n?("加了 "+n+" 个颜文字"+(skip?"，跳过重复 "+skip:"")):(skip?"这些都已经有了":"内容不能空"));
+}
+function importKaoFile(){
+  if(himRO()) return;
+  const inp=document.createElement("input");
+  inp.type="file"; inp.accept=".json,.txt,application/json,text/plain";
+  inp.onchange=()=>{
+    const f=inp.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const raw=String(rd.result||"").replace(/^\uFEFF/,"");
+      let cards=[];
+      try{ cards=extractCards(JSON.parse(raw)); }
+      catch(e){
+        cards=raw.split(/\r?\n/).map(x=>String(x||"").replace(/^\s*(\d+[.、)）]|[-*•·])\s*/,"").trim()).filter(Boolean).map(t=>({g:"通用",t:t}));
+      }
+      if(!cards.length){ toast("这个文件里没读到颜文字"); return; }
+      const arr=kaoArr(), have=new Set(arr.map(c=>c.t));
+      let add=0, skip=0;
+      cards.forEach(c=>{
+        const t=String(c.t||"").trim(); if(!t){ return; }
+        if(have.has(t)){ skip++; return; }
+        have.add(t); arr.push({id:uid(),t:t}); add++;
+      });
+      save(); openCardManage();
+      toast("导入 "+add+" 个颜文字"+(skip?("，跳过重复 "+skip):""));
+    };
+    rd.readAsText(f);
+  };
+  inp.click();
+}
+function delKaoCard(id){
+  if(himRO()) return;
+  const arr=kaoArr(), i=arr.findIndex(c=>c.id===id);
   if(i>-1) arr.splice(i,1);
   save(); openCardManage(); toast("删掉了");
 }
@@ -3499,6 +3610,7 @@ function openMore(){
     ? '<div class="mcell" onclick="closeSheet();openCards()">'+ic("cards",22)+'<span>字卡</span></div>' : '';
   openSheet('<h3>更多</h3>'+
     '<div class="mgrid">'+ cardCell +
+      '<div class="mcell" onclick="closeSheet();openPatPicker(\'mine\')"><span style="font-size:22px;line-height:1">👋</span><span>拍一拍</span></div>'+
       '<div class="mcell" onclick="closeSheet();openChoice()">'+ic("choice",22)+'<span>抉择</span></div>'+
       '<div class="mcell" onclick="closeSheet();openCallMenu()">'+ic("phone",22)+'<span>通话</span></div>'+
     '</div>');
@@ -5076,13 +5188,14 @@ function delRole(id){
 }
 /* ---------------- 字卡管理 ---------------- */
 let manageTab="cards", cardSearch="", emojiManage=false, emojiSel=[], stickerManage=false;
-function openCardManage(){ openSheet(manageTab==="emoji" ? emojiPanel() : (manageTab==="pat" ? patPanel() : (manageTab==="idle" ? idlePanel() : cardPanel()))); }
+function openCardManage(){ openSheet(manageTab==="emoji" ? emojiPanel() : (manageTab==="pat" ? patPanel() : (manageTab==="kao" ? kaoPanel() : (manageTab==="idle" ? idlePanel() : cardPanel())))); }
 function switchManageTab(t){ manageTab=t; cardSearch=""; emojiSel=[]; openCardManage(); }
 function manageTabs(){
   return '<div class="mgr-tabs">'+
     '<span class="mgt '+(manageTab==="cards"?"on":"")+'" onclick="switchManageTab(\'cards\')">字卡</span>'+
     '<span class="mgt '+(manageTab==="emoji"?"on":"")+'" onclick="switchManageTab(\'emoji\')">Emoji 表情</span>'+
     '<span class="mgt '+(manageTab==="pat"?"on":"")+'" onclick="switchManageTab(\'pat\')">拍一拍</span>'+
+    '<span class="mgt '+(manageTab==="kao"?"on":"")+'" onclick="switchManageTab(\'kao\')">颜文字</span>'+
     '<span class="mgt '+(manageTab==="idle"?"on":"")+'" onclick="switchManageTab(\'idle\')">闲置字卡库</span>'+
     '</div>';
 }
@@ -5466,7 +5579,7 @@ function openStickerLib(){
 /* ---------------- 聊天底部表情面板（照渡念：内嵌、分组圆、点一下直接发） ---------------- */
 let epOpen=false, epKind="emoji";
 function epAllGroups(){
-  const arr=[{kind:"emoji",icon:null,name:"Emoji"}];
+  const arr=[{kind:"emoji",icon:null,name:"Emoji"},{kind:"kao",icon:"颜",name:"颜文字"}];
   const r=(S.roles||[]).find(x=>x.id===curRole);
   // 这个角色关掉「可用通用表情包」，就不给他看共用库
   if(roleUseShared(r)) stkShared().forEach(g=>arr.push({kind:"s:"+g.id,icon:g.icon,name:g.name,g,tab:"shared",gid:g.id}));
@@ -5509,6 +5622,11 @@ function renderEmojiPanel(){
     body = list.length
       ? '<div class="epemoji">'+list.map(e=>'<div class="epcell" onclick="sendEmojiMsg(\''+jsq(e)+'\')">'+e+'</div>').join("")+'</div>'
       : '<div class="empty">还没有能发的 emoji<br>去「字卡管理 · Emoji 表情」里加</div>';
+  }else if(epKind==="kao"){
+    const list=kaoArr().filter(c=>c && c.t);
+    body = list.length
+      ? '<div class="epkao">'+list.map(c=>'<div class="k" onclick="sendEmojiMsg(\''+jsq(c.t)+'\')">'+esc(c.t)+'</div>').join("")+'</div>'
+      : '<div class="empty">还没有颜文字<br>去「字卡管理 · 颜文字」里加</div>';
   }else{
     const ids=(cur&&cur.g&&cur.g.emojis)||[];
     const items=ids.map(id=>({id,src:imgById(id)})).filter(x=>x.src);
