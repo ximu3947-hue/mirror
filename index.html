@@ -3816,7 +3816,7 @@ function applyLook(){
   applySkin();
 }
 function syncSeg(fn, val){
-  document.querySelectorAll('#sheet .gtag[data-fn="'+fn+'"]').forEach(el=>{
+  document.querySelectorAll('.gtag[data-fn="'+fn+'"]').forEach(el=>{
     el.classList.toggle("on", el.getAttribute("data-val")===String(val));
   });
 }
