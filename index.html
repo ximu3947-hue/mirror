@@ -1708,6 +1708,59 @@ body.dual-on .dual-view{display:flex}
 .ac-hdur{font-size:16px;font-weight:800;color:#3d434d;font-variant-numeric:tabular-nums;flex:0 0 auto}
 .ac-hempty{text-align:center;color:#9aa0a9;font-size:13.5px;line-height:1.9;padding:70px 24px}
 .ac-hnow{border:1.5px solid #ffd3e2;background:#fff7fa}
+
+/* 观影 */
+#watchPage{position:fixed;inset:0;z-index:978;display:none;flex-direction:column;background:#fff;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#17191d}
+#watchPage.on{display:flex}
+.wt-head{flex:0 0 auto;height:58px;display:flex;align-items:center;padding:0 10px;background:#000;color:#fff;box-sizing:border-box;position:relative;z-index:4}
+.wt-back{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:300;line-height:1;color:#fff;cursor:pointer;user-select:none;padding-bottom:3px}
+.wt-hspace{flex:1}
+.wt-hbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;border-radius:50%;user-select:none}
+.wt-hbtn:active{background:rgba(255,255,255,.12)}
+.wt-video{position:relative;width:100%;aspect-ratio:16/9;max-height:290px;flex:0 0 auto;background:#000;overflow:hidden}
+.wt-video iframe,.wt-video video{width:100%;height:100%;display:block;border:0;background:#000;object-fit:contain}
+.wt-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:rgba(255,255,255,.52);text-align:center;padding:0 20px}
+.wt-empty svg{opacity:.55}
+.wt-empty p{margin:0;font-size:13.5px;letter-spacing:.2px}
+.wt-lower{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#f7f8fa}
+.wt-chat{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.wt-msg{display:flex;align-items:flex-end;gap:7px;max-width:100%}
+.wt-msg.me{justify-content:flex-end}
+.wt-mav{width:27px;height:27px;border-radius:50%;overflow:hidden;flex:0 0 27px;background:#e7eaf0;display:flex;align-items:center;justify-content:center}
+.wt-mav img,.wt-mav svg{width:100%;height:100%;object-fit:cover;display:block}
+.wt-mbub{max-width:72%;padding:9px 13px;border-radius:16px 16px 16px 5px;background:#fff;color:#20242b;font-size:14.5px;line-height:1.48;word-break:break-word;box-shadow:0 2px 8px rgba(20,30,50,.05)}
+.wt-msg.me .wt-mbub{background:#ffd9e6;color:#4a2030;border-radius:16px 16px 5px 16px}
+.wt-inputbar{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#f7f8fa;box-sizing:border-box}
+.wt-emo{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:none;background:#fff;color:#17191d;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(20,30,50,.06);cursor:pointer;padding:0}
+.wt-pill{flex:1;min-width:0;height:43px;border-radius:22px;background:#fff;display:flex;align-items:center;padding:0 17px;box-shadow:0 2px 8px rgba(20,30,50,.05);box-sizing:border-box}
+.wt-pill input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;color:#17191d;padding:0}
+.wt-pill input::placeholder{color:#a2a7af}
+.wt-send{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:none;background:#fff;color:#17191d;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(20,30,50,.06);cursor:pointer;padding:0}
+.wt-send.off{opacity:.55}
+.wt-sticker{position:absolute;left:0;right:0;bottom:64px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 32px rgba(20,30,50,.10);z-index:6;padding:13px 14px 8px;box-sizing:border-box;height:182px;display:flex;flex-direction:column}
+.wt-stktop{display:flex;align-items:flex-end;gap:18px;padding:0 4px 10px;border-bottom:1px solid #eceef2;flex:0 0 auto}
+.wt-stkwho{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#9aa0a9;cursor:pointer;max-width:84px}
+.wt-stkav{width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#eef0f4}
+.wt-stkav img,.wt-stkav svg{width:100%;height:100%;object-fit:cover;display:block}
+.wt-stkwho.on{color:#17191d;font-weight:600}
+.wt-stkwho.on .wt-stkav{border-color:#17191d}
+.wt-stkwho span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px}
+.wt-stkclose{margin-left:auto;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#f1f2f4;color:#555b64;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;align-self:flex-start}
+.wt-stkbody{flex:1;display:flex;align-items:center;justify-content:center;color:#a4a9b1;font-size:13.5px}
+.wt-dim{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.wt-menu-card{height:55px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16.5px;color:#17191d;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.10)}
+.wt-menu-card.exit{color:#e5484d}
+.wt-menu-card.cancel{background:#f3f4f6;color:#5c626b}
+.wt-modalwrap{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0 26px;box-sizing:border-box}
+.wt-modal{width:100%;background:#fff;border-radius:22px;padding:22px 18px 16px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.wt-modal h3{margin:0 0 14px;font-size:17px;font-weight:700;text-align:center;color:#111418}
+.wt-note{font-size:13.5px;line-height:1.72;color:#8a9099;margin:0 0 3px;padding-left:1px}
+.wt-linkinp{width:100%;height:46px;border:none;border-radius:12px;background:#f3f4f6;padding:0 14px;font-family:inherit;font-size:15px;color:#17191d;outline:none;box-sizing:border-box;margin:13px 0 16px}
+.wt-linkinp::placeholder{color:#a4a9b1}
+.wt-modalbtns{display:flex;gap:10px}
+.wt-modalbtns button{flex:1;height:46px;border:none;border-radius:12px;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+.wt-mcancel{background:#f1f2f5;color:#3a3f47}
+.wt-mok{background:#17191d;color:#fff}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1761,6 +1814,9 @@ body.dual-on .dual-view{display:flex}
 
   <!-- 陪伴 -->
   <div id="accompanyPage"></div>
+
+  <!-- 观影 -->
+  <div id="watchPage"></div>
 
   <!-- 其他功能 -->
   <div class="view" id="v-more">
@@ -5897,7 +5953,7 @@ function homeQiSvg(kind){
     book:'<path d="M12 6.6C10 4.9 7.1 4.6 4.2 5.1v12.6c2.9-.5 5.8-.2 7.8 1.5 2-1.7 4.9-2 7.8-1.5V5.1c-2.9-.5-5.8-.2-7.8 1.5z"/><path d="M12 6.6v12.6"/>',
     heart:'<path d="M12 20.1S4 15.4 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z"/>',
     phone:'<rect x="6.8" y="3.2" width="10.4" height="17.6" rx="2.4"/><circle cx="12" cy="17.8" r=".9" fill="currentColor" stroke="none"/>',
-    icity:'<rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/><path d="M5.2 16.6h13.6"/>'
+    icity:'<rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/><path d="M5.2 16.6h13.6"/>',watch:'<rect x="3.6" y="6.3" width="16.8" height="12.4" rx="2.4"/><path d="M8.7 3.4 12 6.3l3.3-2.9"/><path d="M10.2 9.8l4.8 2.7-4.8 2.7z"/>'
     ,spark:'<path d="M11.6 3.6l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'
   };
   return '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+(P[kind]||"")+'</svg>';
@@ -5917,6 +5973,7 @@ function renderHomeQuick2(){
   const items=[
     ['icity','icity','openIcity()'],
     ['heart','陪伴','openAccompany()'],
+    ['watch','观影','openWatch()'],
     ['shop','零钱','openWallet()'],
     ['book','字卡','openCardManage()'],
     ['spark','小动作','openMjActs()'],
@@ -6457,6 +6514,193 @@ function renderAccompany(){
   pg.innerHTML=acSessionHtml();
   if(d.active) acStartTimer(); else acStopTimer();
   const mb=document.getElementById("acMsgBox"); if(mb) mb.scrollTop=mb.scrollHeight;
+}
+/* ================= 观影 ================= */
+let _wt={type:null,src:"",msgs:[],sticker:false,who:"me",draft:"",menu:false,link:false,objUrl:null};
+function wtMoreSvg(){
+  return '<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor"><circle cx="5.3" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.7" cy="12" r="1.7"/></svg>';
+}
+function wtPlusSvg(){
+  return '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+}
+function wtTvSvg(){
+  return '<svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="15" width="34" height="24" rx="4"/><path d="M16 8l8 7 8-7"/></svg>';
+}
+function wtPauseVideo(){
+  const v=document.getElementById("wtVideo"); if(v && typeof v.pause==="function"){ try{ v.pause(); }catch(e){} }
+}
+function wtStopSource(){
+  wtPauseVideo();
+  if(_wt.objUrl){ try{ URL.revokeObjectURL(_wt.objUrl); }catch(e){} _wt.objUrl=null; }
+  _wt.type=null; _wt.src="";
+}
+function openWatch(){
+  _wt.menu=false; _wt.link=false; _wt.sticker=false; _wt.draft=""; _wt.who="me";
+  renderWatch();
+  const pg=document.getElementById("watchPage"); if(pg) pg.classList.add("on");
+}
+function closeWatch(){
+  const pg=document.getElementById("watchPage"); if(pg) pg.classList.remove("on");
+  wtPauseVideo();
+}
+function wtBack(){
+  if(_wt.menu){ _wt.menu=false; renderWatch(); return; }
+  if(_wt.link){ _wt.link=false; renderWatch(); return; }
+  if(_wt.sticker){ _wt.sticker=false; renderWatch(); return; }
+  closeWatch();
+}
+function wtOpenMenu(){ _wt.menu=true; _wt.link=false; _wt.sticker=false; renderWatch(); }
+function wtCloseMenu(){ _wt.menu=false; renderWatch(); }
+function wtOpenLink(){ _wt.link=true; _wt.menu=false; _wt.sticker=false; renderWatch();
+  setTimeout(()=>{ const e=document.getElementById("wtLinkInput"); if(e) e.focus(); },140);
+}
+function wtCloseLink(){ _wt.link=false; renderWatch(); }
+function wtPickLocal(){
+  _wt.menu=false; renderWatch();
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="video/*";
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    wtStopSource();
+    let url=""; try{ url=URL.createObjectURL(f); }catch(e){ toast("这个视频读不了"); return; }
+    _wt.objUrl=url; _wt.type="file"; _wt.src=url;
+    _wt.menu=false; _wt.link=false; _wt.sticker=false;
+    renderWatch();
+    toast("本地视频导入好啦");
+  };
+  inp.click();
+}
+function wtConfirmLink(){
+  const e=document.getElementById("wtLinkInput");
+  const raw=String((e&&e.value)||"").trim();
+  if(!raw){ toast("先粘贴视频链接吧"); return; }
+  const bv=raw.match(/BV[0-9A-Za-z]{10}/);
+  if(bv){
+    wtStopSource();
+    _wt.type="bili"; _wt.src="https://player.bilibili.com/player.html?bvid="+bv[0]+"&page=1&autoplay=0&high_quality=1&danmaku=0";
+  } else if(/^https?:\/\//i.test(raw) && /\.(mp4|webm|ogg)(\?|#|$)/i.test(raw)){
+    wtStopSource(); _wt.type="video"; _wt.src=raw;
+  } else if(/^https?:\/\//i.test(raw) && /\.m3u8(\?|#|$)/i.test(raw)){
+    wtStopSource(); _wt.type="hls"; _wt.src=raw;
+  } else {
+    toast("只支持含 BV 号的哔哩哔哩链接，或 mp4/m3u8 视频直链");
+    return;
+  }
+  _wt.link=false; _wt.menu=false; _wt.sticker=false;
+  renderWatch();
+  toast("链接导入好啦");
+}
+function wtExit(){
+  _wt.menu=false; _wt.link=false; _wt.sticker=false; _wt.draft=""; _wt.msgs=[];
+  wtStopSource();
+  closeWatch();
+  toast("已退出观看");
+}
+function wtSetWho(who){ _wt.who=who==="him"?"him":"me"; renderWatch(); }
+function wtToggleSticker(){ _wt.sticker=!_wt.sticker; renderWatch(); }
+function wtInputChanged(v){
+  _wt.draft=String(v||"");
+  const b=document.getElementById("wtSendBtn");
+  if(b) b.classList.toggle("off", !_wt.draft.trim());
+}
+function wtSendOrEmoji(){
+  if(!_wt.draft.trim()){ wtToggleSticker(); return; }
+  wtSend();
+}
+function wtSend(){
+  const t=String(_wt.draft||"").trim(); if(!t) return;
+  _wt.msgs.push({id:uid(),from:_wt.who==="him"?"him":"me",text:t,ts:now()});
+  _wt.draft=""; _wt.sticker=false;
+  renderWatch();
+}
+function wtAttachHls(){
+  if(_wt.type!=="hls") return;
+  const v=document.getElementById("wtVideo"); if(!v) return;
+  const go=()=>{
+    if(window.Hls && window.Hls.isSupported()){
+      try{
+        const h=new window.Hls();
+        h.loadSource(_wt.src); h.attachMedia(v);
+        _wt._hls=h;
+      }catch(e){ toast("这个 m3u8 链接播放不了，换个 mp4 直链试试"); }
+    } else if(v.canPlayType("application/vnd.apple.mpegurl")){
+      v.src=_wt.src;
+    } else {
+      toast("这个 m3u8 链接播放不了，换个 mp4 直链试试");
+    }
+  };
+  if(window.Hls || v.canPlayType("application/vnd.apple.mpegurl")){ go(); return; }
+  const sc=document.createElement("script");
+  sc.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+  sc.onload=go;
+  sc.onerror=()=>toast("这个 m3u8 链接播放不了，换个 mp4 直链试试");
+  document.head.appendChild(sc);
+}
+function wtStickerHtml(){
+  const r=acRole();
+  return '<div class="wt-sticker">'+
+    '<div class="wt-stktop">'+
+      '<div class="wt-stkwho'+(_wt.who==="me"?" on":"")+'" onclick="wtSetWho(\'me\')"><span class="wt-stkav">'+acAv("me")+'</span><span>我</span></div>'+
+      '<div class="wt-stkwho'+(_wt.who==="him"?" on":"")+'" onclick="wtSetWho(\'him\')"><span class="wt-stkav">'+acAv("him")+'</span><span>'+esc((r&&r.name)||"TA")+'</span></div>'+
+      '<div class="wt-stkclose" onclick="wtToggleSticker()">✕</div>'+
+    '</div>'+
+    '<div class="wt-stkbody">暂无表情包</div>'+
+  '</div>';
+}
+function wtMenuHtml(){
+  return '<div class="wt-dim" onclick="wtCloseMenu()">'+
+    '<div class="wt-menu-card" onclick="event.stopPropagation();wtPickLocal()">导入本地视频</div>'+
+    '<div class="wt-menu-card exit" onclick="event.stopPropagation();wtExit()">退出观看</div>'+
+    '<div class="wt-menu-card cancel" onclick="event.stopPropagation();wtCloseMenu()">取消</div>'+
+  '</div>';
+}
+function wtLinkHtml(){
+  return '<div class="wt-modalwrap" onclick="if(event.target===this)wtCloseLink()">'+
+    '<div class="wt-modal">'+
+      '<h3>粘贴视频链接</h3>'+
+      '<p class="wt-note">· 哔哩哔哩：含 BV 号的视频页链接（站内直接播放）</p>'+
+      '<p class="wt-note">· mp4/m3u8 视频直链（站内直接播放）</p>'+
+      '<p class="wt-note" style="margin-top:6px">链接仅本次有效，不会保存</p>'+
+      '<input class="wt-linkinp" id="wtLinkInput" placeholder="粘贴含 BV 号的链接或视频直链" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtConfirmLink();}">'+
+      '<div class="wt-modalbtns"><button class="wt-mcancel" onclick="wtCloseLink()">取消</button><button class="wt-mok" onclick="wtConfirmLink()">确定</button></div>'+
+    '</div>'+
+  '</div>';
+}
+function renderWatch(){
+  const pg=document.getElementById("watchPage"); if(!pg) return;
+  if(_wt._hls){ try{ _wt._hls.destroy(); }catch(e){} _wt._hls=null; }
+  let video="";
+  if(_wt.src && _wt.type==="bili"){
+    video='<iframe src="'+esc(_wt.src)+'" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen frameborder="0" scrolling="no"></iframe>';
+  } else if(_wt.src && (_wt.type==="video"||_wt.type==="file"||_wt.type==="hls")){
+    video='<video id="wtVideo" controls playsinline '+(_wt.type==="hls"?"":'src="'+esc(_wt.src)+'"')+'></video>';
+  } else {
+    video='<div class="wt-empty">'+wtTvSvg()+'<p>点右上角 + 导入视频链接一起看</p></div>';
+  }
+  const mAv=acAv("me"), rAv=acAv("him");
+  const msgs=(_wt.msgs||[]).map(m=>{
+    const mine=m.from==="me";
+    return '<div class="wt-msg'+(mine?" me":"")+'"><span class="wt-mav">'+(mine?mAv:rAv)+'</span><div class="wt-mbub">'+esc(m.text||"")+'</div></div>';
+  }).join("");
+  const has=!!String(_wt.draft||"").trim();
+  pg.innerHTML='<div class="wt-head">'+
+      '<div class="wt-back" onclick="wtBack()">‹</div><div class="wt-hspace"></div>'+
+      '<div class="wt-hbtn" onclick="wtOpenMenu()">'+wtMoreSvg()+'</div>'+
+      '<div class="wt-hbtn" onclick="wtOpenLink()">'+wtPlusSvg()+'</div>'+
+    '</div>'+
+    '<div class="wt-video">'+video+'</div>'+
+    '<div class="wt-lower">'+
+      '<div class="wt-chat" id="wtChat">'+msgs+'</div>'+
+      (_wt.sticker?wtStickerHtml():'')+
+      '<div class="wt-inputbar">'+
+        '<button class="wt-emo" onclick="wtToggleSticker()">'+acSmileSvg()+'</button>'+
+        '<div class="wt-pill"><input id="wtInput" value="'+esc(_wt.draft||"")+'" placeholder="发送消息..." oninput="wtInputChanged(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtSend();}"></div>'+
+        '<button class="wt-send'+(has?"":" off")+'" id="wtSendBtn" onclick="wtSendOrEmoji()">'+acArrowSvg()+'</button>'+
+      '</div>'+
+    '</div>'+
+    (_wt.menu?wtMenuHtml():'')+
+    (_wt.link?wtLinkHtml():'');
+  wtAttachHls();
+  const c=document.getElementById("wtChat"); if(c) c.scrollTop=c.scrollHeight;
 }
 function shade(hex){
   try{
