@@ -1797,6 +1797,7 @@ body.dual-on .dual-view{display:flex}
 .im-mav{width:32px;height:32px;flex:0 0 32px;border-radius:50%;overflow:hidden;background:#e9ecf1;display:flex;align-items:center;justify-content:center}
 .im-mav img,.im-mav svg{width:100%;height:100%;object-fit:cover;display:block}
 .im-sys{align-self:center;font-size:12.5px;color:#666c75;background:rgba(235,235,238,.86);border-radius:11px;padding:5px 12px;line-height:1.4;max-width:86%;text-align:center}
+.im-typing{align-self:center;font-size:12px;color:#8a9099;background:rgba(235,236,240,.88);border-radius:12px;padding:5px 13px;line-height:1.4}
 .im-trf{min-width:132px}
 .im-trf-top{font-size:12px;opacity:.72;display:flex;align-items:center;gap:5px}
 .im-trf-amt{font-size:21px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
@@ -6916,7 +6917,7 @@ function renderWatch(){
   const c=document.getElementById("wtChat"); if(c) c.scrollTop=c.scrollHeight;
 }
 /* ================= iMessage信息 ================= */
-let _im={plus:false,sticker:false,settings:false,who:"me",modal:null,draft:"",view:"chat",surveyTab:"mine",recTab:"search",searchQ:"",sv:null,detail:null};
+let _im={plus:false,sticker:false,settings:false,who:"me",modal:null,draft:"",view:"chat",surveyTab:"mine",recTab:"search",searchQ:"",sv:null,detail:null,typing:false,replyTimer:null,lastReply:""};
 function imData(){
   const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[]};
   if(!S.imessage || typeof S.imessage!=="object") S.imessage=Object.assign({},imd,{messages:[]});
@@ -6962,6 +6963,7 @@ function imMenuSvg(kind){
   return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+(P[kind]||"")+'</svg>';
 }
 function openIMessage(){
+  imCancelReply();
   _im.plus=false; _im.sticker=false; _im.settings=false; _im.modal=null; _im.draft=""; _im.who="me"; _im.view="chat"; _im.detail=null;
   renderIMessage();
   const pg=document.getElementById("imessagePage"); if(pg) pg.classList.add("on");
@@ -6969,6 +6971,7 @@ function openIMessage(){
 }
 function closeIMessage(){
   const pg=document.getElementById("imessagePage"); if(pg) pg.classList.remove("on");
+  imCancelReply();
   _im.plus=false; _im.sticker=false; _im.settings=false; _im.modal=null; _im.view="chat"; _im.detail=null;
 }
 function imBack(){
@@ -7053,6 +7056,68 @@ function imMenuAct(kind){
   _im.modal={type:kind}; renderIMessage();
   setTimeout(()=>{ const e=document.querySelector(".im-modal .im-input"); if(e) e.focus(); },120);
 }
+function imCancelReply(){
+  if(_im.replyTimer){ clearTimeout(_im.replyTimer); _im.replyTimer=null; }
+  _im.typing=false; imRemoveTyping();
+}
+function imRemoveTyping(){ const el=document.getElementById("imTyping"); if(el) el.remove(); }
+function imInsertTyping(){
+  const c=document.getElementById("imChat"); if(!c) return;
+  if(document.getElementById("imTyping")) return;
+  const e=document.createElement("div"); e.className="im-typing"; e.id="imTyping"; e.textContent=imName()+" 正在输入…";
+  c.appendChild(e); c.scrollTop=c.scrollHeight;
+}
+function imPickReply(arr){
+  if(!arr||!arr.length) return "嗯嗯，我在听呢";
+  let v=arr[Math.floor(Math.random()*arr.length)];
+  if(arr.length>1 && v===_im.lastReply){ v=arr[(arr.indexOf(v)+1)%arr.length]; }
+  _im.lastReply=v; return v;
+}
+function imMakeReply(kind,last){
+  const r=imRole();
+  if(kind==="pat") return {type:"text",text:imPickReply(["拍我干嘛呀，想我了就直说嘛","嗯？我在呢，怎么啦","再拍我就要抱你啦"])};
+  if(kind==="transfer") return {type:"text",text:imPickReply(["收到啦，怎么突然给我转钱呀？","谢谢宝宝，钱我收下啦，想买什么跟我说","转这么多给我呀，那我要给你买好吃的"])};
+  if(kind==="survey") return {type:"text",text:imPickReply(["问卷我看到啦，等我认真填完发给你～","好呀，我一定好好答","收到问卷啦，给我一点时间想想"])};
+  if(kind==="image") return {type:"text",text:imPickReply(["这张我存下来啦，很好看","拍得真好，我多看了好几遍","收到啦，你发什么我都喜欢看"])};
+  if(kind==="sticker"){
+    const ids=imStickerIds("him").filter(id=>!last||id!==last.sid);
+    if(ids.length && Math.random()<0.55) return {type:"sticker",sid:ids[Math.floor(Math.random()*ids.length)]};
+    return {type:"text",text:imPickReply(["哈哈，这张好可爱","怎么突然发这个逗我呀","收到啦，我也回你一个","嘿嘿，被我抓到了吧"])};
+  }
+  const t=String((last&&last.text)||"").trim();
+  if(/回我|理我|怎么不回|人呢|在吗|在不在/.test(t)) return {type:"text",text:imPickReply(["我在呢我在呢，刚才没看手机，宝宝别急～","来啦来啦，怎么可能不回你","在呢，刚忙完就来找你了"])};
+  if(/哥哥/.test(t)) return {type:"text",text:imPickReply(["在呢，怎么啦？","哥哥在，宝宝想说什么","嗯？叫我干嘛呀"])};
+  if(/纳尼|啥|什么|啊？/.test(t)) return {type:"text",text:imPickReply(["嗯？怎么啦，突然这么惊讶","就是你想的那样呀","哈哈，被我弄懵啦？"])};
+  if(/想你|喜欢|爱你/.test(t)) return {type:"text",text:imPickReply(["我也想你，刚刚还在想你什么时候找我","我也是，最喜欢你了","抱抱，我也爱你"])};
+  if(/晚安/.test(t)) return {type:"text",text:imPickReply(["晚安，早点睡，梦里也要有我","晚安宝宝，做个好梦","去睡吧，我陪着你"])};
+  if(/早安|早上好|^早/.test(t)) return {type:"text",text:imPickReply(["早呀，今天也要开开心心的","早安宝宝，记得吃早饭","早，一睁眼就看到你真好"])};
+  if(/吃|饿/.test(t)) return {type:"text",text:imPickReply(["吃啦，你也要乖乖吃饭","想吃什么？我陪你","记得按时吃饭，别饿着自己"])};
+  if(/在干嘛|干嘛呢|在做什么/.test(t)) return {type:"text",text:imPickReply(["刚忙完，正等你消息呢","在想你呀","没干嘛，看到你消息就开心"])};
+  if(/累|难受|难过|不开心|哭|委屈|烦/.test(t)) return {type:"text",text:imPickReply(["抱抱你，别自己憋着，跟哥哥说说怎么了","别难过，我在呢，一直陪着你","谁惹你不开心了？跟我说说"])};
+  if(/谢谢/.test(t)) return {type:"text",text:imPickReply(["跟我还客气什么呀","不用谢，你开心就好","笨蛋，跟我不用说谢谢"])};
+  if(/[？?]$/.test(t)) return {type:"text",text:imPickReply(["嗯…我想想，不过你说什么我都听你的","这个嘛，我觉得你说得对","哈哈，你怎么这么可爱，我回答你啦"])};
+  return {type:"text",text:imPickReply(["我在呢，怎么啦？","嗯嗯，我听着呢～","哈哈，你说起来还挺可爱","刚看到，我回你啦","宝宝怎么啦？想我了？","好呀，都听你的"])};
+}
+function imScheduleReply(kind){
+  if(_im.replyTimer) clearTimeout(_im.replyTimer);
+  _im.typing=true; imInsertTyping();
+  const delay=850+Math.random()*700;
+  _im.replyTimer=setTimeout(()=>{
+    _im.replyTimer=null; _im.typing=false; imRemoveTyping();
+    const d=imData(); const last=d.messages[d.messages.length-1];
+    const rep=imMakeReply(kind,last);
+    const msg=Object.assign({id:uid(),from:"him",ts:now()},rep);
+    d.messages.push(msg); save();
+    if(_im.view==="chat"){
+      const c=document.getElementById("imChat");
+      if(c){
+        const box=document.createElement("div"); box.innerHTML=imMsgHtml(msg);
+        const node=box.firstElementChild; if(node) c.appendChild(node);
+        c.scrollTop=c.scrollHeight;
+      }
+    } else renderIMessage();
+  },delay);
+}
 function imPickImg(){
   const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*";
   inp.onchange=()=>{
@@ -7066,7 +7131,7 @@ function imPickImg(){
         const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
         const d=imData();
         d.messages.push({id:uid(),from:"me",type:"image",img:cv.toDataURL("image/jpeg",0.82),ts:now()});
-        save(); _im.sticker=false; _im.view="chat"; renderIMessage();
+        save(); _im.sticker=false; _im.view="chat"; renderIMessage(); imScheduleReply("image");
       };
       img.onerror=()=>toast("这张图读不了");
       img.src=String(rd.result);
@@ -7081,7 +7146,7 @@ function imSend(){
   const d=imData();
   d.messages.push({id:uid(),from:"me",type:"text",text:t,ts:now()});
   save(); _im.draft=""; _im.plus=false; _im.sticker=false;
-  renderIMessage();
+  renderIMessage(); imScheduleReply("text");
 }
 function imInputChanged(v){
   _im.draft=String(v||"");
@@ -7100,6 +7165,7 @@ function imSendSticker(sid){
   const d=imData(); const from=_im.who==="him"?"him":"me";
   d.messages.push({id:uid(),from:from,type:"sticker",sid:sid,ts:now()});
   save(); _im.sticker=false; renderIMessage();
+  if(from==="me") imScheduleReply("sticker");
 }
 function imConfirmTransfer(){
   const a=document.getElementById("imTrfAmt"); const n=document.getElementById("imTrfNote");
@@ -7108,7 +7174,7 @@ function imConfirmTransfer(){
   const note=String((n&&n.value)||"").trim();
   const d=imData();
   d.messages.push({id:uid(),from:"me",type:"transfer",amount:amt.toFixed(2),note:note,ts:now()});
-  save(); _im.modal=null; renderIMessage(); toast("转账发出去啦");
+  save(); _im.modal=null; renderIMessage(); toast("转账发出去啦"); imScheduleReply("transfer");
 }
 function imConfirmBurst(){
   const t=document.getElementById("imBurstTxt"); const n=document.getElementById("imBurstN");
@@ -7116,7 +7182,7 @@ function imConfirmBurst(){
   const cnt=Math.max(1,Math.min(20,parseInt((n&&n.value)||"3",10)||3));
   const d=imData();
   for(let i=0;i<cnt;i++) d.messages.push({id:uid(),from:"me",type:"text",text:txt,ts:now()+i});
-  save(); _im.modal=null; renderIMessage(); toast("连发 "+cnt+" 条啦");
+  save(); _im.modal=null; renderIMessage(); toast("连发 "+cnt+" 条啦"); imScheduleReply("text");
 }
 function imPatPreview(){
   const e=document.getElementById("imPatInput"); const v=String((e&&e.value)||"").trim();
@@ -7128,7 +7194,7 @@ function imConfirmPat(){
   const d=imData();
   const text=v?("我拍了拍 "+imName()+"："+v):("我拍了拍 "+imName());
   d.messages.push({id:uid(),from:"sys",type:"sys",text:text,ts:now()});
-  save(); _im.modal=null; renderIMessage();
+  save(); _im.modal=null; renderIMessage(); imScheduleReply("pat");
 }
 function imOpenSurveyNew(){
   _im.sv={title:"",type:"single",qs:[{q:"",opts:["",""]}]};
@@ -7159,7 +7225,7 @@ function imSurveySend(){
   const item={id:uid(),by:"me",title:title,type:sv.type,qs:qs,ts:now()};
   d.surveys.unshift(item);
   d.messages.push({id:uid(),from:"me",type:"survey",sid:item.id,text:title,ts:now()});
-  save(); _im.view="surveyList"; _im.surveyTab="mine"; _im.sv=null; renderIMessage(); toast("问卷发出去啦");
+  save(); _im.view="surveyList"; _im.surveyTab="mine"; _im.sv=null; renderIMessage(); toast("问卷发出去啦"); imScheduleReply("survey");
 }
 function imSurveyListHtml(){
   const d=imData();
@@ -7369,6 +7435,7 @@ function imChatHtml(){
     '</div>'+
     '<div class="im-chat" id="imChat">'+
       (d.messages.length?d.messages.map(imMsgHtml).join(''):'<div class="im-emptyhint">还没有消息<br>在下面发一条 iMessage 信息吧～</div>')+
+      (_im.typing?'<div class="im-typing" id="imTyping">'+esc(imName())+' 正在输入…</div>':'')+
     '</div>'+
     '<div class="im-lower">'+
       (_im.sticker?imStickerHtml():'')+
