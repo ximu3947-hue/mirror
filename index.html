@@ -1271,6 +1271,19 @@ body.dual-on .dual-view{display:flex}
 .sessact{font-size:11px;color:#9a8a93;margin-left:6px;font-weight:400}
 .chatact{font-size:10px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.72);color:#7b8492;margin-left:5px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .care-day{font-size:12px;color:#8a929c;line-height:1.6;margin-top:6px}
+
+/* ===== 查岗后限时锁聊天 ===== */
+.chatlockbar{padding:0 12px}
+.chatlockbar .lockcard{margin:4px 0 8px}
+.lockcard{background:#fff5f6;border:1px solid rgba(225,70,90,.28);border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(220,70,90,.08)}
+.lockcard .lc-h{font-size:14px;font-weight:800;color:#d33a4a;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.lockcard .lc-b{font-size:13px;color:#2b3038;line-height:1.6}
+.lockcard .lc-time{font-size:12px;color:#7c858f;margin-top:5px}
+.lockcard .lc-cd{color:#d33a4a;font-weight:700;font-variant-numeric:tabular-nums}
+.lockcard .lc-btn{margin-top:10px;float:right;background:#e5484d;color:#fff;border:0;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700}
+.lockcard:after{content:"";display:block;clear:both}
+.lockcard .lc-done{font-size:12px;color:#98a0aa;margin-top:8px;text-align:right}
+.sesslock.lockedtag{background:rgba(229,72,77,.13);color:#d33a4a}
 </style>
 <style id="skinCSS"></style>
 <style id="hisSkinCSS"></style>
@@ -1317,6 +1330,7 @@ body.dual-on .dual-view{display:flex}
       <div class="iconbtn" id="dualBtn" onclick="toggleDual()" title="双向视角">⇅</div>
       <div class="iconbtn" id="filterBtn" onclick="openChatMenu()">≡</div>
     </div>
+    <div class="chatlockbar" id="chatLockBar"></div>
     <div class="dmfull" id="dmLayer"></div>
     <div id="mjPick"></div>
     <div id="dualView" class="dual-view">
@@ -2021,6 +2035,7 @@ function normalize(o){
   if(typeof o.annivStart!=="string") o.annivStart = "";
   if(!Array.isArray(o.annivs)) o.annivs = [];
   if(!Array.isArray(o.phoneChecks)) o.phoneChecks=[];
+  if(!Array.isArray(o.chatLocks)) o.chatLocks=[];
   if(!o.careLog || typeof o.careLog!=="object") o.careLog={};
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000; });
@@ -2171,6 +2186,7 @@ function blankState(){
     annivStart: "",            // 在一起开始日期 YYYY-MM-DD
     annivs: [],                // 纪念日 [{id,name,date}]
     phoneChecks: [],           // 查岗小票
+    chatLocks: [],             // 查岗后的限时聊天锁 [{by,target,until,dur}]
     careLog: {},               // 作息/生理期当天是否提醒过
     threads: {},
     bubbles: [],               // 气泡库：用户自己粘进来的 CSS
@@ -2939,6 +2955,10 @@ function herGate(){
   return {locked:false, why:""};
 }
 function herBlocked(){
+  if(S.view==="her" && curRole){
+    const cl=chatLockFind(curRole);
+    if(cl){ toast("🔒 "+soleName(cl.by)+" 锁住了这个聊天，还剩 "+lockRemainText(curRole)+"（点上方「强行解除」）"); return true; }
+  }
   const g=herGate();
   if(!g.locked) return false;
   toast(g.why||"现在发不出去");
@@ -3042,6 +3062,15 @@ function syncBar(){
   if(S.view==="him"){
     bar.classList.add("locked"); inp.disabled=true;
     inp.placeholder="梦角视角只能看，不能发"; inp.blur(); return;
+  }
+  const _cl=curRole?chatLockFind(curRole):null;
+  if(_cl){
+    bar.classList.add("locked"); bar.classList.remove("stkonly");
+    inp.disabled=true; inp.blur();
+    try{ closeEmojiPanel(); closeCardDock(); }catch(e){}
+    const cb0=document.getElementById("callBtn"); if(cb0) cb0.style.display="none";
+    inp.placeholder="🔒 "+soleName(_cl.by)+" 已锁定这个聊天，还剩 "+lockRemainText(curRole);
+    return;
   }
   const g=herGate();
   const cardonly = revMode() && !S.settings.freeReply;
@@ -3593,6 +3622,10 @@ function doPhoneCheck(rid,auto){
   else if(result==="calm") hisWords=calmWords[Math.floor(Math.random()*calmWords.length)];
   else hisWords=emptyWords[Math.floor(Math.random()*emptyWords.length)];
   const rec={id:uid(),rid:rid,ts:now(),result:result,items:items,hisWords:hisWords,auto:!!auto};
+  if(result==="jealous" && items.length){
+    const lk=chatLockOnCheck(rid,items,pos);
+    if(lk){ rec.lockedTarget=lk.target; rec.lockMins=Math.round(lk.dur/60000); }
+  }
   S.phoneChecks=S.phoneChecks||[]; S.phoneChecks.unshift(rec);
   if(S.phoneChecks.length>30) S.phoneChecks.length=30;
   if(result==="jealous"){
@@ -3619,6 +3652,7 @@ function openPhoneReceipt(id){
       '<h4>'+esc(r.name)+' 的查岗报告</h4><div class="rsub">'+tm+' · '+(rec.auto?"自动查岗":"手动查岗")+'</div>'+
       rows+
       '<div class="receipt-line"><span class="rt">查岗结果</span><span>'+resTxt+'</span></div>'+
+      (rec.lockedTarget?'<div class="receipt-line"><span class="rt">附加操作</span><span>🔒 锁定「'+esc(soleName(rec.lockedTarget))+'」'+rec.lockMins+' 分钟</span></div>':'')+
       '<div class="receipt-res">💬 他说：'+esc(rec.hisWords||"")+'</div>'+
     '</div>'+
     '<div class="inputline"><button class="btn2" style="flex:1" onclick="rbTab=\'check\';renderRbSheet()">‹ 返回</button><button style="flex:1" onclick="doPhoneCheck(\''+rec.rid+'\',false)">再查一次</button></div>');
@@ -3633,6 +3667,127 @@ function phoneAutoTick(){
     if(Math.random()<p){ try{ doPhoneCheck(r.id,true); }catch(e){} }
   });
   save();
+}
+
+/* ---- 查岗后的限时聊天锁 ---- */
+function lockCdText(ms){
+  ms=Math.max(0,ms||0);
+  const s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60), ss=s%60;
+  const p=n=>String(n).padStart(2,"0");
+  return h>0 ? (h+":"+p(m)+":"+p(ss)) : (p(m)+":"+p(ss));
+}
+function chatLockFind(tid){
+  if(!tid) return null;
+  const l=(S.chatLocks||[]).find(x=>x && x.target===tid && x.until>now());
+  return l||null;
+}
+function lockByOf(tid, fallback){
+  const l=chatLockFind(tid);
+  return (l&&l.by)||fallback||((S.roles||[])[0]||{}).id;
+}
+function lockRemainText(tid){
+  const l=chatLockFind(tid); return l?lockCdText(l.until-now()):"";
+}
+function chatLockTick(){
+  if(!Array.isArray(S.chatLocks) || !S.chatLocks.length){ updateLockDom(); return; }
+  let chg=false; const keep=[];
+  S.chatLocks.forEach(l=>{
+    if(!l || l.until<=now()){
+      if(l){
+        chg=true;
+        const byN=soleName(l.by), tgN=soleName(l.target);
+        try{
+          const tb=threadOf(l.by)||[];
+          tb.push({id:uid(),from:"sys",type:"phone",text:"【锁聊天】时间到了，「"+tgN+"」的聊天锁已自动解除。",ts:now()});
+          const tt=threadOf(l.target);
+          tt.push({id:uid(),from:"sys",type:"phone",text:"【锁聊天】"+byN+"设的限时锁到时间了，聊天已恢复。",ts:now()});
+        }catch(e){}
+      }
+    } else keep.push(l);
+  });
+  if(chg){
+    S.chatLocks=keep; save();
+    renderHome();
+    if(curRole && document.getElementById("v-chat") && document.getElementById("v-chat").classList.contains("active")) renderChat(true);
+    else updateLockDom();
+  } else updateLockDom();
+}
+function updateLockDom(){
+  document.querySelectorAll(".lc-cd").forEach(el=>{
+    const u=Number(el.getAttribute("data-until")||0);
+    if(u){ el.textContent=lockCdText(u-now()); }
+  });
+  const bar=document.getElementById("chatLockBar");
+  if(bar){
+    const l=(S.view==="her" && curRole)?chatLockFind(curRole):null;
+    if(l){ bar.innerHTML=chatLockCardHtml({lock:l}); }
+    else if(bar.innerHTML) bar.innerHTML="";
+  }
+}
+function chatLockCardHtml(m){
+  const l=(m&&m.lock)||{}; if(!l.until) return "";
+  const byN=soleName(l.by), tgN=soleName(l.target);
+  const active=l.until>now();
+  return '<div class="lockcard" data-ltid="'+esc(l.target||"")+'">'+
+    '<div class="lc-h">🔒 聊天已锁定</div>'+
+    '<div class="lc-b"><b>'+esc(byN)+'</b> 已锁定你与「'+esc(tgN)+'」的聊天。</div>'+
+    '<div class="lc-time">剩余 <span class="lc-cd" data-until="'+l.until+'">'+lockCdText(l.until-now())+'</span></div>'+
+    (active?'<button class="lc-btn" onclick="forceUnlockChat(\''+l.target+'\')">强行解除</button>':'<div class="lc-done">已解除</div>')+
+    '</div>';
+}
+function createChatLock(by,target,mins){
+  if(!by||!target||by===target) return null;
+  if(!(S.roles||[]).some(r=>r.id===target)) return null;
+  const old=chatLockFind(target);
+  if(old){ S.chatLocks=(S.chatLocks||[]).filter(x=>x!==old); }
+  const dur=Math.max(1,Math.round(mins))*60000;
+  const l={id:uid(),by:by,target:target,ts:now(),dur:dur,until:now()+dur};
+  S.chatLocks=S.chatLocks||[]; S.chatLocks.push(l);
+  const byN=soleName(by), tgN=soleName(target);
+  const msgPool=["你要相信我","早点睡吧，别聊太晚","我这边有点事，晚点找你","先不聊啦","今天先到这儿"];
+  const msg=msgPool[Math.floor(Math.random()*msgPool.length)];
+  // 他以你的名义给对方发一条
+  try{
+    const tt=threadOf(target);
+    tt.push({id:uid(),from:"her",text:msg,ts:now(),delivered:"full",shown:msg,byPhone:by});
+  }catch(e){}
+  // 在你的对话框里留系统提示 + 锁定卡片
+  try{
+    const tb=threadOf(by);
+    tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+byN+"拿起了你的手机……",ts:now()});
+    tb.push({id:uid(),from:"sys",type:"phone",text:"【查手机】"+byN+"用你的手机给「"+tgN+"」发了一条消息：「"+msg+"」",ts:now()+1});
+    tb.push({id:uid(),from:"sys",type:"phone",text:"【锁聊天】"+byN+"锁住了你与「"+tgN+"」的聊天，时长 "+(dur/60000)+" 分钟。",ts:now()+2});
+    tb.push({id:uid(),from:"sys",type:"chatlock",text:"聊天已锁定",ts:now()+3,lock:{by:by,target:target,until:l.until,dur:dur}});
+  }catch(e){}
+  try{ actLog(by,"查岗后锁住了你和「"+tgN+"」的聊天 "+Math.round(dur/60000)+" 分钟"); }catch(e){}
+  save();
+  if(S.settings.sound){ try{ beep(); }catch(e){} }
+  toast("🔒 "+byN+" 锁住了你和「"+tgN+"」的聊天 "+Math.round(dur/60000)+" 分钟");
+  renderHome();
+  if(curRole && (curRole===by || curRole===target)) renderChat(true); else updateLockDom();
+  return l;
+}
+function forceUnlockChat(tid){
+  const l=chatLockFind(tid); if(!l){ toast("这个聊天没有被锁"); return; }
+  S.chatLocks=(S.chatLocks||[]).filter(x=>x!==l);
+  const byN=soleName(l.by), tgN=soleName(l.target);
+  try{
+    const tb=threadOf(l.by);
+    tb.push({id:uid(),from:"sys",type:"phone",text:"【锁聊天】你强行解除了与「"+tgN+"」的聊天锁。",ts:now()});
+    const tt=threadOf(l.target);
+    tt.push({id:uid(),from:"sys",type:"phone",text:"【锁聊天】"+byN+"的限时锁被你强行解除了。",ts:now()});
+    actLog(l.by,"你强行解除了聊天锁");
+  }catch(e){}
+  save(); renderHome();
+  if(curRole) renderChat(true); else updateLockDom();
+  toast("已强行解除聊天锁");
+}
+function chatLockOnCheck(rid,items,posKey){
+  if(!rid || !items || !items.length) return null;
+  const p={gentle:0.2,normal:0.55,jealous:0.85,yandere:1}[posKey]||0.55;
+  if(Math.random()>p) return null;
+  const mins={gentle:10,normal:20,jealous:20,yandere:30}[posKey]||20;
+  return createChatLock(rid,items[0].rid,mins);
 }
 
 /* ---- 作息 & 生理期关怀 ---- */
@@ -5000,7 +5155,8 @@ function renderHome(){
     const t = last? hm(last.ts) : "";
     const lk=soleLock();
     const shut = !!(lk && lk.by!==r.id && S.view==="her");
-    const lockTag = (lk && lk.by===r.id) ? ' <span class="sesslock">专属</span>' : '';
+    const clk=chatLockFind(r.id);
+    const lockTag = (clk ? ' <span class="sesslock lockedtag">🔒 '+lockCdText(clk.until-now())+'</span>' : ((lk && lk.by===r.id) ? ' <span class="sesslock">专属</span>' : ''));
     return '<div class="sess'+(shut?" shut":"")+'" onclick="openChat(\''+r.id+'\')">'+
       avHtml(r,42)+
       '<div class="sess-main"><div class="sess-name">'+esc(r.name)+lockTag+'<span class="sessmood" title="'+esc(moodOf(r.id).name)+'">'+moodOf(r.id).emoji+'</span><span class="sessact">'+actOf(r.id).emoji+esc(actOf(r.id).text)+'</span></div>'+
@@ -5030,6 +5186,7 @@ function openChat(id){
   document.getElementById("tabbar").classList.add("hide");
   refreshChatHead();
   renderChat();
+  updateLockDom();
   try{ renderQuotaTip(); }catch(e){}
 }
 function refreshChatHead(){
@@ -5117,6 +5274,7 @@ function renderChat(scroll){
   }
   syncBar();
   renderCountdown();
+  updateLockDom();
   if(typeof dualRender==="function") dualRender();
 }
 
@@ -5580,6 +5738,8 @@ function markReadAll(rid){
 
 function renderOne(m){
   if(m.type==="call") return '<div class="callrec">'+esc(m.text)+'</div>';
+  if(m.type==="phone") return '<div class="msg-pat">'+esc(m.text)+'</div>';
+  if(m.type==="chatlock") return chatLockCardHtml(m);
   if(m.type==="pat") return '<div class="msg-pat"><span class="patd">♡</span>'+esc(m.text)+'<span class="patd">♡</span></div>';
   if(m.type==="choice") return choiceMsgHtml(m);
   const isHer = m.from==="her";
@@ -10206,6 +10366,7 @@ function bindSplash(){
   try{ offlineCatchUp(); }catch(e){}
   save(); renderHome(); refreshMine(); bindSplash(); maybeShowSplash();
   setInterval(sysTick, 9000);
+  setInterval(()=>{ try{ chatLockTick(); }catch(e){} }, 1000);
   setInterval(()=>{ try{ pushTick(); herPushTick(); bgRotateTick(); bubbleTick(); renderQuotaTip(); soleTick(); borrowTick(); momTick(); ltTick(); }catch(e){} }, 3000);
   setInterval(()=>{
     if(!revMode()) return;
