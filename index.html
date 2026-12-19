@@ -1484,6 +1484,7 @@ body.dual-on .dual-view{display:flex}
       <div class="item" id="actItem" onclick="openActLog()" style="display:none"><div class="ic" data-ic="clock"></div><div class="tx"><b>历史动作</b><span id="actStat">他调了什么、锁了什么</span></div><div class="ar">›</div></div>
       <div class="item" id="rateItem" onclick="openRate()"><div class="ic" data-ic="clock"></div><div class="tx"><b>回复频率</b><span id="rateStat">1 ～ 6 秒</span></div><div class="ar">›</div></div>
       <div class="item" id="probItem" onclick="openProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>概率设置</b><span id="probStat">贴气泡 18% · 表情包 12%</span></div><div class="ar">›</div></div>
+      <div class="item" onclick="openMjActs()"><div class="ic" data-ic="dice"></div><div class="tx"><b>梦角的小动作</b><span id="mjActStat">朋友圈 35% · 转账 10% · 红包 15%</span></div><div class="ar">›</div></div>
     </div>
     <div class="block">
       <div class="item" id="sysItem" onclick="openSysRule()"><div class="ic" data-ic="bot"></div><div class="tx"><b>系统发送规则</b><span id="sysRuleStat">你离开 12 秒后开始替他回</span></div><div class="ar">›</div></div>
@@ -1967,6 +1968,8 @@ function normalize(o){
   if(!Array.isArray(o.kaoCards)) o.kaoCards = KAO_DEFAULT.map(t=>({id:uid(),t:t}));
   if(!Array.isArray(o.bills)) o.bills = [];
   if(typeof o.settings.balance!=="number" || !isFinite(o.settings.balance)) o.settings.balance = 520;
+  if(!o.settings.mjAct || typeof o.settings.mjAct!=="object") o.settings.mjAct = {on:true, mom:35, transfer:10, redpacket:15, gap:60};
+  else { if(o.settings.mjAct.on==null) o.settings.mjAct.on=true; if(o.settings.mjAct.mom==null) o.settings.mjAct.mom=35; if(o.settings.mjAct.transfer==null) o.settings.mjAct.transfer=10; if(o.settings.mjAct.redpacket==null) o.settings.mjAct.redpacket=15; if(o.settings.mjAct.gap==null) o.settings.mjAct.gap=60; }
   // 一次性清掉早期内置的示例字卡，用户自己写的一条不动
   if(!o.seedCleared){
     o.cards = o.cards.filter(c=>!SEED_TEXTS.has(c.t));
@@ -2118,7 +2121,8 @@ function blankState(){
                mode:"normal", pNormal:20, pDist:20, pPart:20, pLost:20, pCut:20, pQuad:true, pFive:true,
                proact:{card:70,stk:20,call:10}, proCfg:{allow:true,min:1,max:3,wMin:10,wMax:60}, idle:12, sysGap:26,
                pushOn:true, pushMin:60, pushMax:180, theme:"#6B7482", bg:null, bgHome:null, bgChat:null,
-               emojis:EMOJI_DEFAULT.join(""), emojiSeedCleared:true, balance:520 },
+               emojis:EMOJI_DEFAULT.join(""), emojiSeedCleared:true, balance:520,
+               mjAct:{on:true, mom:35, transfer:10, redpacket:15, gap:60} },
     imgs: [],
     me: {name:"我", avatar:null},
     stk: [], stkMigrated: true,
@@ -3300,6 +3304,112 @@ function renderPickUI(host,kind,style,texts){
       '</div></div>';
   }
 }
+/* ---------- 梦角的小动作：主动发朋友圈 / 转账 / 红包（各自独立概率） ---------- */
+function mjActCfg(){
+  const d={on:true,mom:35,transfer:10,redpacket:15,gap:60};
+  const a=(S.settings&&S.settings.mjAct)||{};
+  const out={on:a.on!==false};
+  ["mom","transfer","redpacket"].forEach(k=>{ let v=Number(a[k]); if(!isFinite(v)) v=d[k]; out[k]=Math.max(0,Math.min(100,Math.round(v))); });
+  let g=Number(a.gap); if(!isFinite(g)) g=d.gap; out.gap=Math.max(5,Math.min(3600,Math.round(g)));
+  return out;
+}
+function mjActStatText(){
+  const a=mjActCfg();
+  return a.on ? ("朋友圈 "+a.mom+"% · 转账 "+a.transfer+"% · 红包 "+a.redpacket+"%") : "已关闭";
+}
+function mjActRow(label,key,val,tip){
+  return '<div class="opt">'+label+'<span id="mja_'+key+'">'+val+'%</span></div>'+
+    '<div style="padding:0 6px 4px"><input id="mjas_'+key+'" type="range" class="slider" style="--p:'+val+'%" min="0" max="100" step="1" value="'+val+'" oninput="this.style.setProperty(\'--p\',this.value+\'%\');setMjAct(\''+key+'\',+this.value)"></div>'+
+    (tip?'<div class="hint" style="margin:0 2px 10px">'+tip+'</div>':'');
+}
+function openMjActs(){
+  const a=mjActCfg();
+  openSheet('<h3>梦角的小动作</h3>'+
+    '<div class="hint">他回完你之后，按各自的概率主动发朋友圈、转账、红包；三项互相独立，0% 就是不发。</div>'+
+    '<div class="frblk" style="margin-bottom:10px"><div class="frline"><span class="lb">梦角主动小动作</span><span class="nb">'+
+      '<span class="frsw '+(a.on?"":"off")+'" onclick="toggleMjActsOn()">'+(a.on?"开":"关")+'</span></span></div>'+
+      '<span class="frd">关掉后朋友圈、转账、红包都不会自己触发；手动发的按钮不受影响。</span></div>'+
+    (a.on ? (
+      mjActRow("主动发朋友圈","mom",a.mom,"他有空的时候自己发一条，文字和配图从你的字卡、表情包里随机抽。")+
+      mjActRow("主动发转账","transfer",a.transfer,"他给你发一张转账卡片，金额从 5.20 / 13.14 / 52 / 99.99 / 520 里随机，备注从字卡库抽。")+
+      mjActRow("主动发红包","redpacket",a.redpacket,"他给你发一个红包，金额和祝福语同样随机，点开就能拆。")+
+      '<div class="frblk"><div class="frline"><span class="lb">最短间隔</span><span class="nb">'+
+        '<input class="frnum" id="mjaGap" type="number" inputmode="numeric" min="5" max="3600" value="'+a.gap+'" onchange="setMjActGap(this.value)"><span class="frunit">秒</span></span></div>'+
+        '<span class="frd">两次主动小动作之间至少隔这么久，防止概率调高后刷屏。</span></div>'
+    ) : ''));
+}
+function toggleMjActsOn(){
+  if(himRO()) return;
+  const a=S.settings.mjAct||{}; a.on=!(a.on!==false);
+  S.settings.mjAct=a; save(); openMjActs(); refreshSettings&&refreshSettings();
+  toast(a.on?"梦角主动小动作：开":"梦角主动小动作：关");
+}
+function setMjAct(key,v){
+  if(himRO()) return;
+  v=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+  const a=S.settings.mjAct||(S.settings.mjAct={}); a[key]=v;
+  save(); refreshSettings&&refreshSettings();
+  const el=document.getElementById("mja_"+key); if(el) el.textContent=v+"%";
+  const st=document.getElementById("mjActStat"); if(st) st.textContent=mjActStatText();
+}
+function setMjActGap(raw){
+  if(himRO()) return;
+  let v=Math.round(Number(raw)); if(!isFinite(v)) v=60; v=Math.max(5,Math.min(3600,v));
+  const a=S.settings.mjAct||(S.settings.mjAct={}); a.gap=v;
+  save(); const el=document.getElementById("mjaGap"); if(el) el.value=v;
+  refreshSettings&&refreshSettings();
+}
+function mjPickCardText(rid){
+  const pool=[];
+  (S.cards||[]).forEach(c=>{ if(c && c.t) pool.push(String(c.t).trim()); });
+  const r=(S.roles||[]).find(x=>x.id===rid);
+  if(r && Array.isArray(r.cards)) r.cards.forEach(c=>{ if(c && c.t) pool.push(String(c.t).trim()); });
+  const list=pool.filter(t=>t && t.length<=40);
+  return list.length ? list[Math.floor(Math.random()*list.length)] : "";
+}
+function hisSendPay(rid, type){
+  if(!rid) return false;
+  const pays=[5.2,13.14,52,99.99,520];
+  const amt=pays[Math.floor(Math.random()*pays.length)];
+  const fromCard=mjPickCardText(rid);
+  const th=threadOf(rid);
+  if(type==="transfer"){
+    const note=fromCard||"拿去买点喜欢的";
+    th.push({id:uid(),from:"him",type:"transfer",amount:amt,note:note.slice(0,40),status:"pending",ts:now(),delivered:"full",shown:"[转账 ¥"+yuanFmt(amt)+"]"});
+    save(); if(curRole===rid) renderChat(true);
+    toast("TA 给你转了 ¥"+yuanFmt(amt));
+  }else{
+    const wishes=["恭喜发财，大吉大利","天天开心","请收下","给你花"];
+    const wish=(fromCard||wishes[Math.floor(Math.random()*wishes.length)]).slice(0,40);
+    th.push({id:uid(),from:"him",type:"redpacket",amount:amt,wish:wish,status:"pending",ts:now(),delivered:"full",shown:"[红包 ¥"+yuanFmt(amt)+"]"});
+    save(); if(curRole===rid) renderChat(true);
+    toast("TA 给你发了一个红包");
+  }
+  if(S.settings.sound) beep();
+  return true;
+}
+function maybeMjActs(rid){
+  const a=mjActCfg(); if(!a.on || !rid) return;
+  const r=(S.roles||[]).find(x=>x.id===rid); if(!r) return;
+  if(now()-Number(r.mjActAt||0) < a.gap*1000) return;
+  let fired=false, delay=1200;
+  const plan=[];
+  if(a.mom>0 && Math.random()<a.mom/100) plan.push("mom");
+  if(a.transfer>0 && Math.random()<a.transfer/100) plan.push("transfer");
+  if(a.redpacket>0 && Math.random()<a.redpacket/100) plan.push("redpacket");
+  if(!plan.length) return;
+  r.mjActAt=now(); save();
+  plan.forEach(kind=>{
+    delay+=900+Math.random()*900;
+    const dly=delay;
+    setTimeout(()=>{
+      try{
+        if(kind==="mom"){ momHimPost(rid,false); }
+        else { hisSendPay(rid,kind); }
+      }catch(e){}
+    }, dly);
+  });
+}
 /* 随机截图聊天记录 → 聊天界面 / 朋友圈 */
 function mjMakeShot(rid){
   const th=threadOf(rid).filter(m=>m.type!=="pat"&&m.type!=="call").slice(-8);
@@ -3379,6 +3489,8 @@ function maybeHisAfter(rid){
   if(Math.random()<0.14){
     setTimeout(()=>{ try{ mjShot(rid, Math.random()<0.5?"chat":"moments"); }catch(e){} }, 1200+Math.random()*1600);
   }
+  // 梦角的小动作：发朋友圈 / 转账 / 红包（各自概率 + 最短间隔）
+  try{ maybeMjActs(rid); }catch(e){}
 }
 function mjManualShot(){ mjShot(curRole,"chat"); }
 function mjManualPat(){ if(!curRole) return; openPatPicker("him"); }
@@ -8641,13 +8753,14 @@ function momHimPost(rid, manual){
       }
     }
   }
-  if(!texts.length && !pics.length) return;
+  if(!texts.length && !pics.length) return false;
   momList().unshift({id:uid(), rid:rid, from:"him", text:texts.join("\n"),
     cards:texts.slice(), pics:pics, ts:now(), seed:Math.random(), likes:[], cmts:[]});
   save();
   const mv=document.getElementById("mvPage");
   if(mv && mv.classList.contains("on")) renderMoments();
   if(manual) toast("他发了一条朋友圈");
+  return true;
 }
 function momTick(){
   if(S._momTick && now()-S._momTick < 15000) return;
@@ -8657,9 +8770,10 @@ function momTick(){
     if(!r) return;
     if(!r.momAt){ r.momAt=now()+(40+Math.random()*120)*60000; chg=true; return; }   // 40~160 分钟后第一条
     if(now()<r.momAt) return;
-    r.momAt=now()+(120+Math.random()*300)*60000;    // 之后 2~7 小时一条
+    r.momAt=now()+(60+Math.random()*180)*60000;    // 之后 1~4 小时再轮到一次
     chg=true;
-    try{ momHimPost(r.id,false); }catch(e){}
+    const _ma=mjActCfg();
+    if(_ma.on && Math.random()<_ma.mom/100){ try{ momHimPost(r.id,false); }catch(e){} }
   });
   if(chg) save();
   try{ momReactTick(); }catch(e){}
@@ -9279,6 +9393,8 @@ function setMode(m){
 }
 function refreshSettings(){
   const ws=document.getElementById("walletStat"); if(ws) ws.textContent="¥"+yuanFmt(S.settings.balance)+" · 模拟零钱";
+  const mjA=document.getElementById("mjActStat");
+  if(mjA){ const a=mjActCfg(); mjA.textContent=a.on?("朋友圈 "+a.mom+"% · 转账 "+a.transfer+"% · 红包 "+a.redpacket+"%"):"已关闭"; }
   const ms=document.getElementById("modeStat");
   if(ms) ms.textContent = (S.settings.mode==="normal") ? "正常模式" : "反向字卡模式";
   const n=(S.imgs||[]).length, d=imgDup();
