@@ -1748,6 +1748,7 @@ body.dual-on .dual-view{display:flex}
 .ab-heroinfo span{font-size:11px;color:rgba(255,255,255,.74)}
 .ab-sect{display:flex;align-items:flex-end;justify-content:space-between;padding:14px 14px 8px}
 .ab-sect b{font-size:15px;font-weight:700;color:#f5f6fa}
+.ab-pushbtn{background:rgba(251,114,153,.14);border:1px solid rgba(251,114,153,.4);color:#ff8fb0;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;flex:0 0 auto}
 .ab-sect span{font-size:10.5px;color:#8b92a0;padding-bottom:1px}
 .ab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:0 12px}
 .ab-card{background:#181b22;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #252934}
@@ -6944,7 +6945,7 @@ function wtHomeHtml(){
         '<span class="ab-heroplay">▶</span>'+
         '<div class="ab-heroinfo"><b>'+esc(hero.title)+'</b><span>'+esc(hero.author)+' · '+esc(hero.views||"")+'播放 · '+esc(hero.duration)+'</span></div>'+
       '</div>'+
-      '<div class="ab-sect"><b>为 '+esc(rn)+' 推荐</b><span>根据字卡：'+esc(pref.slice(0,3).join(" · "))+'</span></div>'+
+      '<div class="ab-sect"><b>为 '+esc(rn)+' 推荐</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(pref.slice(0,3).join(" · "))+'</span><button class="ab-pushbtn" onclick="event.stopPropagation();wtTaRecommend()">让 TA 推给我</button></div>'+
       '<div class="ab-grid">'+rest.map(v=>
         '<div class="ab-card" onclick="wtPlayBv(\''+v.bvid+'\')">'+
           '<div class="ab-cover"><img src="'+esc(v.pic)+'" alt="" referrerpolicy="no-referrer"><span class="ab-cat">'+esc(v.cat)+'</span><span class="ab-dur">'+esc(v.duration)+'</span></div>'+
@@ -7287,6 +7288,27 @@ function abDataToVideo(d,bv){
   let cid=d.cid||(d.pages&&d.pages[0]&&d.pages[0].cid)||"";
   if(!d.aid||!cid) return null;
   return {bvid:d.bvid||bv,title:d.title||("B站视频 "+bv),author:(d.owner&&d.owner.name)||"B站UP主",cat:"视频",duration:abFmtDur(d.duration),views:abFmtViews(d.stat&&d.stat.view),pic:String(d.pic||"").replace(/^http:\/\//,"https://"),aid:d.aid,cid:cid};
+}
+function wtPickTaVideo(){
+  const pref=wtPrefCats(); const rn=abRoleName(); const ab=abData();
+  const arr=AB_POOL.map(v=>{
+    let sc=0; const pi=pref.indexOf(v.cat); if(pi>=0) sc+=40-pi*8;
+    if(rn && (v.title.indexOf(rn)>=0 || /恋与深空/.test(v.title))) sc+=26;
+    return {v:v,sc:sc};
+  }).sort((a,b)=>b.sc-a.sc).map(x=>x.v);
+  const fresh=arr.filter(v=>ab.history.indexOf(v.bvid)<0 && !ab.likes.some(x=>x===v.bvid));
+  const pool=(fresh.length?fresh:arr).slice(0,4);
+  return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+}
+function wtPickRecommendMsg(){
+  const v=wtPickTaVideo(); if(!v) return null;
+  return {type:"video",bvid:v.bvid,title:v.title,author:v.author,pic:v.pic,duration:v.duration,cat:v.cat};
+}
+function wtTaRecommend(){
+  const v=wtPickTaVideo(); if(!v){ toast("暂时没有可推荐的视频啦"); return; }
+  const d=imData();
+  d.messages.push({id:uid(),from:"him",type:"video",bvid:v.bvid,title:v.title,author:v.author,pic:v.pic,duration:v.duration,cat:v.cat,ts:now()});
+  save(); toast("TA把推荐的视频发到 iMessage 啦");
 }
 function wtPlayVideo(v){
   if(!v || !v.bvid) return;
@@ -7729,7 +7751,9 @@ function imActivePush(){
   _im.activeShowing=false;
   if(!_im.replyTimer){ _im.typing=false; imRemoveTyping(); }
   const d=imData(); const last=d.messages[d.messages.length-1];
-  const rep=imMakeReply("active",last);
+  let rep=null;
+  if(Math.random()<0.35 && typeof wtPickRecommendMsg==="function") rep=wtPickRecommendMsg();
+  if(!rep) rep=imMakeReply("active",last);
   imAppendHimMsg(Object.assign({id:uid(),from:"him",ts:now()},rep));
   imScheduleActive();
 }
