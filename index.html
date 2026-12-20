@@ -2332,7 +2332,7 @@ body.dual-on .dual-view{display:flex}
     <div class="block">
       <div class="item" onclick="resetAll()"><div class="ic" data-ic="reset"></div><div class="tx"><b>重置全部数据</b><span>清空会话、字卡与设置</span></div><div class="ar">›</div></div>
     </div>
-    <div class="hint" style="margin:14px 22px">Mirror 0.2.60 · 2026-12-20<br>所有内容本地存放，不上传。</div>
+    <div class="hint" style="margin:14px 22px">Mirror 0.2.61 · 2026-12-20<br>所有内容本地存放，不上传。</div>
   </div>
 
   <!-- 我的 -->
@@ -2481,7 +2481,7 @@ body.dual-on .dual-view{display:flex}
     <div class="sp-foot">
       <button type="button" class="sp-btn" id="spBtn">我已满 18 周岁，进入 Mirror</button>
       <div class="sp-tip">继续即表示你已阅读并同意以上内容</div>
-      <div class="sp-ver">v0.2.60 · 2026-12-20</div>
+      <div class="sp-ver">v0.2.61 · 2026-12-20</div>
     </div>
   </div>
 </div>
@@ -7066,8 +7066,8 @@ function wtHomeHtml(){
   '</div>';
 }
 function wtSetCat(c){ _wt.cat=c; _wt.query=""; wtRenderMain(); }
-const WT_DEFAULT_PROXY="https://mirror-bili-search.ximu3947.workers.dev";
-function wtProxyUrl(){ return (abSettings().proxyUrl||WT_DEFAULT_PROXY).trim().replace(/\/+$/,""); }
+const WT_DEFAULT_PROXY="https://mirror-bili-search-ximu.netlify.app/.netlify/functions/search";
+function wtProxyUrl(){ let s=(abSettings().proxyUrl||"").trim(); if(!s||s.indexOf("mirror-bili-search.ximu3947.workers.dev")>=0) s=WT_DEFAULT_PROXY; return s.replace(/\/+$/,""); }
 function wtHomeGo(){
   const el=document.getElementById("wtSearchInput"); const raw=String((el&&el.value)||"").trim();
   const bv=raw.match(/BV[0-9A-Za-z]{10}/);
@@ -7259,8 +7259,8 @@ function wtSettingsHtml(){
     '<div class="ab-setsec"><b>角色弹幕频率</b><div class="ab-segbtns">'+dmOpts.map(o=>'<div class="ab-segbtn'+(st.dmRate===o[0]?" on":"")+'" onclick="wtSetDmRate(\''+o[0]+'\')">'+o[1]+'</div>').join("")+'</div></div>'+
     '<div class="ab-setsec"><b>梦角搜索视频的来源</b><div class="ab-segbtns">'+srcOpts.map(o=>'<div class="ab-segbtn'+(st.searchSrc===o[0]?" on":"")+'" onclick="wtSetSearchSrc(\''+o[0]+'\')">'+o[1]+'</div>').join("")+'</div>'+
       '<p class="ab-note" style="margin-top:7px">字卡、朋友圈和同屏搜索记录会随机抽取内容，当作 TA 找视频的关键词来源</p></div>'+
-    '<div class="ab-setsec"><b>实时 B站搜索中转地址（可选）</b><p class="ab-note">填上 Cloudflare Worker 中转地址后，搜索框会实时搜整个 B站；不填就用内置 287 条视频库</p>'+
-      '<div class="ab-setadd"><input id="wtProxyInput" value="'+esc(st.proxyUrl||"")+'" placeholder="https://你的worker.workers.dev" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtSaveProxy();}"><button onclick="wtSaveProxy()">保存</button></div></div>'+
+    '<div class="ab-setsec"><b>实时 B站搜索中转地址（可选）</b><p class="ab-note">已内置免费中转，留空就能实时搜整个 B站；除非想换自己的地址，一般不用动</p>'+
+      '<div class="ab-setadd"><input id="wtProxyInput" value="'+esc(st.proxyUrl||"")+'" placeholder="留空即用默认中转" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtSaveProxy();}"><button onclick="wtSaveProxy()">保存</button></div></div>'+
     '<div class="ab-setsec"><b>手动搜索关键词</b><p class="ab-note">添加后会一起加进 TA 的搜索来源</p>'+
       '<div class="ab-setchips">'+st.keywords.map((w,i)=>'<span class="ab-setchip">'+esc(w)+'<i onclick="wtDelKeyword('+i+')">×</i></span>').join("")+'</div>'+
       '<div class="ab-setadd"><input id="wtKwInput" placeholder="输入关键词，比如：星空" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtAddKeyword();}"><button onclick="wtAddKeyword()">添加</button></div></div>'+
