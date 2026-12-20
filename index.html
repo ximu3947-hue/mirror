@@ -2318,7 +2318,7 @@ body.dual-on .dual-view{display:flex}
     <div class="block">
       <div class="item" onclick="resetAll()"><div class="ic" data-ic="reset"></div><div class="tx"><b>重置全部数据</b><span>清空会话、字卡与设置</span></div><div class="ar">›</div></div>
     </div>
-    <div class="hint" style="margin:14px 22px">Mirror 0.2.55 · 2026-12-20<br>所有内容本地存放，不上传。</div>
+    <div class="hint" style="margin:14px 22px">Mirror 0.2.56 · 2026-12-20<br>所有内容本地存放，不上传。</div>
   </div>
 
   <!-- 我的 -->
@@ -2467,7 +2467,7 @@ body.dual-on .dual-view{display:flex}
     <div class="sp-foot">
       <button type="button" class="sp-btn" id="spBtn">我已满 18 周岁，进入 Mirror</button>
       <div class="sp-tip">继续即表示你已阅读并同意以上内容</div>
-      <div class="sp-ver">v0.2.55 · 2026-12-20</div>
+      <div class="sp-ver">v0.2.56 · 2026-12-20</div>
     </div>
   </div>
 </div>
@@ -6868,7 +6868,7 @@ function renderAccompany(){
   const mb=document.getElementById("acMsgBox"); if(mb) mb.scrollTop=mb.scrollHeight;
 }
 /* ================= 观影 · 阿B一起看 ================= */
-const AB_POOL=[{"bvid":"BV16wUvzBEPA","title":"我复刻出了白银之城里侦探的武器：厄鸦杀手","author":"手工侠","cat":"游戏","duration":"06:48","views":"20.6万","pic":"http://i0.hdslb.com/bfs/archive/41f0e077597c23deeba2bd1917fb172fc4d9b767.jpg","aid":117806825735572,"cid":44548557793},{"bvid":"BV1gtCBzDE7j","title":"《镇魂街王者归来》定档12月11日！预约赢iPhone 17、华为手表，预抽卡领SSR武器自选箱！","author":"哔哩哔哩游戏中心","cat":"游戏","duration":"01:30","views":"6816","pic":"http://i1.hdslb.com/bfs/archive/ef6954c64b1d5d37ad2308bcd5253d438ce89bc6.jpg","aid":117756209012113,"cid":44310005811},{"bvid":"BV1ovUBzkE8G","title":"恋与深空「千年红豆神树相思送喜」企划——千年岁月流转，唯有相思，岁岁如初。","author":"恋与深空","cat":"游戏","duration":"03:43","views":"18.8万","pic":"http://i0.hdslb.com/bfs/archive/e8a2edb3bee90599f00c09e315884b67e3ad8be5.jpg","aid":117810936152089,"cid":44575359681},{"bvid":"BV1XWUtzgE1a","title":"宇宙的每一次重启，都是爱奔赴而来的序章——三周年版本「白首共此约」12月29日正式上线！","author":"恋与深空","cat":"游戏","duration":"06:55","views":"44.2万","pic":"http://i0.hdslb.com/bfs/archive/6bd5e56f68d5da3a40b92ce8b1024ee30f826192.jpg","aid":117802597876792,"cid":44537873300},{"bvid":"BV1qjk1z7EYR","title":"【热榜的歌单 第3期】2026年黑胶VIP爱听榜TOP100，那些我们一直在单曲循环的歌曲，首首动听！","author":"无损音乐分享厅","cat":"音乐","duration":"408:33","views":"243.2万","pic":"http://i0.hdslb.com/bfs/archive/a44e5b87e4daa7547718c894ff946170c6dfaf08.jpg","aid":117723241712182,"cid":44140332980},{"bvid":"BV1QuCEzwEeV","title":"𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕🤎我们太倔强 连天都不忍再反对🍂｜深情挚爱万年｜淡淡伤感/倔强/宿命感/氛围感","author":"奶酪小锦鲤","cat":"音乐","duration":"50:35","views":"28.0万","pic":"http://i0.hdslb.com/bfs/archive/7c808cbb98c2dd2b038dfc41546dadc1d00391cc.jpg","aid":117762450195444,"cid":44284448543},{"bvid":"BV1XYUazSEPx","title":"梅塔特隆周本连连看！钢琴奶奶：生死时空，音乐里早就藏着答案","author":"钢琴奶奶-尹松","cat":"音乐","duration":"29:43","views":"9.0万","pic":"http://i1.hdslb.com/bfs/archive/0a3eea7adac40cc1d21af1a90ed4b7f1acc17439.jpg","aid":117806305640726,"cid":44553014235},{"bvid":"BV1CmUTzPER1","title":"我家猫狗之间的关系，堪比宫斗！","author":"萌宠指南","cat":"萌宠","duration":"01:54","views":"8953","pic":"http://i1.hdslb.com/bfs/archive/4c35afdb8df2f3500d820c3a8f1b6bc5f80df258.jpg","aid":117789629161325,"cid":44470832871},{"bvid":"BV1KC1azAEsz","title":"这猫好像没有攻击代码！","author":"萌宠指南","cat":"萌宠","duration":"02:09","views":"127.5万","pic":"http://i0.hdslb.com/bfs/archive/db999c123afac71812c6b5cb15d0bc4c1a60b1b2.jpg","aid":117709886985533,"cid":44070406365},{"bvid":"BV1TfsH6zESZ","title":"这是一只流浪猫王的故事！","author":"萌宠指南","cat":"萌宠","duration":"03:53","views":"2.7万","pic":"http://i1.hdslb.com/bfs/archive/e2e3cbc3f6aecce81a16a009c74e700e721deb6d.jpg","aid":117620162434543,"cid":43627711706},{"bvid":"BV125ULzZE1V","title":"今天的迷宫冒险不正经。【UP动画】","author":"桔识","cat":"动画","duration":"03:52","views":"1.3万","pic":"http://i1.hdslb.com/bfs/archive/91236e8243928145d44a4efe6c1d18b9c01c8590.jpg","aid":117812378998978,"cid":44585126314},{"bvid":"BV1pyU5zJEER","title":"自制动画「镇龙钉3」第四集：部落最厉害的猎人，只因进了一片神秘树林就疯了！","author":"发条电影丶","cat":"动画","duration":"06:35","views":"1.0万","pic":"http://i2.hdslb.com/bfs/archive/8e239d9e94e17c88cadd4835d4286261710b9380.jpg","aid":117812983042386,"cid":44588927924},{"bvid":"BV1uCUezQE81","title":"关于姐姐与我灵魂协奏这件事……","author":"非影Q","cat":"动画","duration":"01:26","views":"6.8万","pic":"http://i0.hdslb.com/bfs/archive/b5df92a9ce35b423058a3f846b0139f90ea2f642.jpg","aid":117806758691081,"cid":44556486380},{"bvid":"BV1hUULzvEa9","title":"在北海老城区小巷子里吃本地人私藏烧鸭饭，整个人都被震惊到了！烧鸭饭18块 加个鸭腿才11块 性价比简直无敌#广西美食#北海美食#烧鸭饭","author":"达哥在上海","cat":"美食","duration":"07:31","views":"14.8万","pic":"http://i2.hdslb.com/bfs/archive/ea56b1a23aa946399d6737b4e8628a461d91011d.jpg","aid":117812077008649,"cid":44583093119},{"bvid":"BV19XC1z1EMz","title":"巴塞罗那vlog | 美食好景大推荐！好吃又好逛，宝藏挖不完！","author":"老陈OBG","cat":"美食","duration":"22:03","views":"1.7万","pic":"http://i2.hdslb.com/bfs/archive/6f8255727935575920072123ed28f685d71d478e.jpg","aid":117779327879565,"cid":44424892186},{"bvid":"BV1aN411876W","title":"【星空入门】第一次📷拍星空⭐怎么拍？如何做好规划？|前期篇","author":"p_oTATo","cat":"星空","duration":"11:02","views":"15.3万","pic":"http://i0.hdslb.com/bfs/archive/e19ca81f402191964b0ae0d13093af5b38ad956b.jpg","aid":489569786,"cid":1230161140},{"bvid":"BV1BW41197rW","title":"[教程]如何拍摄星空，霸占朋友圈 links","author":"Linksphotograph","cat":"星空","duration":"08:00","views":"61.2万","pic":"http://i1.hdslb.com/bfs/archive/c515142b5751250c0a942ef20a16ea39f3014e20.jpg","aid":29829168,"cid":51932501},{"bvid":"BV1WyUzzxE2X","title":"新月与异星/4K星空摄影/蓝色星原","author":"开四圈的小吴","cat":"星空","duration":"00:43","views":"24","pic":"http://i0.hdslb.com/bfs/archive/f8e8db54caecdba4b8c54266bfcce504cc56ac5e.jpg","aid":117809912748130,"cid":44570772929},{"bvid":"BV1pGCHzdErG","title":"【漫士】宇宙中找不到外星人，意味着我们的未来很危险","author":"漫士沉思录","cat":"宇宙","duration":"20:33","views":"95.8万","pic":"http://i1.hdslb.com/bfs/archive/6420730cc47ce145aedd6c44690ad5927225b105.jpg","aid":117762852656607,"cid":44344148381},{"bvid":"BV1ruCQzgEeL","title":"褐矮星表面发现水冰！【天文新鲜事】","author":"Linvo说宇宙","cat":"宇宙","duration":"06:02","views":"26.6万","pic":"http://i0.hdslb.com/bfs/archive/cded4b8c74690a09279df89226e97a3dceecb4ae.jpg","aid":117782247185874,"cid":44434853366},{"bvid":"BV1X4CbzbEiS","title":"首发抢先看！杀疯了 小米18标准版详细体验 | 双两亿镜头 潜望大底长焦看齐Pro「科技美学体验」","author":"科技美学","cat":"科技","duration":"09:55","views":"60.2万","pic":"http://i2.hdslb.com/bfs/archive/52d3ca7e0cc9159dde711f4f508cfd99eaa0c066.jpg","aid":117751460927377,"cid":44288377323},{"bvid":"BV17DkrzBEfH","title":"10 秒售罄！国产MR头显站起来了｜PICO Space Pro详细体验、对比热门头显有何优势？","author":"科技美学","cat":"科技","duration":"15:19","views":"42.2万","pic":"http://i0.hdslb.com/bfs/archive/be856324f50fa7b2f8702e1afdb9b4d162482765.jpg","aid":117721530440352,"cid":44132206373},{"bvid":"BV1k4CEzUEZs","title":"两分钟发布会｜震惊！小米18标准版终于上市！小米手环11迎来原神定制版本、小米Watch 6钛合金机身 独立小手机、一波家电再来袭","author":"科技美学","cat":"科技","duration":"08:38","views":"32.9万","pic":"http://i1.hdslb.com/bfs/archive/c58f92be82c9625436858beaa7645b99b9590187.jpg","aid":117762517113247,"cid":44352733930},{"bvid":"BV1WcUjz4EB1","title":"锐评最猛烈的一期降临，玻璃心请慎重打开","author":"摄影恩哥","cat":"摄影","duration":"01:28","views":"13.0万","pic":"http://i0.hdslb.com/bfs/archive/36e19703baa8145297156ed417721707e981e997.jpg","aid":117812211220593,"cid":44584011749},{"bvid":"BV1eUUhzDE78","title":"评论区摄影大赛烟火与流年佳作篇开启，欢迎投稿好的作品会让更多人看到？","author":"摄影恩哥","cat":"摄影","duration":"01:39","views":"6.2万","pic":"http://i2.hdslb.com/bfs/archive/dfb5de98777850f4569dbe09b4e47f6a6f5dd834.jpg","aid":117806456701032,"cid":44554257650},{"bvid":"BV1p3m2zMEyP","title":"如果有一天所有人会变成最喜欢的二次元角色（我的超能力是常识改变.Ⅲ","author":"珊山珊山珊","cat":"二次元","duration":"11:18","views":"5.6万","pic":"http://i2.hdslb.com/bfs/archive/ad991a131d6e317e833469dfa84d4a5c528070ab.jpg","aid":117794360268209,"cid":44493377240},{"bvid":"BV1L6mRznEES","title":"“拒绝不了此等萌物！”","author":"哇周某人","cat":"二次元","duration":"01:24","views":"19.3万","pic":"http://i1.hdslb.com/bfs/archive/8abdef62d7412333e7e1e73e48317fc4886ffb36.jpg","aid":117799527645259,"cid":44518605191},{"bvid":"BV18g44zyESx","title":"【零基础吉他系统教学，吉他入门，吉他教程】【1-100集】","author":"宏磊吉他教学","cat":"吉他","duration":"648:51","views":"293.1万","pic":"http://i1.hdslb.com/bfs/archive/5801ffbe1d9ce20067756fdfd483a52c2ff735b3.jpg","aid":115353627658750,"cid":32980733935},{"bvid":"BV1c7411t7dR","title":"「保姆级吉他零基础教学」入门吉他只需两周！32集全（吉他弹唱/吉他教程/吉他自学/吉他基础/吉他练习/吉他演奏）4K","author":"吉他情报局","cat":"吉他","duration":"244:06","views":"1395.5万","pic":"http://i1.hdslb.com/bfs/archive/2a902ef875d976ba6b2ecfe1dbe82fbc08ac9f4b.jpg","aid":88038918,"cid":857582472}];
+const AB_POOL=[{"bvid":"BV16wUvzBEPA","title":"我复刻出了白银之城里侦探的武器：厄鸦杀手","author":"手工侠","cat":"游戏","duration":"06:48","views":"20.6万","pic":"https://i0.hdslb.com/bfs/archive/41f0e077597c23deeba2bd1917fb172fc4d9b767.jpg","aid":117806825735572,"cid":44548557793},{"bvid":"BV1gtCBzDE7j","title":"《镇魂街王者归来》定档12月11日！预约赢iPhone 17、华为手表，预抽卡领SSR武器自选箱！","author":"哔哩哔哩游戏中心","cat":"游戏","duration":"01:30","views":"6816","pic":"https://i1.hdslb.com/bfs/archive/ef6954c64b1d5d37ad2308bcd5253d438ce89bc6.jpg","aid":117756209012113,"cid":44310005811},{"bvid":"BV1ovUBzkE8G","title":"恋与深空「千年红豆神树相思送喜」企划——千年岁月流转，唯有相思，岁岁如初。","author":"恋与深空","cat":"游戏","duration":"03:43","views":"18.8万","pic":"https://i0.hdslb.com/bfs/archive/e8a2edb3bee90599f00c09e315884b67e3ad8be5.jpg","aid":117810936152089,"cid":44575359681},{"bvid":"BV1XWUtzgE1a","title":"宇宙的每一次重启，都是爱奔赴而来的序章——三周年版本「白首共此约」12月29日正式上线！","author":"恋与深空","cat":"游戏","duration":"06:55","views":"44.2万","pic":"https://i0.hdslb.com/bfs/archive/6bd5e56f68d5da3a40b92ce8b1024ee30f826192.jpg","aid":117802597876792,"cid":44537873300},{"bvid":"BV1qjk1z7EYR","title":"【热榜的歌单 第3期】2026年黑胶VIP爱听榜TOP100，那些我们一直在单曲循环的歌曲，首首动听！","author":"无损音乐分享厅","cat":"音乐","duration":"408:33","views":"243.2万","pic":"https://i0.hdslb.com/bfs/archive/a44e5b87e4daa7547718c894ff946170c6dfaf08.jpg","aid":117723241712182,"cid":44140332980},{"bvid":"BV1QuCEzwEeV","title":"𝑷𝒍𝒂𝒚𝒍𝒊𝒔𝒕🤎我们太倔强 连天都不忍再反对🍂｜深情挚爱万年｜淡淡伤感/倔强/宿命感/氛围感","author":"奶酪小锦鲤","cat":"音乐","duration":"50:35","views":"28.0万","pic":"https://i0.hdslb.com/bfs/archive/7c808cbb98c2dd2b038dfc41546dadc1d00391cc.jpg","aid":117762450195444,"cid":44284448543},{"bvid":"BV1XYUazSEPx","title":"梅塔特隆周本连连看！钢琴奶奶：生死时空，音乐里早就藏着答案","author":"钢琴奶奶-尹松","cat":"音乐","duration":"29:43","views":"9.0万","pic":"https://i1.hdslb.com/bfs/archive/0a3eea7adac40cc1d21af1a90ed4b7f1acc17439.jpg","aid":117806305640726,"cid":44553014235},{"bvid":"BV1CmUTzPER1","title":"我家猫狗之间的关系，堪比宫斗！","author":"萌宠指南","cat":"萌宠","duration":"01:54","views":"8953","pic":"https://i1.hdslb.com/bfs/archive/4c35afdb8df2f3500d820c3a8f1b6bc5f80df258.jpg","aid":117789629161325,"cid":44470832871},{"bvid":"BV1KC1azAEsz","title":"这猫好像没有攻击代码！","author":"萌宠指南","cat":"萌宠","duration":"02:09","views":"127.5万","pic":"https://i0.hdslb.com/bfs/archive/db999c123afac71812c6b5cb15d0bc4c1a60b1b2.jpg","aid":117709886985533,"cid":44070406365},{"bvid":"BV1TfsH6zESZ","title":"这是一只流浪猫王的故事！","author":"萌宠指南","cat":"萌宠","duration":"03:53","views":"2.7万","pic":"https://i1.hdslb.com/bfs/archive/e2e3cbc3f6aecce81a16a009c74e700e721deb6d.jpg","aid":117620162434543,"cid":43627711706},{"bvid":"BV125ULzZE1V","title":"今天的迷宫冒险不正经。【UP动画】","author":"桔识","cat":"动画","duration":"03:52","views":"1.3万","pic":"https://i1.hdslb.com/bfs/archive/91236e8243928145d44a4efe6c1d18b9c01c8590.jpg","aid":117812378998978,"cid":44585126314},{"bvid":"BV1pyU5zJEER","title":"自制动画「镇龙钉3」第四集：部落最厉害的猎人，只因进了一片神秘树林就疯了！","author":"发条电影丶","cat":"动画","duration":"06:35","views":"1.0万","pic":"https://i2.hdslb.com/bfs/archive/8e239d9e94e17c88cadd4835d4286261710b9380.jpg","aid":117812983042386,"cid":44588927924},{"bvid":"BV1uCUezQE81","title":"关于姐姐与我灵魂协奏这件事……","author":"非影Q","cat":"动画","duration":"01:26","views":"6.8万","pic":"https://i0.hdslb.com/bfs/archive/b5df92a9ce35b423058a3f846b0139f90ea2f642.jpg","aid":117806758691081,"cid":44556486380},{"bvid":"BV1hUULzvEa9","title":"在北海老城区小巷子里吃本地人私藏烧鸭饭，整个人都被震惊到了！烧鸭饭18块 加个鸭腿才11块 性价比简直无敌#广西美食#北海美食#烧鸭饭","author":"达哥在上海","cat":"美食","duration":"07:31","views":"14.8万","pic":"https://i2.hdslb.com/bfs/archive/ea56b1a23aa946399d6737b4e8628a461d91011d.jpg","aid":117812077008649,"cid":44583093119},{"bvid":"BV19XC1z1EMz","title":"巴塞罗那vlog | 美食好景大推荐！好吃又好逛，宝藏挖不完！","author":"老陈OBG","cat":"美食","duration":"22:03","views":"1.7万","pic":"https://i2.hdslb.com/bfs/archive/6f8255727935575920072123ed28f685d71d478e.jpg","aid":117779327879565,"cid":44424892186},{"bvid":"BV1aN411876W","title":"【星空入门】第一次📷拍星空⭐怎么拍？如何做好规划？|前期篇","author":"p_oTATo","cat":"星空","duration":"11:02","views":"15.3万","pic":"https://i0.hdslb.com/bfs/archive/e19ca81f402191964b0ae0d13093af5b38ad956b.jpg","aid":489569786,"cid":1230161140},{"bvid":"BV1BW41197rW","title":"[教程]如何拍摄星空，霸占朋友圈 links","author":"Linksphotograph","cat":"星空","duration":"08:00","views":"61.2万","pic":"https://i1.hdslb.com/bfs/archive/c515142b5751250c0a942ef20a16ea39f3014e20.jpg","aid":29829168,"cid":51932501},{"bvid":"BV1WyUzzxE2X","title":"新月与异星/4K星空摄影/蓝色星原","author":"开四圈的小吴","cat":"星空","duration":"00:43","views":"24","pic":"https://i0.hdslb.com/bfs/archive/f8e8db54caecdba4b8c54266bfcce504cc56ac5e.jpg","aid":117809912748130,"cid":44570772929},{"bvid":"BV1pGCHzdErG","title":"【漫士】宇宙中找不到外星人，意味着我们的未来很危险","author":"漫士沉思录","cat":"宇宙","duration":"20:33","views":"95.8万","pic":"https://i1.hdslb.com/bfs/archive/6420730cc47ce145aedd6c44690ad5927225b105.jpg","aid":117762852656607,"cid":44344148381},{"bvid":"BV1ruCQzgEeL","title":"褐矮星表面发现水冰！【天文新鲜事】","author":"Linvo说宇宙","cat":"宇宙","duration":"06:02","views":"26.6万","pic":"https://i0.hdslb.com/bfs/archive/cded4b8c74690a09279df89226e97a3dceecb4ae.jpg","aid":117782247185874,"cid":44434853366},{"bvid":"BV1X4CbzbEiS","title":"首发抢先看！杀疯了 小米18标准版详细体验 | 双两亿镜头 潜望大底长焦看齐Pro「科技美学体验」","author":"科技美学","cat":"科技","duration":"09:55","views":"60.2万","pic":"https://i2.hdslb.com/bfs/archive/52d3ca7e0cc9159dde711f4f508cfd99eaa0c066.jpg","aid":117751460927377,"cid":44288377323},{"bvid":"BV17DkrzBEfH","title":"10 秒售罄！国产MR头显站起来了｜PICO Space Pro详细体验、对比热门头显有何优势？","author":"科技美学","cat":"科技","duration":"15:19","views":"42.2万","pic":"https://i0.hdslb.com/bfs/archive/be856324f50fa7b2f8702e1afdb9b4d162482765.jpg","aid":117721530440352,"cid":44132206373},{"bvid":"BV1k4CEzUEZs","title":"两分钟发布会｜震惊！小米18标准版终于上市！小米手环11迎来原神定制版本、小米Watch 6钛合金机身 独立小手机、一波家电再来袭","author":"科技美学","cat":"科技","duration":"08:38","views":"32.9万","pic":"https://i1.hdslb.com/bfs/archive/c58f92be82c9625436858beaa7645b99b9590187.jpg","aid":117762517113247,"cid":44352733930},{"bvid":"BV1WcUjz4EB1","title":"锐评最猛烈的一期降临，玻璃心请慎重打开","author":"摄影恩哥","cat":"摄影","duration":"01:28","views":"13.0万","pic":"https://i0.hdslb.com/bfs/archive/36e19703baa8145297156ed417721707e981e997.jpg","aid":117812211220593,"cid":44584011749},{"bvid":"BV1eUUhzDE78","title":"评论区摄影大赛烟火与流年佳作篇开启，欢迎投稿好的作品会让更多人看到？","author":"摄影恩哥","cat":"摄影","duration":"01:39","views":"6.2万","pic":"https://i2.hdslb.com/bfs/archive/dfb5de98777850f4569dbe09b4e47f6a6f5dd834.jpg","aid":117806456701032,"cid":44554257650},{"bvid":"BV1p3m2zMEyP","title":"如果有一天所有人会变成最喜欢的二次元角色（我的超能力是常识改变.Ⅲ","author":"珊山珊山珊","cat":"二次元","duration":"11:18","views":"5.6万","pic":"https://i2.hdslb.com/bfs/archive/ad991a131d6e317e833469dfa84d4a5c528070ab.jpg","aid":117794360268209,"cid":44493377240},{"bvid":"BV1L6mRznEES","title":"“拒绝不了此等萌物！”","author":"哇周某人","cat":"二次元","duration":"01:24","views":"19.3万","pic":"https://i1.hdslb.com/bfs/archive/8abdef62d7412333e7e1e73e48317fc4886ffb36.jpg","aid":117799527645259,"cid":44518605191},{"bvid":"BV18g44zyESx","title":"【零基础吉他系统教学，吉他入门，吉他教程】【1-100集】","author":"宏磊吉他教学","cat":"吉他","duration":"648:51","views":"293.1万","pic":"https://i1.hdslb.com/bfs/archive/5801ffbe1d9ce20067756fdfd483a52c2ff735b3.jpg","aid":115353627658750,"cid":32980733935},{"bvid":"BV1c7411t7dR","title":"「保姆级吉他零基础教学」入门吉他只需两周！32集全（吉他弹唱/吉他教程/吉他自学/吉他基础/吉他练习/吉他演奏）4K","author":"吉他情报局","cat":"吉他","duration":"244:06","views":"1395.5万","pic":"https://i1.hdslb.com/bfs/archive/2a902ef875d976ba6b2ecfe1dbe82fbc08ac9f4b.jpg","aid":88038918,"cid":857582472}];
 const AB_CATS=["推荐","游戏","音乐","萌宠","星空","动画","宇宙","摄影","美食","科技","二次元","吉他"];
 const AB_DM_FALLBACK={
   游戏:["这个操作好帅","又学到一招","哈哈哈哈这也能赢","再看一局","这个画面好酷"],
@@ -6900,6 +6900,7 @@ function abSettings(){
   if(!x.searchSrc) x.searchSrc="all";
   return x;
 }
+function abPic(u){ return String(u||"").replace(/^http:\/\//,"https://"); }
 function abFind(bv){ return AB_POOL.find(x=>x.bvid===bv)||null; }
 function abStored(bv){
   const ab=abData();
@@ -6913,7 +6914,7 @@ function abHasFav(bv){ return abData().favs.some(x=>x&&x.bvid===bv); }
 function abIsFollowed(name){ return abData().follows.indexOf(name)>=0; }
 function abRoleName(){ const r=acRole(); return (r&&r.name)||"TA"; }
 function abVideoObj(v){
-  return {bvid:v.bvid,title:v.title||"B站视频",author:v.author||"B站UP主",cat:v.cat||"视频",duration:v.duration||"",views:v.views||"",pic:v.pic||"",aid:v.aid||"",cid:v.cid||"",ts:now()};
+  return {bvid:v.bvid,title:v.title||"B站视频",author:v.author||"B站UP主",cat:v.cat||"视频",duration:v.duration||"",views:v.views||"",pic:abPic(v.pic),aid:v.aid||"",cid:v.cid||"",ts:now()};
 }
 function wtPrefCats(){
   const st=abSettings();
@@ -6987,7 +6988,7 @@ function wtHomeHtml(){
     body='<div class="ab-empty"><b>推荐池里暂时没有「'+esc(q||_wt.cat)+'」</b>可以粘贴 BV 号直接播放，<br>或者去 B站网页搜这个关键词<a href="'+esc(url)+'" target="_blank" rel="noopener">去 B站搜「'+esc(q||_wt.cat)+'」</a></div>';
   } else if(hero){
     body='<div class="ab-hero" onclick="wtPlayBv(\''+hero.bvid+'\')">'+
-        '<img src="'+esc(hero.pic)+'" alt="" referrerpolicy="no-referrer">'+
+        '<img src="'+esc(abPic(hero.pic))+'" alt="" referrerpolicy="no-referrer">'+
         '<div class="ab-heroshade"></div>'+
         '<span class="ab-herocat">'+esc(pref[0]===hero.cat?("按"+srcLabel+"推荐"):hero.cat)+'</span>'+
         '<span class="ab-heroplay">▶</span>'+
@@ -6996,7 +6997,7 @@ function wtHomeHtml(){
       '<div class="ab-sect"><b>为 '+esc(rn)+' 推荐</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(srcLabel+"："+pref.slice(0,3).join(" · "))+'</span><button class="ab-pushbtn" onclick="event.stopPropagation();wtTaRecommend()">让 TA 推给我</button></div>'+
       '<div class="ab-grid">'+rest.map(v=>
         '<div class="ab-card" onclick="wtPlayBv(\''+v.bvid+'\')">'+
-          '<div class="ab-cover"><img src="'+esc(v.pic)+'" alt="" referrerpolicy="no-referrer"><span class="ab-cat">'+esc(v.cat)+'</span><span class="ab-dur">'+esc(v.duration)+'</span></div>'+
+          '<div class="ab-cover"><img src="'+esc(abPic(v.pic))+'" alt="" referrerpolicy="no-referrer"><span class="ab-cat">'+esc(v.cat)+'</span><span class="ab-dur">'+esc(v.duration)+'</span></div>'+
           '<div class="ab-cardtitle">'+esc(v.title)+'</div>'+
           '<div class="ab-cardmeta">'+esc(v.author)+' · '+esc(v.views||"")+'播放</div>'+
         '</div>').join("")+
@@ -7031,7 +7032,7 @@ function wtHomeGo(){
   _wt.query=raw; _wt.cat="推荐"; wtRenderMain();
 }
 function wtRowHtml(v){
-  const pic=v.pic?'<img src="'+esc(v.pic)+'" alt="" referrerpolicy="no-referrer">':'<span>B站视频</span>';
+  const pic=v.pic?'<img src="'+esc(abPic(v.pic))+'" alt="" referrerpolicy="no-referrer">':'<span>B站视频</span>';
   return '<div class="ab-row" onclick="wtPlayStored(\''+esc(v.bvid)+'\')">'+
     '<div class="ab-rowcover">'+pic+(v.duration?'<span style="position:absolute;right:5px;bottom:4px;inset:auto;background:rgba(0,0,0,.72);color:#fff;padding:1px 5px;border-radius:5px;font-size:9px">'+esc(v.duration)+'</span>':'')+'</div>'+
     '<div class="ab-rowinfo"><b>'+esc(v.title||"B站视频")+'</b><span>'+esc(v.author||"B站UP主")+' · '+esc(v.cat||"视频")+'</span></div>'+
@@ -7040,7 +7041,7 @@ function wtRowHtml(v){
 function abTimeStr(ts){ const d=new Date(ts||Date.now()); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
 function wtVlogHtml(v){
   return '<div class="ab-vlog" onclick="'+(v.bvid?'wtPlayBv(\''+esc(v.bvid)+'\')':'')+'">'+
-    (v.pic?'<div class="ab-vlogcover"><img src="'+esc(v.pic)+'" alt="" referrerpolicy="no-referrer"></div>':'')+
+    (v.pic?'<div class="ab-vlogcover"><img src="'+esc(abPic(v.pic))+'" alt="" referrerpolicy="no-referrer"></div>':'')+
     '<div class="ab-vlogbody"><b>'+esc(v.title||"TA的日常")+'</b><p>'+esc(v.text||"")+'</p><small>'+esc(v.author||abRoleName())+' · '+abTimeStr(v.ts)+'</small></div>'+
   '</div>';
 }
@@ -7049,7 +7050,7 @@ function wtMakeVlog(){
   let text=""; try{ if(typeof imPickReplyCard==="function") text=imPickReplyCard("vlog "+v.title+" "+v.cat); }catch(e){}
   if(!text){ const arr=["今天看到这个，第一反应就是想分享给你。","把今天的小心情偷偷记下来，等你有空一起看。","看到这个画面的时候，突然有点想你。"]; text=arr[Math.floor(Math.random()*arr.length)]; }
   const titles=["今天也想分享给你","路过的一点小心情","偷偷记下来的日常","今天份的想和你一起看"];
-  abData().vlogs.unshift({id:uid(),bvid:v.bvid,title:titles[Math.floor(Math.random()*titles.length)],text:text,pic:v.pic,cat:v.cat,author:abRoleName(),ts:now()});
+  abData().vlogs.unshift({id:uid(),bvid:v.bvid,title:titles[Math.floor(Math.random()*titles.length)],text:text,pic:abPic(v.pic),cat:v.cat,author:abRoleName(),ts:now()});
   save(); _wt.spaceTab="vlogs"; wtRenderMain(); toast("TA发了一条新 vlog");
 }
 function wtSpaceHtml(){
@@ -7407,12 +7408,12 @@ function wtPickTaVideo(){
 }
 function wtPickRecommendMsg(){
   const v=wtPickTaVideo(); if(!v) return null;
-  return {type:"video",bvid:v.bvid,title:v.title,author:v.author,pic:v.pic,duration:v.duration,cat:v.cat};
+  return {type:"video",bvid:v.bvid,title:v.title,author:v.author,pic:abPic(v.pic),duration:v.duration,cat:v.cat};
 }
 function wtTaRecommend(){
   const v=wtPickTaVideo(); if(!v){ toast("暂时没有可推荐的视频啦"); return; }
   const d=imData();
-  d.messages.push({id:uid(),from:"him",type:"video",bvid:v.bvid,title:v.title,author:v.author,pic:v.pic,duration:v.duration,cat:v.cat,ts:now()});
+  d.messages.push({id:uid(),from:"him",type:"video",bvid:v.bvid,title:v.title,author:v.author,pic:abPic(v.pic),duration:v.duration,cat:v.cat,ts:now()});
   save(); toast("TA把推荐的视频发到 iMessage 啦");
 }
 function wtPlayVideo(v){
@@ -7480,7 +7481,7 @@ function wtShareToIM(){
   _wt.menu=false; wtRenderOverlay();
   const v=_wt.video; if(!v||!v.bvid){ toast("先打开一个 B站视频再分享吧"); return; }
   const d=imData();
-  d.messages.push({id:uid(),from:"me",type:"video",bvid:v.bvid,title:v.title||"B站视频",author:v.author||"B站UP主",pic:v.pic||"",duration:v.duration||"",cat:v.cat||"",ts:now()});
+  d.messages.push({id:uid(),from:"me",type:"video",bvid:v.bvid,title:v.title||"B站视频",author:v.author||"B站UP主",pic:abPic(v.pic),duration:v.duration||"",cat:v.cat||"",ts:now()});
   save();
   try{ if(typeof imScheduleReply==="function") imScheduleReply("video"); }catch(e){}
   toast("已分享到 iMessage");
@@ -8227,7 +8228,7 @@ function imMsgHtml(m){
     inner='<div class="im-bubble"><div class="im-survey"><b>📋 问卷</b>'+esc(m.text||"")+'</div></div>';
   } else if(m.type==="video"){
     inner='<div class="im-bubble im-videobub" onclick="openSharedVideo(\''+esc(m.bvid||"")+'\')">'+
-      '<div class="im-video-cover">'+(m.pic?'<img src="'+esc(m.pic)+'" alt="" referrerpolicy="no-referrer">':'')+'<span class="im-video-play">▶</span></div>'+
+      '<div class="im-video-cover">'+(m.pic?'<img src="'+esc(abPic(m.pic))+'" alt="" referrerpolicy="no-referrer">':'')+'<span class="im-video-play">▶</span></div>'+
       '<div class="im-video-info"><b>'+esc(m.title||"B站视频")+'</b><span>▶ B站视频 · '+esc(m.author||"B站UP主")+' · 一起看</span></div>'+
     '</div>';
   } else {
