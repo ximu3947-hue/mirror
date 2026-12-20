@@ -1847,7 +1847,26 @@ body.dual-on .dual-view{display:flex}
 .ab-mbtns{display:flex;gap:9px}
 .ab-mbtns button{flex:1;height:44px;border:none;border-radius:12px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 .ab-mcancel{background:#2a2f3b;color:#d5dae3}
-.ab-mok{background:#fb7299;color:#fff}/* iMessage 分享视频卡片 */
+.ab-mok{background:#fb7299;color:#fff}.ab-setmodal{max-height:80vh;overflow-y:auto}
+.ab-setsec{margin-top:14px}
+.ab-setsec>b{font-size:13.5px;color:#f1f3f8;font-weight:650}
+.ab-segbtns{display:flex;gap:7px;margin-top:8px}
+.ab-segbtn{flex:1;height:34px;border-radius:10px;background:#252a36;color:#aeb5c4;font-size:11.5px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid transparent;text-align:center;padding:0 3px}
+.ab-segbtn.on{background:rgba(251,114,153,.16);color:#ff8fb0;border-color:rgba(251,114,153,.5)}
+.ab-setchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ab-setchip{background:#252a36;color:#d6dae4;font-size:12px;padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:5px}
+.ab-setchip i{font-style:normal;color:#8d95a6;cursor:pointer;font-size:14px;line-height:1}
+.ab-setadd{display:flex;gap:7px;margin-top:8px}
+.ab-setadd input{flex:1;height:36px;border:none;border-radius:9px;background:#252a36;padding:0 10px;color:#fff;font-family:inherit;font-size:12.5px;outline:none;min-width:0}
+.ab-setadd button{height:36px;padding:0 12px;border:none;border-radius:9px;background:#343a49;color:#e3e7ef;font-family:inherit;font-size:12px;cursor:pointer}
+.ab-vlog{background:#181c24;border:1px solid #242937;border-radius:16px;overflow:hidden;margin-bottom:12px;cursor:pointer}
+.ab-vlogcover{width:100%;height:150px;background:#222733;overflow:hidden}
+.ab-vlogcover img{width:100%;height:100%;object-fit:cover;display:block}
+.ab-vlogbody{padding:11px 13px 12px}
+.ab-vlogbody b{display:block;font-size:14px;color:#f3f5f9;font-weight:650}
+.ab-vlogbody p{margin:6px 0 8px;font-size:12.5px;line-height:1.65;color:#aab1c0}
+.ab-vlogbody small{font-size:10.5px;color:#7d8595}
+/* iMessage 分享视频卡片 */
 .im-videobub{width:208px;padding:0!important;overflow:hidden;background:#fff!important;border-radius:16px!important;cursor:pointer;box-shadow:0 2px 10px rgba(20,30,50,.08)}
 .im-video-cover{position:relative;width:100%;height:112px;background:#e9ecf2;overflow:hidden}
 .im-video-cover img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2299,7 +2318,7 @@ body.dual-on .dual-view{display:flex}
     <div class="block">
       <div class="item" onclick="resetAll()"><div class="ic" data-ic="reset"></div><div class="tx"><b>重置全部数据</b><span>清空会话、字卡与设置</span></div><div class="ar">›</div></div>
     </div>
-    <div class="hint" style="margin:14px 22px">Mirror 0.2.54 · 2026-12-20<br>所有内容本地存放，不上传。</div>
+    <div class="hint" style="margin:14px 22px">Mirror 0.2.55 · 2026-12-20<br>所有内容本地存放，不上传。</div>
   </div>
 
   <!-- 我的 -->
@@ -2448,7 +2467,7 @@ body.dual-on .dual-view{display:flex}
     <div class="sp-foot">
       <button type="button" class="sp-btn" id="spBtn">我已满 18 周岁，进入 Mirror</button>
       <div class="sp-tip">继续即表示你已阅读并同意以上内容</div>
-      <div class="sp-ver">v0.2.54 · 2026-12-20</div>
+      <div class="sp-ver">v0.2.55 · 2026-12-20</div>
     </div>
   </div>
 </div>
@@ -2846,9 +2865,13 @@ function normalize(o){
     o.imessage.replyGapMax=Math.max(0,Math.min(60,Math.round(Number(o.imessage.replyGapMax))||0));
     o.imessage.readNoMin=Math.max(0,Math.min(100,Math.round(Number(o.imessage.readNoMin))||0));
     o.imessage.readNoMax=Math.max(0,Math.min(100,Math.round(Number(o.imessage.readNoMax))||0)); }
-  { const ab={favs:[],likes:[],follows:[],posts:[],history:[]};
+  { const ab={favs:[],likes:[],follows:[],posts:[],history:[],vlogs:[]};
     if(!o.ab || typeof o.ab!=="object") o.ab=JSON.parse(JSON.stringify(ab));
-    else Object.keys(ab).forEach(k=>{ if(!Array.isArray(o.ab[k])) o.ab[k]=[]; }); }
+    else { Object.keys(ab).forEach(k=>{ if(!Array.isArray(o.ab[k])) o.ab[k]=[]; });
+      const st={blocked:[],dmRate:"normal",searchSrc:"all",keywords:[]};
+      if(!o.ab.settings || typeof o.ab.settings!=="object") o.ab.settings=st;
+      else Object.keys(st).forEach(k=>{ if(o.ab.settings[k]==null) o.ab.settings[k]=Array.isArray(st[k])?[]:st[k]; if(Array.isArray(st[k]) && !Array.isArray(o.ab.settings[k])) o.ab.settings[k]=[]; });
+    } }
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
     if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
@@ -3022,7 +3045,7 @@ function blankState(){
     icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
     accompany: {glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="},
     imessage: {messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100,replyOn:true,typingOn:true,replyMin:1,replyMax:2,replyCntMin:1,replyCntMax:1,combineOn:false,combineMin:2,combineMax:4,combinePunct:{space:0,dou:1,per:1,ex:1,q:1,el:0},activeOn:true,activeMin:60000,activeMax:86400,replyGapMin:1,replyGapMax:3,readNoOn:true,readNoMin:5,readNoMax:20},
-    ab: {favs:[],likes:[],follows:[],posts:[],history:[]},
+    ab: {favs:[],likes:[],follows:[],posts:[],history:[],vlogs:[],settings:{blocked:[],dmRate:"normal",searchSrc:"all",keywords:[]}},
     stk: [], stkMigrated: true,
     lastActive: now(),
     seedCleared:true, legacyClean:true, roleSeedTA:true, emojiBack:true
@@ -6860,12 +6883,22 @@ const AB_DM_FALLBACK={
   二次元:["太戳我了","这个角色好可爱","二次元浓度超标","被治愈到了","好喜欢这个"],
   吉他:["想学了","这指法好稳","弹得好好听","手好巧啊","练起来练起来"]
 };
-let _wt={view:"home",cat:"推荐",query:"",type:null,src:"",bvid:"",video:null,msgs:[],draft:"",menu:false,link:false,linkMode:"play",spaceTab:"posts",objUrl:null,danmakuOn:true,dmTimer:null,dmReplyTimer:null,chatTimer:null,_hls:null};
+let _wt={view:"home",cat:"推荐",query:"",type:null,src:"",bvid:"",video:null,msgs:[],draft:"",menu:false,link:false,settings:false,linkMode:"play",spaceTab:"vlogs",objUrl:null,danmakuOn:true,dmTimer:null,dmReplyTimer:null,chatTimer:null,_hls:null};
 function abData(){
-  const d={favs:[],likes:[],follows:[],posts:[],history:[]};
+  const d={favs:[],likes:[],follows:[],posts:[],history:[],vlogs:[]};
   if(!S.ab || typeof S.ab!=="object") S.ab=d;
   Object.keys(d).forEach(k=>{ if(!Array.isArray(S.ab[k])) S.ab[k]=[]; });
   return S.ab;
+}
+function abSettings(){
+  const ab=abData(); const st=ab.settings;
+  if(!st || typeof st!=="object") ab.settings={blocked:[],dmRate:"normal",searchSrc:"all",keywords:[]};
+  const x=ab.settings;
+  if(!Array.isArray(x.blocked)) x.blocked=[];
+  if(!Array.isArray(x.keywords)) x.keywords=[];
+  if(!x.dmRate) x.dmRate="normal";
+  if(!x.searchSrc) x.searchSrc="all";
+  return x;
 }
 function abFind(bv){ return AB_POOL.find(x=>x.bvid===bv)||null; }
 function abStored(bv){
@@ -6883,8 +6916,16 @@ function abVideoObj(v){
   return {bvid:v.bvid,title:v.title||"B站视频",author:v.author||"B站UP主",cat:v.cat||"视频",duration:v.duration||"",views:v.views||"",pic:v.pic||"",aid:v.aid||"",cid:v.cid||"",ts:now()};
 }
 function wtPrefCats(){
-  const pool=(typeof imCardPool==="function")?imCardPool():[];
-  const txt=pool.map(c=>c.t).join(" ")+" "+abRoleName();
+  const st=abSettings();
+  let txt=" "+abRoleName();
+  if(st.searchSrc!=="manual"){
+    const pool=(typeof imCardPool==="function")?imCardPool():[];
+    txt+=" "+pool.map(c=>c.t).join(" ");
+    if(st.searchSrc==="all" && S.imessage && Array.isArray(S.imessage.messages)){
+      S.imessage.messages.slice(-60).forEach(m=>{ if(m && (m.type==="text"||!m.type)) txt+=" "+(m.text||""); });
+    }
+  }
+  if(st.keywords.length) txt+=" "+st.keywords.join(" ");
   const map=[
     ["萌宠",/猫|狗|宠|兔|毛茸茸|软乎乎/],
     ["游戏",/游戏|开黑|副本|打怪|王者|赢|上分/],
@@ -6902,18 +6943,24 @@ function wtPrefCats(){
   return out.slice(0,5);
 }
 function wtRecList(){
-  const pref=wtPrefCats(); const rn=abRoleName();
+  const pref=wtPrefCats(); const rn=abRoleName(); const st=abSettings();
   const q=_wt.query.trim().toLowerCase();
+  const blocked=st.blocked.map(w=>String(w||"").toLowerCase()).filter(Boolean);
+  const kws=st.keywords.map(w=>String(w||"").toLowerCase()).filter(Boolean);
   let arr=AB_POOL.filter(v=>{
     if(_wt.cat!=="推荐" && v.cat!==_wt.cat) return false;
-    if(q){ const hay=(v.title+" "+v.author+" "+v.cat).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    const hay=(v.title+" "+v.author+" "+v.cat).toLowerCase();
+    if(blocked.some(w=>hay.indexOf(w)>=0)) return false;
+    if(q && hay.indexOf(q)<0) return false;
     return true;
   });
   const ab=abData();
   return arr.map(v=>{
-    let sc=0; const pi=pref.indexOf(v.cat);
+    let sc=0; const pi=pref.indexOf(v.cat); const hay=(v.title+" "+v.author+" "+v.cat).toLowerCase();
     if(pi>=0) sc+=40-pi*8;
     if(rn && (v.title.indexOf(rn)>=0 || /恋与深空/.test(v.title))) sc+=26;
+    if(kws.length && kws.some(w=>hay.indexOf(w)>=0)) sc+=55;
+    if(st.searchSrc==="manual" && kws.length && !kws.some(w=>hay.indexOf(w)>=0)) sc-=30;
     if(ab.likes.indexOf(v.bvid)>=0) sc+=2;
     if(ab.history.indexOf(v.bvid)>=0) sc+=1;
     return {v:v,sc:sc};
@@ -6931,7 +6978,8 @@ function abIcon(k){
 function wtHomeHtml(){
   const list=wtRecList(); const pref=wtPrefCats(); const q=_wt.query.trim();
   const hero=list[0]||null; const rest=hero?list.slice(1):[];
-  const ab=abData(); const rn=abRoleName();
+  const ab=abData(); const rn=abRoleName(); const st=abSettings();
+  const srcLabel=st.searchSrc==="all"?"字卡·朋友圈·同屏":(st.searchSrc==="cards"?"字卡":"手动关键词");
   const chips=AB_CATS.map(c=>'<div class="ab-chip'+(_wt.cat===c?" on":"")+'" onclick="wtSetCat(\''+c+'\')">'+esc(c)+'</div>').join("");
   let body="";
   if(!list.length){
@@ -6941,11 +6989,11 @@ function wtHomeHtml(){
     body='<div class="ab-hero" onclick="wtPlayBv(\''+hero.bvid+'\')">'+
         '<img src="'+esc(hero.pic)+'" alt="" referrerpolicy="no-referrer">'+
         '<div class="ab-heroshade"></div>'+
-        '<span class="ab-herocat">'+esc(pref[0]===hero.cat?"按字卡推荐":hero.cat)+'</span>'+
+        '<span class="ab-herocat">'+esc(pref[0]===hero.cat?("按"+srcLabel+"推荐"):hero.cat)+'</span>'+
         '<span class="ab-heroplay">▶</span>'+
         '<div class="ab-heroinfo"><b>'+esc(hero.title)+'</b><span>'+esc(hero.author)+' · '+esc(hero.views||"")+'播放 · '+esc(hero.duration)+'</span></div>'+
       '</div>'+
-      '<div class="ab-sect"><b>为 '+esc(rn)+' 推荐</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(pref.slice(0,3).join(" · "))+'</span><button class="ab-pushbtn" onclick="event.stopPropagation();wtTaRecommend()">让 TA 推给我</button></div>'+
+      '<div class="ab-sect"><b>为 '+esc(rn)+' 推荐</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(srcLabel+"："+pref.slice(0,3).join(" · "))+'</span><button class="ab-pushbtn" onclick="event.stopPropagation();wtTaRecommend()">让 TA 推给我</button></div>'+
       '<div class="ab-grid">'+rest.map(v=>
         '<div class="ab-card" onclick="wtPlayBv(\''+v.bvid+'\')">'+
           '<div class="ab-cover"><img src="'+esc(v.pic)+'" alt="" referrerpolicy="no-referrer"><span class="ab-cat">'+esc(v.cat)+'</span><span class="ab-dur">'+esc(v.duration)+'</span></div>'+
@@ -6959,6 +7007,7 @@ function wtHomeHtml(){
       '<div class="ab-back" onclick="wtBack()">‹</div>'+
       '<div class="ab-logo">bilibili<i>· 阿B一起看</i></div>'+
       '<div class="ab-topspace"></div>'+
+      '<div class="ab-topbtn" onclick="wtOpenSettings()">⚙</div>'+
       '<div class="ab-topbtn" onclick="wtOpenMenu()">⋯</div>'+
     '</div>'+
     '<div class="ab-searchwrap"><div class="ab-search">'+
@@ -6969,7 +7018,7 @@ function wtHomeHtml(){
     body+
     '<div class="ab-spacecard" onclick="wtOpenSpace()">'+
       '<span class="ab-spaceav">'+acAv("him")+'</span>'+
-      '<div style="flex:1;min-width:0"><b>'+esc(rn)+'的 B站小空间</b><small>投稿 '+ab.posts.length+' · 关注 '+ab.follows.length+' · 收藏 '+ab.favs.length+'</small></div>'+
+      '<div style="flex:1;min-width:0"><b>'+esc(rn)+'的 B站小空间</b><small>动态 '+ab.vlogs.length+' · 投稿 '+ab.posts.length+' · 收藏 '+ab.favs.length+'</small></div>'+
       '<span style="color:#8b92a0;font-size:18px">›</span>'+
     '</div>'+
   '</div>';
@@ -6988,11 +7037,28 @@ function wtRowHtml(v){
     '<div class="ab-rowinfo"><b>'+esc(v.title||"B站视频")+'</b><span>'+esc(v.author||"B站UP主")+' · '+esc(v.cat||"视频")+'</span></div>'+
   '</div>';
 }
+function abTimeStr(ts){ const d=new Date(ts||Date.now()); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function wtVlogHtml(v){
+  return '<div class="ab-vlog" onclick="'+(v.bvid?'wtPlayBv(\''+esc(v.bvid)+'\')':'')+'">'+
+    (v.pic?'<div class="ab-vlogcover"><img src="'+esc(v.pic)+'" alt="" referrerpolicy="no-referrer"></div>':'')+
+    '<div class="ab-vlogbody"><b>'+esc(v.title||"TA的日常")+'</b><p>'+esc(v.text||"")+'</p><small>'+esc(v.author||abRoleName())+' · '+abTimeStr(v.ts)+'</small></div>'+
+  '</div>';
+}
+function wtMakeVlog(){
+  const v=wtPickTaVideo(); if(!v){ toast("暂时没有素材啦"); return; }
+  let text=""; try{ if(typeof imPickReplyCard==="function") text=imPickReplyCard("vlog "+v.title+" "+v.cat); }catch(e){}
+  if(!text){ const arr=["今天看到这个，第一反应就是想分享给你。","把今天的小心情偷偷记下来，等你有空一起看。","看到这个画面的时候，突然有点想你。"]; text=arr[Math.floor(Math.random()*arr.length)]; }
+  const titles=["今天也想分享给你","路过的一点小心情","偷偷记下来的日常","今天份的想和你一起看"];
+  abData().vlogs.unshift({id:uid(),bvid:v.bvid,title:titles[Math.floor(Math.random()*titles.length)],text:text,pic:v.pic,cat:v.cat,author:abRoleName(),ts:now()});
+  save(); _wt.spaceTab="vlogs"; wtRenderMain(); toast("TA发了一条新 vlog");
+}
 function wtSpaceHtml(){
   const ab=abData(); const rn=abRoleName();
-  const tabs=[["posts","投稿"],["follows","关注"],["favs","收藏"]];
+  const tabs=[["vlogs","TA动态"],["posts","投稿"],["follows","关注"],["favs","收藏"]];
   let list="";
-  if(_wt.spaceTab==="posts"){
+  if(_wt.spaceTab==="vlogs"){
+    list='<button class="ab-addpost" onclick="wtMakeVlog()">＋ 让 TA 发一条 vlog</button>'+(ab.vlogs.length?ab.vlogs.map(wtVlogHtml).join(""):'<div class="ab-empty"><b>TA还没有发动态</b>点上面的按钮，让 TA 分享一下今天的日常吧～</div>');
+  } else if(_wt.spaceTab==="posts"){
     list='<button class="ab-addpost" onclick="wtOpenLink(\'post\')">＋ 给 '+esc(rn)+' 投稿一个视频</button>'+(ab.posts.length?ab.posts.map(wtRowHtml).join(""):'<div class="ab-empty"><b>TA还没有投稿</b>点上面的按钮，把 B站视频放进来吧～</div>');
   } else if(_wt.spaceTab==="favs"){
     list=ab.favs.length?ab.favs.map(wtRowHtml).join(""):'<div class="ab-empty"><b>还没有收藏的视频</b>看视频的时候点右边的 ☆ 就能收藏</div>';
@@ -7003,13 +7069,15 @@ function wtSpaceHtml(){
     '<div class="ab-top">'+
       '<div class="ab-back" onclick="wtBack()">‹</div>'+
       '<div class="ab-ptitle">'+esc(rn)+'的 B站小空间</div>'+
+      '<div class="ab-topbtn" onclick="wtOpenSettings()">⚙</div>'+
       '<div class="ab-topsp"></div>'+
     '</div>'+
     '<div class="ab-profile">'+
       '<span class="ab-pav">'+acAv("him")+'</span>'+
       '<div class="ab-pname">'+esc(rn)+'</div>'+
-      '<div class="ab-psub">关注 / 投稿 / 收藏 · 只存在 Mirror 里，不动你的 B站账号</div>'+
+      '<div class="ab-psub">TA动态 / 投稿 / 关注 / 收藏 · 只存在 Mirror 里，不动你的 B站账号</div>'+
       '<div class="ab-stats">'+
+        '<div class="ab-stat"><b>'+ab.vlogs.length+'</b><span>动态</span></div>'+
         '<div class="ab-stat"><b>'+ab.posts.length+'</b><span>投稿</span></div>'+
         '<div class="ab-stat"><b>'+ab.follows.length+'</b><span>关注</span></div>'+
         '<div class="ab-stat"><b>'+ab.favs.length+'</b><span>收藏</span></div>'+
@@ -7019,7 +7087,7 @@ function wtSpaceHtml(){
     '<div class="ab-list">'+list+'</div>'+
   '</div>';
 }
-function wtOpenSpace(){ _wt.view="space"; _wt.spaceTab="posts"; _wt.menu=false; _wt.link=false; wtRenderMain(); wtRenderOverlay(); }
+function wtOpenSpace(){ _wt.view="space"; _wt.spaceTab="vlogs"; _wt.menu=false; _wt.link=false; _wt.settings=false; wtRenderMain(); wtRenderOverlay(); }
 function wtSetSpaceTab(t){ _wt.spaceTab=t; wtRenderMain(); }
 function wtFollowSearchAt(i){
   const ab=abData(); const name=ab.follows[i]; if(!name) return;
@@ -7055,6 +7123,7 @@ function wtPlayerHtml(){
     '<div class="ab-top">'+
       '<div class="ab-back" onclick="wtBack()">‹</div>'+
       '<div class="ab-ptitle">'+esc(v.title||"一起看")+'</div>'+
+      '<div class="ab-topbtn" onclick="wtOpenSettings()">⚙</div>'+
       '<div class="ab-topbtn" onclick="wtOpenMenu()">⋯</div>'+
     '</div>'+
     '<div class="ab-player">'+media+'<div class="ab-dmlayer" id="wtDmLayer"></div>'+rail+'</div>'+
@@ -7100,7 +7169,7 @@ function wtRenderMain(){
 }
 function wtRenderOverlay(){
   const el=document.getElementById("wtOverlay"); if(!el) return;
-  el.innerHTML=(_wt.menu?wtMenuHtml():"")+(_wt.link?wtLinkHtml():"");
+  el.innerHTML=(_wt.menu?wtMenuHtml():"")+(_wt.link?wtLinkHtml():"")+(_wt.settings?wtSettingsHtml():"");
   if(_wt.link) setTimeout(()=>{ const e=document.getElementById("wtLinkInput"); if(e) e.focus(); },140);
 }
 function renderWatch(){
@@ -7109,6 +7178,38 @@ function renderWatch(){
   wtRenderMain(); wtRenderOverlay();
   wtStartDanmaku();
 }
+function wtSettingsHtml(){
+  const st=abSettings();
+  const dmOpts=[["low","少"],["normal","正常"],["high","多"]];
+  const srcOpts=[["all","字卡+朋友圈+同屏"],["cards","仅字卡"],["manual","仅手动关键词"]];
+  return '<div class="ab-modalwrap" onclick="if(event.target===this)wtCloseSettings()"><div class="ab-modal ab-setmodal">'+
+    '<h3>阿B一起看 · 设置</h3>'+
+    '<div class="ab-setsec"><b>屏蔽词</b><p class="ab-note">标题或 UP 主包含这些词，就不会出现在推荐里</p>'+
+      '<div class="ab-setchips">'+st.blocked.map((w,i)=>'<span class="ab-setchip">'+esc(w)+'<i onclick="wtDelBlocked('+i+')">×</i></span>').join("")+'</div>'+
+      '<div class="ab-setadd"><input id="wtBlockInput" placeholder="输入屏蔽词，比如：广告" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtAddBlocked();}"><button onclick="wtAddBlocked()">添加</button></div></div>'+
+    '<div class="ab-setsec"><b>角色弹幕频率</b><div class="ab-segbtns">'+dmOpts.map(o=>'<div class="ab-segbtn'+(st.dmRate===o[0]?" on":"")+'" onclick="wtSetDmRate(\''+o[0]+'\')">'+o[1]+'</div>').join("")+'</div></div>'+
+    '<div class="ab-setsec"><b>梦角搜索视频的来源</b><div class="ab-segbtns">'+srcOpts.map(o=>'<div class="ab-segbtn'+(st.searchSrc===o[0]?" on":"")+'" onclick="wtSetSearchSrc(\''+o[0]+'\')">'+o[1]+'</div>').join("")+'</div>'+
+      '<p class="ab-note" style="margin-top:7px">字卡、朋友圈和同屏搜索记录会随机抽取内容，当作 TA 找视频的关键词来源</p></div>'+
+    '<div class="ab-setsec"><b>手动搜索关键词</b><p class="ab-note">添加后会一起加进 TA 的搜索来源</p>'+
+      '<div class="ab-setchips">'+st.keywords.map((w,i)=>'<span class="ab-setchip">'+esc(w)+'<i onclick="wtDelKeyword('+i+')">×</i></span>').join("")+'</div>'+
+      '<div class="ab-setadd"><input id="wtKwInput" placeholder="输入关键词，比如：星空" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wtAddKeyword();}"><button onclick="wtAddKeyword()">添加</button></div></div>'+
+    '<div class="ab-mbtns" style="margin-top:16px"><button class="ab-mcancel" onclick="wtCloseSettings()">关闭</button><button class="ab-mok" onclick="wtCloseSettings()">保存好啦</button></div>'+
+  '</div></div>';
+}
+function wtOpenSettings(){ _wt.settings=true; _wt.menu=false; _wt.link=false; wtRenderOverlay(); }
+function wtCloseSettings(){ _wt.settings=false; wtRenderOverlay(); if(_wt.view==="home"||_wt.view==="space") wtRenderMain(); }
+function wtAddBlocked(){
+  const el=document.getElementById("wtBlockInput"); const w=String((el&&el.value)||"").trim(); if(!w){ toast("先输入屏蔽词"); return; }
+  const st=abSettings(); if(st.blocked.indexOf(w)<0) st.blocked.push(w); save(); wtRenderOverlay(); if(_wt.view==="home") wtRenderMain(); toast("已添加屏蔽词");
+}
+function wtDelBlocked(i){ const st=abSettings(); st.blocked.splice(i,1); save(); wtRenderOverlay(); if(_wt.view==="home") wtRenderMain(); }
+function wtAddKeyword(){
+  const el=document.getElementById("wtKwInput"); const w=String((el&&el.value)||"").trim(); if(!w){ toast("先输入关键词"); return; }
+  const st=abSettings(); if(st.keywords.indexOf(w)<0) st.keywords.push(w); save(); wtRenderOverlay(); if(_wt.view==="home") wtRenderMain(); toast("已添加关键词");
+}
+function wtDelKeyword(i){ const st=abSettings(); st.keywords.splice(i,1); save(); wtRenderOverlay(); if(_wt.view==="home") wtRenderMain(); }
+function wtSetDmRate(r){ const st=abSettings(); st.dmRate=r; save(); wtRenderOverlay(); if(_wt.view==="player") wtStartDanmaku(); }
+function wtSetSearchSrc(x){ const st=abSettings(); st.searchSrc=x; save(); wtRenderOverlay(); if(_wt.view==="home") wtRenderMain(); }
 function wtMenuHtml(){
   const isHome=_wt.view==="home"||_wt.view==="space";
   const items=[];
@@ -7134,9 +7235,9 @@ function wtLinkHtml(){
     '<div class="ab-mbtns"><button class="ab-mcancel" onclick="wtCloseLink()">取消</button><button class="ab-mok" onclick="wtConfirmLink()">'+(post?"投稿":"播放")+'</button></div>'+
   '</div></div>';
 }
-function wtOpenMenu(){ _wt.menu=true; _wt.link=false; wtRenderOverlay(); }
+function wtOpenMenu(){ _wt.menu=true; _wt.link=false; _wt.settings=false; wtRenderOverlay(); }
 function wtCloseMenu(){ _wt.menu=false; wtRenderOverlay(); }
-function wtOpenLink(mode){ _wt.link=true; _wt.menu=false; _wt.linkMode=mode||"play"; wtRenderOverlay(); }
+function wtOpenLink(mode){ _wt.link=true; _wt.menu=false; _wt.settings=false; _wt.linkMode=mode||"play"; wtRenderOverlay(); }
 function wtCloseLink(){ _wt.link=false; wtRenderOverlay(); }
 function wtPickLocal(){
   _wt.menu=false; wtRenderOverlay();
@@ -7223,12 +7324,15 @@ function wtMakeDanmakuText(){
 function wtStartDanmaku(){
   wtStopDanmaku();
   if(!_wt.video || !_wt.danmakuOn || _wt.view!=="player") return;
+  const rate=abSettings().dmRate;
   const tick=()=>{
     if(_wt.view!=="player" || !_wt.danmakuOn || !_wt.video) return;
     wtAddDanmaku(wtMakeDanmakuText(),"him");
-    _wt.dmTimer=setTimeout(tick, 3800+Math.random()*4200);
+    const r=abSettings().dmRate;
+    const wait=r==="high" ? 1700+Math.random()*1900 : (r==="low" ? 6200+Math.random()*5200 : 3600+Math.random()*4200);
+    _wt.dmTimer=setTimeout(tick, wait);
   };
-  _wt.dmTimer=setTimeout(tick, 1100+Math.random()*900);
+  _wt.dmTimer=setTimeout(tick, rate==="high"?700+Math.random()*500:1100+Math.random()*900);
 }
 function wtToggleDanmaku(){
   _wt.danmakuOn=!_wt.danmakuOn;
@@ -7291,7 +7395,8 @@ function abDataToVideo(d,bv){
 }
 function wtPickTaVideo(){
   const pref=wtPrefCats(); const rn=abRoleName(); const ab=abData();
-  const arr=AB_POOL.map(v=>{
+  const blocked=abData().settings && Array.isArray(abData().settings.blocked)?abData().settings.blocked.map(w=>String(w||"").toLowerCase()).filter(Boolean):[];
+  const arr=AB_POOL.filter(v=>{ const hay=(v.title+" "+v.author+" "+v.cat).toLowerCase(); return !blocked.some(w=>hay.indexOf(w)>=0); }).map(v=>{
     let sc=0; const pi=pref.indexOf(v.cat); if(pi>=0) sc+=40-pi*8;
     if(rn && (v.title.indexOf(rn)>=0 || /恋与深空/.test(v.title))) sc+=26;
     return {v:v,sc:sc};
@@ -7403,7 +7508,7 @@ function wtSend(){
 }
 function openWatch(){
   _wt.view="home"; _wt.cat="推荐"; _wt.query=""; _wt.type=null; _wt.src=""; _wt.bvid=""; _wt.video=null;
-  _wt.msgs=[]; _wt.draft=""; _wt.menu=false; _wt.link=false; _wt.linkMode="play"; _wt.spaceTab="posts";
+  _wt.msgs=[]; _wt.draft=""; _wt.menu=false; _wt.link=false; _wt.settings=false; _wt.linkMode="play"; _wt.spaceTab="vlogs";
   _wt.danmakuOn=true;
   if(_wt.chatTimer){ clearTimeout(_wt.chatTimer); _wt.chatTimer=null; }
   wtStopDanmaku();
@@ -7420,6 +7525,7 @@ function closeWatch(){
   if(_wt.chatTimer){ clearTimeout(_wt.chatTimer); _wt.chatTimer=null; }
 }
 function wtBack(){
+  if(_wt.settings){ wtCloseSettings(); return; }
   if(_wt.menu){ _wt.menu=false; wtRenderOverlay(); return; }
   if(_wt.link){ _wt.link=false; wtRenderOverlay(); return; }
   if(_wt.view==="player"){
@@ -7431,7 +7537,7 @@ function wtBack(){
   closeWatch();
 }
 function wtExit(){
-  _wt.menu=false; _wt.link=false; _wt.msgs=[]; _wt.draft=""; _wt.query=""; _wt.cat="推荐";
+  _wt.menu=false; _wt.link=false; _wt.settings=false; _wt.msgs=[]; _wt.draft=""; _wt.query=""; _wt.cat="推荐";
   wtStopDanmaku(); wtStopSource();
   if(_wt.chatTimer){ clearTimeout(_wt.chatTimer); _wt.chatTimer=null; }
   closeWatch();
