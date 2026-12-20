@@ -2225,7 +2225,7 @@ body.dual-on .dual-view{display:flex}
       <div class="item" id="mjItem" onclick="openMJRuler()" style="display:none"><div class="ic" data-ic="lock"></div><div class="tx"><b>梦角控制</b><span id="mjStat">条数 · 时间 · 限制</span></div><div class="ar">›</div></div>
       <div class="item" id="actItem" onclick="openActLog()" style="display:none"><div class="ic" data-ic="clock"></div><div class="tx"><b>历史动作</b><span id="actStat">他调了什么、锁了什么</span></div><div class="ar">›</div></div>
       <div class="item" id="rateItem" onclick="openRate()"><div class="ic" data-ic="clock"></div><div class="tx"><b>回复频率</b><span id="rateStat">1 ～ 6 秒</span></div><div class="ar">›</div></div>
-      <div class="item" id="imProbItem" onclick="openIMProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>iMessage 回复概率</b><span id="imProbStat">100% · 每次都回</span></div><div class="ar">›</div></div>
+      <div class="item" id="imProbItem" onclick="openIMProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>iMessage 回复设置</b><span id="imProbStat">100% · 1 ～ 2 秒 · 1 条</span></div><div class="ar">›</div></div>
       <div class="item" id="probItem" onclick="openProb()"><div class="ic" data-ic="dice"></div><div class="tx"><b>概率设置</b><span id="probStat">贴气泡 18% · 表情包 12%</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openMjActs()"><div class="ic" data-ic="dice"></div><div class="tx"><b>梦角的小动作</b><span id="mjActStat">朋友圈 35% · 转账 10% · 红包 15%</span></div><div class="ar">›</div></div>
       <div class="item" onclick="openMoodPanel()"><div class="ic" data-ic="smile"></div><div class="tx"><b>梦角心情</b><span id="moodStat">平静</span></div><div class="ar">›</div></div>
@@ -2730,14 +2730,24 @@ function normalize(o){
     if(!o.accompany || typeof o.accompany!=="object") o.accompany=Object.assign({},ad);
     Object.keys(ad).forEach(k=>{ if(o.accompany[k]==null) o.accompany[k]=ad[k]; });
     if(!Array.isArray(o.accompany.history)) o.accompany.history=[]; }
-  { const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100};
+  { const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100,replyOn:true,typingOn:true,replyMin:1,replyMax:2,replyCntMin:1,replyCntMax:1,combineOn:false,combineMin:2,combineMax:4,combinePunct:{space:0,dou:1,per:1,ex:1,q:1,el:0}};
     if(!o.imessage || typeof o.imessage!=="object") o.imessage=Object.assign({},imd,{messages:[]});
     Object.keys(imd).forEach(k=>{ if(o.imessage[k]==null) o.imessage[k]=imd[k]; });
     if(!Array.isArray(o.imessage.messages)) o.imessage.messages=[];
     if(!Array.isArray(o.imessage.favs)) o.imessage.favs=[];
     if(!Array.isArray(o.imessage.surveys)) o.imessage.surveys=[];
     if(typeof o.imessage.replyChance!=="number"||!isFinite(o.imessage.replyChance)) o.imessage.replyChance=100;
-    o.imessage.replyChance=Math.max(0,Math.min(100,Math.round(o.imessage.replyChance))); }
+    o.imessage.replyChance=Math.max(0,Math.min(100,Math.round(o.imessage.replyChance)));
+    if(typeof o.imessage.replyOn!=="boolean") o.imessage.replyOn=true;
+    if(typeof o.imessage.typingOn!=="boolean") o.imessage.typingOn=true;
+    o.imessage.replyMin=Math.max(0,Math.min(3600,Math.round(Number(o.imessage.replyMin))||0));
+    o.imessage.replyMax=Math.max(0,Math.min(3600,Math.round(Number(o.imessage.replyMax))||0));
+    o.imessage.replyCntMin=Math.max(1,Math.min(20,Math.round(Number(o.imessage.replyCntMin))||1));
+    o.imessage.replyCntMax=Math.max(1,Math.min(20,Math.round(Number(o.imessage.replyCntMax))||1));
+    if(typeof o.imessage.combineOn!=="boolean") o.imessage.combineOn=false;
+    o.imessage.combineMin=Math.max(1,Math.min(10,Math.round(Number(o.imessage.combineMin))||2));
+    o.imessage.combineMax=Math.max(1,Math.min(10,Math.round(Number(o.imessage.combineMax))||4));
+    if(!o.imessage.combinePunct || typeof o.imessage.combinePunct!=="object") o.imessage.combinePunct={space:0,dou:1,per:1,ex:1,q:1,el:0}; }
   if(!o.settings.care || typeof o.settings.care!=="object") o.settings.care={on:true,sleepStart:"23:30",wake:"07:30",periodStart:"",periodLen:5,cycle:28};
   (o.roles||[]).forEach(r=>{ if(!r.mood) r.mood="calm"; if(!r.possess) r.possess="normal"; if(!r.nowAct||typeof r.nowAct!=="object") r.nowAct=null; if(!r.phoneAt) r.phoneAt=now()+(20+Math.round(Math.random()*50))*60000;
     if(!r.phoneCfg || typeof r.phoneCfg!=="object") r.phoneCfg={allow:true,auto:8,lock:true,lockNoAsk:true,send:true,sendNoAsk:true,lockMin:20};
@@ -2910,7 +2920,7 @@ function blankState(){
     home: {cover:null,polaroid:null,quoteA:null,quoteB:null,annivBg:null,sign:">w<",city:"未知",quote:"你在左边 我紧靠右",caption:"I miss you",status:"今天也很想你",daynote:"今天也很想你",bubble1:"我加了好多功能呀",bubble2:"(^▽^)"},
     icity: {me:{nick:"",handle:"",bio:"",bg:null}, peers:{}, posts:[]},
     accompany: {glow:"#f48fb6",bg:null,active:null,history:[],q1:"幸福无教程",q2:"你在我身边便是幸福='人'="},
-    imessage: {messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100},
+    imessage: {messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100,replyOn:true,typingOn:true,replyMin:1,replyMax:2,replyCntMin:1,replyCntMax:1,combineOn:false,combineMin:2,combineMax:4,combinePunct:{space:0,dou:1,per:1,ex:1,q:1,el:0}},
     stk: [], stkMigrated: true,
     lastActive: now(),
     seedCleared:true, legacyClean:true, roleSeedTA:true, emojiBack:true
@@ -6922,7 +6932,7 @@ function renderWatch(){
 /* ================= iMessage信息 ================= */
 let _im={plus:false,sticker:false,settings:false,who:"me",modal:null,draft:"",view:"chat",surveyTab:"mine",recTab:"search",searchQ:"",sv:null,detail:null,typing:false,replyTimer:null,lastReply:""};
 function imData(){
-  const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100};
+  const imd={messages:[],wallpaper:null,removeSend:false,blurTop:true,name:null,avatar:null,favs:[],surveys:[],replyChance:100,replyOn:true,typingOn:true,replyMin:1,replyMax:2,replyCntMin:1,replyCntMax:1,combineOn:false,combineMin:2,combineMax:4,combinePunct:{space:0,dou:1,per:1,ex:1,q:1,el:0}};
   if(!S.imessage || typeof S.imessage!=="object") S.imessage=Object.assign({},imd,{messages:[]});
   Object.keys(imd).forEach(k=>{ if(S.imessage[k]==null) S.imessage[k]=imd[k]; });
   if(!Array.isArray(S.imessage.messages)) S.imessage.messages=[];
@@ -7090,6 +7100,18 @@ function imCardPool(){
   if(r && Array.isArray(r.cards)) r.cards.forEach(c=>add(c,"r",sl));
   return out;
 }
+function imExpandQuery(s){
+  const src=String(s||"");
+  const extra=[];
+  if(/哥/.test(src)) extra.push("想你 喜欢 在呢 怎么啦");
+  if(/饿|吃/.test(src)) extra.push("吃饭 饭");
+  if(/累|困/.test(src)) extra.push("好累 疲惫 休息");
+  if(/晚安|睡/.test(src)) extra.push("晚安 睡觉");
+  if(/早安|^早/.test(src)) extra.push("早安 起床");
+  if(/难过|伤心|哭|委屈|不开心/.test(src)) extra.push("难过 抱抱 别难过");
+  if(/回我|理我|在吗|在干嘛|干嘛呢/.test(src)) extra.push("在呢 怎么啦 想你");
+  return src+(extra.length?" "+extra.join(" "):"");
+}
 function imPickReplyCard(q){
   const pool=imCardPool(); if(!pool.length) return "";
   const s=String(q||"").trim();
@@ -7097,15 +7119,7 @@ function imPickReplyCard(q){
   if(!s){
     pick=pool[Math.floor(Math.random()*pool.length)];
   } else {
-    const extra=[];
-    if(/哥/.test(s)) extra.push("想你 喜欢 在呢 怎么啦");
-    if(/饿|吃/.test(s)) extra.push("吃饭 饭");
-    if(/累|困/.test(s)) extra.push("好累 疲惫 休息");
-    if(/晚安|睡/.test(s)) extra.push("晚安 睡觉");
-    if(/早安|^早/.test(s)) extra.push("早安 起床");
-    if(/难过|伤心|哭|委屈|不开心/.test(s)) extra.push("难过 抱抱 别难过");
-    if(/回我|理我|在吗|在干嘛|干嘛呢/.test(s)) extra.push("在呢 怎么啦 想你");
-    const qs=s+(extra.length?" "+extra.join(" "):"");
+    const qs=imExpandQuery(s);
     const scored=pool.map(c=>({c:c,v:cardScore(qs,c.t,c.g)}));
     scored.sort((a,b)=>b.v-a.v);
     const best=scored[0].v;
@@ -7125,15 +7139,56 @@ function imPickReplyCard(q){
   }
   _im.lastReply=pick.t; return pick.t;
 }
+function imJoinCards(segs){
+  if(!segs.length) return "";
+  if(segs.length===1) return String(segs[0]);
+  const cfg=imNormCfg();
+  let marks=PUNCT_POOL.filter(p=>cfg.punct[p[0]]===1).map(p=>PUNCT_MARK[p[0]]);
+  if(!marks.length) marks=["，"];
+  let out=String(segs[0]);
+  for(let i=1;i<segs.length;i++) out+=marks[Math.floor(Math.random()*marks.length)]+String(segs[i]);
+  return out;
+}
+function imPickCombineText(q){
+  const pool=imCardPool(); if(!pool.length) return "";
+  const cfg=imNormCfg();
+  let n=cfg.klo+Math.floor(Math.random()*(cfg.khi-cfg.klo+1));
+  n=Math.min(Math.max(1,n),pool.length);
+  const s=String(q||"").trim();
+  let order=pool.slice();
+  if(s){
+    const qs=imExpandQuery(s);
+    const scored=pool.map(cd=>({c:cd,v:cardScore(qs,cd.t,cd.g)})).sort((a,b)=>b.v-a.v);
+    if(scored[0] && scored[0].v>0.02){
+      const top=scored.slice(0,Math.min(pool.length,Math.max(n*2,6))).map(x=>x.c);
+      for(let i=top.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=top[i]; top[i]=top[j]; top[j]=t; }
+      order=top.concat(scored.slice(top.length).map(x=>x.c));
+    } else {
+      for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+    }
+  } else {
+    for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+  }
+  const segs=[];
+  for(const x of order){ if(segs.length>=n) break; if(segs.indexOf(x.t)<0) segs.push(x.t); }
+  if(!segs.length) return "";
+  _im.lastReply=segs[segs.length-1];
+  return imJoinCards(segs);
+}
 function imMakeReply(kind,last){
   const r=imRole();
+  const cfg=imNormCfg();
+  const cardQ=kind==="text"?String((last&&last.text)||""):({pat:"在呢 怎么啦 想你",transfer:"谢谢 收到 喜欢你",survey:"好的 收到 认真",image:"喜欢 好看 开心",sticker:"哈哈 可爱"}[kind]||"");
+  if(cfg.combine){
+    const combined=imPickCombineText(cardQ);
+    if(combined) return {type:"text",text:combined};
+  }
   if(kind==="sticker"){
     const ids=imStickerIds("him").filter(id=>!last||id!==last.sid);
     if(ids.length && Math.random()<0.55) return {type:"sticker",sid:ids[Math.floor(Math.random()*ids.length)]};
     const sc=imPickReplyCard("哈哈 可爱");
     return {type:"text",text:sc||imPickReply(["哈哈，这张好可爱","怎么突然发这个逗我呀","收到啦，我也回你一个","嘿嘿，被我抓到了吧"])};
   }
-  const cardQ=kind==="text"?String((last&&last.text)||""):({pat:"在呢 怎么啦 想你",transfer:"谢谢 收到 喜欢你",survey:"好的 收到 认真",image:"喜欢 好看 开心"}[kind]||"");
   const cardTxt=imPickReplyCard(cardQ);
   if(cardTxt) return {type:"text",text:cardTxt};
   if(kind==="pat") return {type:"text",text:imPickReply(["拍我干嘛呀，想我了就直说嘛","嗯？我在呢，怎么啦","再拍我就要抱你啦"])};
@@ -7155,23 +7210,34 @@ function imMakeReply(kind,last){
   return {type:"text",text:imPickReply(["我在呢，怎么啦？","嗯嗯，我听着呢～","哈哈，你说起来还挺可爱","刚看到，我回你啦","宝宝怎么啦？想我了？","好呀，都听你的"])};
 }
 function imScheduleReply(kind){
-  const chance=Math.max(0,Math.min(100,Math.round(Number(imData().replyChance==null?100:imData().replyChance))));
+  const cfg=imNormCfg();
+  if(!cfg.on) return;
+  const chance=cfg.chance;
   if(chance<=0) return;
   if(chance<100 && Math.random()*100>chance) return;
   if(_im.replyTimer) clearTimeout(_im.replyTimer);
-  _im.typing=true; imInsertTyping();
-  const delay=850+Math.random()*700;
+  if(cfg.typing){ _im.typing=true; imInsertTyping(); }
+  else { _im.typing=false; imRemoveTyping(); }
+  const span=Math.max(0,cfg.rhi-cfg.rlo);
+  const delay=cfg.rlo*1000+(span>0?Math.random()*span*1000:0);
   _im.replyTimer=setTimeout(()=>{
     _im.replyTimer=null; _im.typing=false; imRemoveTyping();
     const d=imData(); const last=d.messages[d.messages.length-1];
-    const rep=imMakeReply(kind,last);
-    const msg=Object.assign({id:uid(),from:"him",ts:now()},rep);
-    d.messages.push(msg); save();
+    const cnt=cfg.clo+Math.floor(Math.random()*(cfg.chi-cfg.clo+1));
+    const out=[];
+    for(let i=0;i<cnt;i++){
+      const rep=imMakeReply(kind,last);
+      const msg=Object.assign({id:uid(),from:"him",ts:now()+i},rep);
+      d.messages.push(msg); out.push(msg);
+    }
+    save();
     if(_im.view==="chat"){
       const c=document.getElementById("imChat");
       if(c){
-        const box=document.createElement("div"); box.innerHTML=imMsgHtml(msg);
-        const node=box.firstElementChild; if(node) c.appendChild(node);
+        out.forEach(m=>{
+          const box=document.createElement("div"); box.innerHTML=imMsgHtml(m);
+          const node=box.firstElementChild; if(node) c.appendChild(node);
+        });
         c.scrollTop=c.scrollHeight;
       }
     } else renderIMessage();
@@ -10396,25 +10462,139 @@ function openMJRuler(skip){
     '</div>'+
     '');
 }
+function imNormCfg(){
+  const d=imData();
+  const cl=(v,a,b,def)=>{ v=Math.round(Number(v)); if(!isFinite(v)) v=def; return Math.max(a,Math.min(b,v)); };
+  const rmin=cl(d.replyMin,0,3600,1), rmax=cl(d.replyMax,0,3600,2);
+  const cmin=cl(d.replyCntMin,1,20,1), cmax=cl(d.replyCntMax,1,20,1);
+  const kmin=cl(d.combineMin,1,10,2), kmax=cl(d.combineMax,1,10,4);
+  return {
+    on:d.replyOn!==false, chance:cl(d.replyChance,0,100,100), typing:d.typingOn!==false,
+    rlo:Math.min(rmin,rmax), rhi:Math.max(rmin,rmax),
+    clo:Math.min(cmin,cmax), chi:Math.max(cmin,cmax),
+    combine:d.combineOn===true, klo:Math.min(kmin,kmax), khi:Math.max(kmin,kmax),
+    punct:Object.assign({space:0,dou:1,per:1,ex:1,q:1,el:0}, d.combinePunct||{})
+  };
+}
+function imSetSumText(){
+  const c=imNormCfg();
+  if(!c.on) return "当前：自动回复已关";
+  let t="当前：回你概率 "+c.chance+"%，"+c.rlo+" ～ "+c.rhi+" 秒，一次 "+c.clo+" ～ "+c.chi+" 条";
+  if(c.combine) t+="，拼字卡 "+c.klo+" ～ "+c.khi+" 张";
+  return t;
+}
 function imProbStatText(){
-  const d=imData(); const v=Math.max(0,Math.min(100,Math.round(d.replyChance==null?100:d.replyChance)));
-  if(v===100) return "100% · 每次都回";
-  if(v===0) return "0% · 不回消息";
-  return "TA "+v+"% 会回";
+  const c=imNormCfg();
+  if(!c.on) return "自动回复已关";
+  return c.chance+"% · "+c.rlo+" ～ "+c.rhi+" 秒 · "+(c.clo===c.chi?(c.clo+" 条"):(c.clo+" ～ "+c.chi+" 条"))+(c.combine?" · 拼字卡":"");
+}
+function imUpdateSettingStat(){
+  const ips=document.getElementById("imProbStat"); if(ips) ips.textContent=imProbStatText();
+  const sum=document.getElementById("imSetSum"); if(sum) sum.textContent=imSetSumText();
 }
 function openIMProb(){
-  const d=imData(); const v=Math.max(0,Math.min(100,Math.round(d.replyChance==null?100:d.replyChance)));
-  openSheet('<h3>iMessage 回复概率</h3>'+
-    '<div class="hint">在 iMessage 里发消息后，TA 按这个概率回你。拖到 0 就不回，100 就是每次都回。</div>'+
-    '<div class="opt">TA 回你的概率<span id="pv_imReply">'+v+'%</span></div>'+
-    '<div style="padding:0 6px 4px"><input type="range" class="slider" style="--p:'+v+'%" min="0" max="100" step="1" value="'+v+'" oninput="this.style.setProperty(\'--p\',this.value+\'%\');setIMReplyChance(+this.value)"></div>'+
-    '<div class="hint" style="margin:0 2px 10px">只影响 iMessage 的回复，不会改动原来聊天的概率设置。</div>');
+  const c=imNormCfg();
+  const sw=(key,on,txt)=>'<span class="frsw '+(on?"":"off")+'" onclick="imSetToggle(\''+key+'\')">'+(on?"开":"关")+'</span>';
+  const punctHtml='<div class="grouprow" style="margin:9px 0 2px">'+PUNCT_POOL.map(p=>{
+    const on=c.punct[p[0]]===1;
+    return '<div class="gtag '+(on?"on":"")+'" onclick="imTogglePunct(\''+p[0]+'\')">'+esc(p[1])+'</div>';
+  }).join("")+'</div><span class="frd" style="margin-top:2px">连接的符号，可多选；一个都不选就用「，」</span>';
+  openSheet('<h3>iMessage 回复设置</h3>'+
+    '<div class="hint">iMessage 的自动回复、概率和节奏都在这里定，只影响 iMessage，不会动原来聊天的设置。</div>'+
+    '<div class="frblk">'+
+      '<div class="frline"><span class="lb">自动回复</span><span class="nb">'+sw("replyOn",c.on)+'</span></div>'+
+      '<span class="frd">关掉后，在 iMessage 里发消息他不会再自动回你</span>'+
+    '</div>'+
+    '<div class="frblk">'+
+      '<span class="frt">回复概率</span><span class="frd">TA 按这个概率回你的 iMessage，0 就不回，100 每次都回</span>'+
+      '<div class="frline"><span class="lb">概率</span><span class="nb">'+
+        '<input class="frnum" id="imRp" type="number" inputmode="numeric" min="0" max="100" value="'+c.chance+'" oninput="setIMReplyChance(this.value)"><span class="frunit">%</span></span></div>'+
+    '</div>'+
+    '<div class="frblk">'+
+      '<div class="frline"><span class="lb">正在输入</span><span class="nb">'+sw("typingOn",c.typing)+'</span></div>'+
+      '<span class="frd">他回你之前，聊天里会先显示「正在输入…」</span>'+
+    '</div>'+
+    '<div class="frblk">'+
+      '<span class="frt">回复延迟</span><span class="frd">在最快和最慢之间随机挑一个时间回你</span>'+
+      '<div class="frline"><span class="lb">最快</span><span class="nb">'+
+        '<input class="frnum" id="imRMin" type="number" inputmode="numeric" min="0" max="3600" value="'+c.rlo+'" oninput="setIMReplyNum(\'min\',this.value)"><span class="frunit">秒</span></span></div>'+
+      '<div class="frline"><span class="lb">最慢</span><span class="nb">'+
+        '<input class="frnum" id="imRMax" type="number" inputmode="numeric" min="0" max="3600" value="'+c.rhi+'" oninput="setIMReplyNum(\'max\',this.value)"><span class="frunit">秒</span></span></div>'+
+    '</div>'+
+    '<div class="frblk">'+
+      '<span class="frt">回复条数</span><span class="frd">一次回几条，在这个区间里纯随机</span>'+
+      '<div class="frline"><span class="lb">最少</span><span class="nb">'+
+        '<input class="frnum" id="imCntMin" type="number" inputmode="numeric" min="1" max="20" value="'+c.clo+'" oninput="setIMReplyCnt(\'min\',this.value)"><span class="frunit">条</span></span></div>'+
+      '<div class="frline"><span class="lb">最多</span><span class="nb">'+
+        '<input class="frnum" id="imCntMax" type="number" inputmode="numeric" min="1" max="20" value="'+c.chi+'" oninput="setIMReplyCnt(\'max\',this.value)"><span class="frunit">条</span></span></div>'+
+    '</div>'+
+    '<div class="frblk">'+
+      '<div class="frline"><span class="lb">拼字卡模式</span><span class="nb">'+sw("combineOn",c.combine)+'</span></div>'+
+      '<span class="frd">一次抽几张卡贴成一句话，卡和卡之间随机连一个符号</span>'+
+      (c.combine ? (
+        '<div class="frline"><span class="lb">最少</span><span class="nb">'+
+          '<input class="frnum" id="imCmbMin" type="number" inputmode="numeric" min="1" max="10" value="'+c.klo+'" oninput="setIMCombineNum(\'min\',this.value)"><span class="frunit">张</span></span></div>'+
+        '<div class="frline"><span class="lb">最多</span><span class="nb">'+
+          '<input class="frnum" id="imCmbMax" type="number" inputmode="numeric" min="1" max="10" value="'+c.khi+'" oninput="setIMCombineNum(\'max\',this.value)"><span class="frunit">张</span></span></div>'+
+        punctHtml
+      ) : '')+
+    '</div>'+
+    '<div class="frsmall" id="imSetSum">'+imSetSumText()+'</div>');
 }
-function setIMReplyChance(v){
-  v=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+function setIMReplyChance(raw){
+  if(String(raw).trim()==="") return;
+  let v=Math.round(Number(raw)); if(!isFinite(v)) return;
+  v=Math.max(0,Math.min(100,v));
   imData().replyChance=v; save();
-  const el=document.getElementById("pv_imReply"); if(el) el.textContent=v+"%";
-  const s=document.getElementById("imProbStat"); if(s) s.textContent=imProbStatText();
+  const el=document.getElementById("imRp"); if(el && +el.value!==v) el.value=v;
+  imUpdateSettingStat();
+}
+function imSetToggle(key){
+  const d=imData();
+  if(key==="combineOn") d.combineOn=!d.combineOn; else d[key]=!(d[key]!==false);
+  save();
+  if(key==="replyOn" && d.replyOn===false) imCancelReply();
+  if(key==="typingOn" && d.typingOn===false){ _im.typing=false; imRemoveTyping(); }
+  openIMProb(); imUpdateSettingStat();
+  toast(key==="replyOn"?(d.replyOn?"iMessage 自动回复已开":"iMessage 自动回复已关"):key==="typingOn"?(d.typingOn?"正在输入：开":"正在输入：关"):(d.combineOn?"拼字卡模式：开":"拼字卡模式：关"));
+}
+function setIMReplyNum(which,raw){
+  if(String(raw).trim()==="") return;
+  let v=Math.round(Number(raw)); if(!isFinite(v)) return;
+  v=Math.max(0,Math.min(3600,v));
+  const d=imData(); if(which==="min") d.replyMin=v; else d.replyMax=v;
+  save(); imUpdateSettingStat();
+}
+function setIMReplyCnt(which,raw){
+  if(String(raw).trim()==="") return;
+  let v=Math.round(Number(raw)); if(!isFinite(v)) return;
+  v=Math.max(1,Math.min(20,v));
+  const d=imData();
+  if(which==="min"){ d.replyCntMin=v; if((d.replyCntMax||1)<v) d.replyCntMax=v; }
+  else { d.replyCntMax=v; if((d.replyCntMin||1)>v) d.replyCntMin=v; }
+  save();
+  const a=document.getElementById("imCntMin"), b=document.getElementById("imCntMax");
+  if(a && +a.value!==d.replyCntMin) a.value=d.replyCntMin;
+  if(b && +b.value!==d.replyCntMax) b.value=d.replyCntMax;
+  imUpdateSettingStat();
+}
+function setIMCombineNum(which,raw){
+  if(String(raw).trim()==="") return;
+  let v=Math.round(Number(raw)); if(!isFinite(v)) return;
+  v=Math.max(1,Math.min(10,v));
+  const d=imData();
+  if(which==="min"){ d.combineMin=v; if((d.combineMax||4)<v) d.combineMax=v; }
+  else { d.combineMax=v; if((d.combineMin||2)>v) d.combineMin=v; }
+  save();
+  const a=document.getElementById("imCmbMin"), b=document.getElementById("imCmbMax");
+  if(a && +a.value!==d.combineMin) a.value=d.combineMin;
+  if(b && +b.value!==d.combineMax) b.value=d.combineMax;
+  imUpdateSettingStat();
+}
+function imTogglePunct(k){
+  const d=imData(); const cur=Object.assign({space:0,dou:1,per:1,ex:1,q:1,el:0}, d.combinePunct||{});
+  cur[k]=(cur[k]===1?0:1); d.combinePunct=cur; save();
+  openIMProb(); imUpdateSettingStat();
 }
 function openProb(){
   const st=S.settings;
