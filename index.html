@@ -2332,7 +2332,7 @@ body.dual-on .dual-view{display:flex}
     <div class="block">
       <div class="item" onclick="resetAll()"><div class="ic" data-ic="reset"></div><div class="tx"><b>重置全部数据</b><span>清空会话、字卡与设置</span></div><div class="ar">›</div></div>
     </div>
-    <div class="hint" style="margin:14px 22px">Mirror 0.2.58 · 2026-12-20<br>所有内容本地存放，不上传。</div>
+    <div class="hint" style="margin:14px 22px">Mirror 0.2.59 · 2026-12-20<br>所有内容本地存放，不上传。</div>
   </div>
 
   <!-- 我的 -->
@@ -2481,7 +2481,7 @@ body.dual-on .dual-view{display:flex}
     <div class="sp-foot">
       <button type="button" class="sp-btn" id="spBtn">我已满 18 周岁，进入 Mirror</button>
       <div class="sp-tip">继续即表示你已阅读并同意以上内容</div>
-      <div class="sp-ver">v0.2.58 · 2026-12-20</div>
+      <div class="sp-ver">v0.2.59 · 2026-12-20</div>
     </div>
   </div>
 </div>
@@ -7066,17 +7066,19 @@ function wtHomeHtml(){
   '</div>';
 }
 function wtSetCat(c){ _wt.cat=c; _wt.query=""; wtRenderMain(); }
+const WT_DEFAULT_PROXY="https://mirror-bili-search.ximu3947.workers.dev";
+function wtProxyUrl(){ return (abSettings().proxyUrl||WT_DEFAULT_PROXY).trim().replace(/\/+$/,""); }
 function wtHomeGo(){
   const el=document.getElementById("wtSearchInput"); const raw=String((el&&el.value)||"").trim();
   const bv=raw.match(/BV[0-9A-Za-z]{10}/);
   if(bv){ wtPlayBv(bv[0]); return; }
   _wt.query=raw; _wt.cat="推荐"; _wt.liveFor=""; _wt.liveResults=null; _wt.liveLoading=false; _wt.liveError=false;
-  const q=raw; const proxy=(abSettings().proxyUrl||"").trim();
+  const q=raw; const proxy=wtProxyUrl();
   if(q && proxy){ wtRenderMain(); wtLiveSearch(q); return; }
   wtRenderMain();
 }
 function wtLiveSearch(q){
-  const proxy=(abSettings().proxyUrl||"").trim().replace(/\/+$/,"");
+  const proxy=wtProxyUrl();
   if(!proxy) return;
   _wt.liveLoading=true; _wt.liveError=false; wtRenderMain();
   const u=proxy+(proxy.indexOf("?")>=0?"&":"?")+"keyword="+encodeURIComponent(q);
