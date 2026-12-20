@@ -2332,7 +2332,7 @@ body.dual-on .dual-view{display:flex}
     <div class="block">
       <div class="item" onclick="resetAll()"><div class="ic" data-ic="reset"></div><div class="tx"><b>重置全部数据</b><span>清空会话、字卡与设置</span></div><div class="ar">›</div></div>
     </div>
-    <div class="hint" style="margin:14px 22px">Mirror 0.2.59 · 2026-12-20<br>所有内容本地存放，不上传。</div>
+    <div class="hint" style="margin:14px 22px">Mirror 0.2.60 · 2026-12-20<br>所有内容本地存放，不上传。</div>
   </div>
 
   <!-- 我的 -->
@@ -2481,7 +2481,7 @@ body.dual-on .dual-view{display:flex}
     <div class="sp-foot">
       <button type="button" class="sp-btn" id="spBtn">我已满 18 周岁，进入 Mirror</button>
       <div class="sp-tip">继续即表示你已阅读并同意以上内容</div>
-      <div class="sp-ver">v0.2.59 · 2026-12-20</div>
+      <div class="sp-ver">v0.2.60 · 2026-12-20</div>
     </div>
   </div>
 </div>
@@ -7082,7 +7082,9 @@ function wtLiveSearch(q){
   if(!proxy) return;
   _wt.liveLoading=true; _wt.liveError=false; wtRenderMain();
   const u=proxy+(proxy.indexOf("?")>=0?"&":"?")+"keyword="+encodeURIComponent(q);
-  fetch(u,{method:"GET"}).then(r=>r.json()).then(d=>{
+  const ac=new AbortController(); const tm=setTimeout(()=>{ try{ac.abort();}catch(e){} }, 9000);
+  fetch(u,{method:"GET",signal:ac.signal}).then(r=>r.json()).then(d=>{
+    clearTimeout(tm);
     if(_wt.query!==q) return;
     const arr=(d&&Array.isArray(d.data)?d.data:[]).map(v=>({
       bvid:v.bvid,title:v.title||"B站视频",author:v.author||"B站UP主",cat:v.cat||"B站",duration:v.duration||"",views:v.views||"",pic:abPic(v.pic),aid:v.aid||"",cid:v.cid||""
@@ -7091,6 +7093,7 @@ function wtLiveSearch(q){
     _wt.liveLoading=false; _wt.liveFor=q; _wt.liveResults=arr; _wt.liveError=false;
     wtRenderMain();
   }).catch(()=>{
+    clearTimeout(tm);
     if(_wt.query!==q) return;
     _wt.liveLoading=false; _wt.liveError=true; _wt.liveFor=""; _wt.liveResults=null;
     wtRenderMain();
